@@ -12,7 +12,7 @@
   --army: #3A4D2A; --army-dark: #2F4A2B;
   --gold: #C9A86A; --red: #C1272D;
   --bg: #F9F7F3; --card: #FFFFFF;
-  --radius: 20px; --shadow: 0 8px 24px rgba(0,0,0,.08);
+  --radius: 16px; --shadow: 0 2px 8px rgba(0,0,0,.06);
   --text: #1a1a2e; --text-sub: #6b7280; --text-light: #9ca3af;
   --border: #f0ede8;
 }
@@ -236,7 +236,7 @@ button { font-family: inherit; cursor: pointer; }
    BOTTOM NAV
    ══════════════════════════════════════════════════════════ */
 .bottom-nav-wrapper { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 200; width: 92%; max-width: 420px; }
-.bottom-nav { display: flex; align-items: center; justify-content: space-around; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; padding: 6px 6px; box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.06); }
+.bottom-nav { display: flex; align-items: center; justify-content: space-around; background: #fff; border-radius: 999px; padding: 6px 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.06); }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; cursor: pointer; border-radius: 999px; transition: all .25s; position: relative; min-width: 48px; border: none; background: none; }
 .nav-item svg { width: 22px; height: 22px; color: var(--text-light); transition: color .25s; }
 .nav-item span { font-size: 10px; font-weight: 600; color: var(--text-light); transition: color .25s; }
@@ -265,7 +265,7 @@ button { font-family: inherit; cursor: pointer; }
    ══════════════════════════════════════════════════════════ */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 500;
-  background: rgba(0,0,0,0.5); backdrop-filter: blur(3px);
+  background: rgba(0,0,0,0.5);
   display: none; align-items: flex-end; justify-content: center;
 }
 .modal-overlay.show { display: flex; }
@@ -353,7 +353,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ══════════════════════════════════════════════════════════
    LOADING & TOAST
    ══════════════════════════════════════════════════════════ */
-.loading-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(249,247,243,0.9); display: none; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+.loading-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(249,247,243,0.95); display: none; align-items: center; justify-content: center; }
 .loading-overlay.show { display: flex; }
 .spinner { width: 36px; height: 36px; border: 3px solid #e0ddd6; border-top-color: var(--army); border-radius: 50%; animation: spin .7s linear infinite; }
 .toast { position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 20px; border-radius: 14px; font-size: 13px; font-weight: 500; z-index: 600; opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
@@ -515,7 +515,7 @@ button { font-family: inherit; cursor: pointer; }
     </div>
     <button class="btn btn-primary" id="btnLoginSubmit" style="margin-top:8px">Login</button>
     <div style="text-align:center;margin-top:16px">
-      <a href="/cdn-cgi/l/email-protection#791f16120a18090c0b1b181510171e1e18391e14181015571a1614460a0c1b131c1a0d442b1c0a1c0d5c4b4929180a0a0e160b1d5c4b493f36322a38" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
+      <a href="/cdn-cgi/l/email-protection#6f0900041c0e1f1a1d0d0e03060108080e2f08020e0603410c0002501c1a0d050a0c1b523d0a1c0a1b4a5d5f3f0e1c1c18001d0b4a5d5f2920243c2e" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
     </div>
     <div id="demoHint" style="display:none;text-align:center;margin-top:12px;padding:10px;background:#eef2eb;border-radius:12px;font-size:12px;color:var(--army)">
        Mode Demo — password: <b>admin123</b>
@@ -687,7 +687,26 @@ function closeModal(id) { document.getElementById(id).classList.remove('show'); 
 
 // Close modal on overlay click
 document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('show'); });
+  m.addEventListener('click', e => { 
+    // Jangan tutup modal jika sedang ada proses save
+    if(e.target === m && !m.dataset.saving) {
+      m.classList.remove('show');
+    }
+  });
+});
+// Prevent clicks inside modal-sheet from closing the modal
+document.querySelectorAll('.modal-sheet').forEach(s => {
+  s.addEventListener('click', e => {
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+  });
+});
+// Prevent form submission on Enter key in modal inputs
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.closest('.modal-sheet')) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
 });
 
 /* ═══════════════════════════════════════════════════════════
@@ -709,25 +728,50 @@ async function loadAllData() {
   try {
     if (GAS_URL) {
       showLoading();
-      const [a,m,k,ar,ag,acr,pr,inf] = await Promise.all([
-        api('getAnggota'), api('getMasuk'), api('getKeluar'),
-        api('getArisan'), api('getAgenda'), api('getAcara'), api('getPresensi'), api('getInfo')
+      
+      // Load data penting dulu (anggota, keuangan, config untuk saldo awal)
+      const [a,m,k,cfg] = await Promise.all([
+        api('getAnggota'), api('getMasuk'), api('getKeluar'), api('getConfig')
       ]);
       
-      // Gunakan data dari API jika berhasil, jika tidak gunakan dummy
-      // Gunakan data dari API jika berhasil, jika tidak tetap gunakan data yang sudah ada (dummy)
       if(a&&a.success&&a.data) dataAnggota = a.data;
       if(m&&m.success&&m.data) dataMasuk = m.data;
       if(k&&k.success&&k.data) dataKeluar = k.data;
-      if(ar&&ar.success&&ar.data) dataArisan = ar.data;
-      if(ag&&ag.success&&ag.data) dataAgenda = ag.data;
-      if(acr&&acr.success&&acr.data) dataAcara = acr.data;
-      if(pr&&pr.success&&pr.data) dataPresensi = pr.data;
-      if(inf&&inf.success&&inf.data) dataInfo = inf.data;
       
+      // Load saldo awal dari CONFIG
+      if(cfg&&cfg.success&&cfg.data) {
+        saldoAwal = {
+          'Iuran': Number(cfg.data['SaldoAwal_Iuran']||0),
+          'Kas Dalam': Number(cfg.data['SaldoAwal_KasDalam']||0),
+          'Kas Pusat': Number(cfg.data['SaldoAwal_KasPusat']||0),
+          'Kas Daerah': Number(cfg.data['SaldoAwal_KasDaerah']||0),
+          'Kas Wilayah': Number(cfg.data['SaldoAwal_KasWilayah']||0)
+        };
+      }
+      
+      // Render dulu dengan data penting
+      renderAll();
       hideLoading();
       
-      // Cek apakah data beneran dari server atau fallback
+      // Load data lainnya di background (tidak blocking UI)
+      setTimeout(async () => {
+        const [ar,ag,acr,pr,inf] = await Promise.all([
+          api('getArisan'), api('getAgenda'), api('getAcara'), 
+          api('getPresensi'), api('getInfo')
+        ]);
+        
+        if(ar&&ar.success&&ar.data) dataArisan = ar.data;
+        if(ag&&ag.success&&ag.data) dataAgenda = ag.data;
+        if(acr&&acr.success&&acr.data) dataAcara = acr.data;
+        if(pr&&pr.success&&pr.data) dataPresensi = pr.data;
+        if(inf&&inf.success&&inf.data) dataInfo = inf.data;
+        
+        // Re-render hanya jika di halaman yang butuh data ini
+        if(currentPage==='arisan') renderArisan();
+        if(currentPage==='agenda') renderAgenda();
+        if(currentPage==='info') renderInfo();
+      }, 100);
+      
       const fromServer = a&&a.success&&m&&m.success;
       if (fromServer) {
         showToast('Data dimuat dari server', 'success');
@@ -743,8 +787,8 @@ async function loadAllData() {
       saldoAwal = SALDO_AWAL_DUMMY;
       showToast('Mode Demo — Offline');
       updateConnectionStatus(false);
+      renderAll();
     }
-    renderAll();
   } catch(e) {
     console.error('Load data error:', e);
     // Fallback ke dummy data jika error
@@ -1371,7 +1415,10 @@ async function saveArisanResult(winner) {
 function deleteArisanItem(id) {
   showConfirm('Hapus Riwayat Arisan','Yakin ingin menghapus riwayat ini?',async()=>{
     const res=await api('deleteArisan',{id});
-    if(res&&res.success){dataArisan=dataArisan.filter(a=>a.id!==id);renderArisan();showToast('Dihapus','success');}
+    if(res&&res.success){
+      await loadAllData();
+      showToast('Riwayat arisan dihapus','success');
+    }
     else showToast(res?.error||'Gagal','error');
   });
 }
@@ -1398,14 +1445,21 @@ async function saveEditAnggota(no) {
   const data={no,nama:document.getElementById('fNama').value,jabatan:document.getElementById('fJabatan').value,status:document.getElementById('fStatus').value,alamat:document.getElementById('fAlamat').value,hp:document.getElementById('fHp').value};
   const res=await api('updateAnggota',data);
   btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){const idx=dataAnggota.findIndex(a=>a.no===no);if(idx>=0)Object.assign(dataAnggota[idx],data);renderAnggota(document.getElementById('searchAnggota').value);closeModal('modalForm');showToast('Anggota diperbarui','success');}
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Anggota diperbarui','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 function deleteAnggota(no) {
   const a=dataAnggota.find(x=>x.no===no);
   showConfirm('Hapus Anggota',`Yakin ingin menghapus ${a?.nama||'anggota ini'}?`,async()=>{
     const res=await api('deleteAnggota',{no});
-    if(res&&res.success){dataAnggota=dataAnggota.filter(a=>a.no!==no);renderAnggota();showToast('Dihapus','success');}
+    if(res&&res.success){
+      await loadAllData(); // Reload semua data dari server
+      showToast('Anggota dihapus','success');
+    }
     else showToast(res?.error||'Gagal','error');
   });
 }
@@ -1418,9 +1472,8 @@ function deleteTransaksi(id, jenis) {
     const action = jenis==='Pemasukan'?'deleteMasuk':'deleteKeluar';
     const res=await api(action,{id});
     if(res&&res.success){
-      if(jenis==='Pemasukan')dataMasuk=dataMasuk.filter(m=>m.id!==id);
-      else dataKeluar=dataKeluar.filter(k=>k.id!==id);
-      renderKas();showToast('Dihapus','success');
+      await loadAllData(); // Reload semua data dari server
+      showToast('Transaksi dihapus','success');
     } else showToast(res?.error||'Gagal','error');
   });
 }
@@ -1501,9 +1554,8 @@ async function saveEditPemasukan(id, pos, key) {
     const res=await api('updateMasuk',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      const idx=dataMasuk.findIndex(m=>m.id===id);
-      if(idx>=0) Object.assign(dataMasuk[idx], data);
-      renderKas();renderStats();renderSaldo();renderPertemuan();closeModal('modalForm');
+      await loadAllData();
+      closeModal('modalForm');
       showToast('Pemasukan diperbarui','success');
     } else showToast(res?.error||'Gagal','error');
   } catch(e) {
@@ -1528,9 +1580,8 @@ async function saveEditPengeluaran(id) {
     const res=await api('updateKeluar',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      const idx=dataKeluar.findIndex(k=>k.id===id);
-      if(idx>=0) Object.assign(dataKeluar[idx], data);
-      renderKas();renderStats();renderSaldo();closeModal('modalForm');
+      await loadAllData();
+      closeModal('modalForm');
       showToast('Pengeluaran diperbarui','success');
     } else showToast(res?.error||'Gagal','error');
   } catch(e) {
@@ -1548,21 +1599,29 @@ function editAgenda(id) {
     <div class="form-group"><label class="form-label">Judul</label><input class="form-input" id="fJudul" value="${escapeHtml(a.judul)}"></div>
     <div class="form-row"><div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fTanggal" type="date" value="${a.tanggal}"></div><div class="form-group"><label class="form-label">Lokasi</label><input class="form-input" id="fLokasi" value="${escapeHtml(a.lokasi||'')}"></div></div>
     <div class="form-group"><label class="form-label">Deskripsi</label><textarea class="form-textarea" id="fDesk">${escapeHtml(a.deskripsi||'')}</textarea></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" onclick="saveEditAgenda(${a.id})">Simpan</button></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveAgenda" onclick="saveEditAgenda(${a.id})">Simpan</button></div>
   `);
 }
 async function saveEditAgenda(id) {
-  const btn=event.target;btn.textContent='Menyimpan...';btn.disabled=true;
+  const btn=document.getElementById('btnSaveAgenda');
+  if(btn) { btn.textContent='Menyimpan...'; btn.disabled=true; }
   const data={id,judul:document.getElementById('fJudul').value,tanggal:document.getElementById('fTanggal').value,lokasi:document.getElementById('fLokasi').value,deskripsi:document.getElementById('fDesk').value};
   const res=await api('updateAgenda',data);
-  btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){const idx=dataAgenda.findIndex(a=>a.id===id);if(idx>=0)Object.assign(dataAgenda[idx],data);renderAgenda();closeModal('modalForm');showToast('Agenda diperbarui','success');}
+  if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Agenda diperbarui','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 function deleteAgendaItem(id) {
   showConfirm('Hapus Agenda','Yakin ingin menghapus agenda ini?',async()=>{
     const res=await api('deleteAgenda',{id});
-    if(res&&res.success){dataAgenda=dataAgenda.filter(a=>a.id!==id);renderAgenda();showToast('Dihapus','success');}
+    if(res&&res.success){
+      await loadAllData();
+      showToast('Agenda dihapus','success');
+    }
     else showToast(res?.error||'Gagal','error');
   });
 }
@@ -1576,21 +1635,29 @@ function editInfo(id) {
     <div class="form-group"><label class="form-label">Judul</label><input class="form-input" id="fIJudul" value="${escapeHtml(i.judul)}"></div>
     <div class="form-group"><label class="form-label">Isi</label><textarea class="form-textarea" id="fIIsi">${escapeHtml(i.isi)}</textarea></div>
     <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fITgl" type="date" value="${i.tanggal}"></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" onclick="saveEditInfo(${i.id})">Simpan</button></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveInfo" onclick="saveEditInfo(${i.id})">Simpan</button></div>
   `);
 }
 async function saveEditInfo(id) {
-  const btn=event.target;btn.textContent='Menyimpan...';btn.disabled=true;
+  const btn=document.getElementById('btnSaveInfo');
+  if(btn) { btn.textContent='Menyimpan...'; btn.disabled=true; }
   const data={id,judul:document.getElementById('fIJudul').value,isi:document.getElementById('fIIsi').value,tanggal:document.getElementById('fITgl').value};
   const res=await api('updateInfo',data);
-  btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){const idx=dataInfo.findIndex(i=>i.id===id);if(idx>=0)Object.assign(dataInfo[idx],data);renderInfo();closeModal('modalForm');showToast('Info diperbarui','success');}
+  if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Info diperbarui','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 function deleteInfoItem(id) {
   showConfirm('Hapus Pengumuman','Yakin ingin menghapus pengumuman ini?',async()=>{
     const res=await api('deleteInfo',{id});
-    if(res&&res.success){dataInfo=dataInfo.filter(i=>i.id!==id);renderInfo();showToast('Dihapus','success');}
+    if(res&&res.success){
+      await loadAllData();
+      showToast('Pengumuman dihapus','success');
+    }
     else showToast(res?.error||'Gagal','error');
   });
 }
@@ -1602,16 +1669,35 @@ function editSaldoAwal() {
   openFormModal('Edit Saldo Awal / Migrasi',`
     <p style="font-size:12px;color:var(--text-sub);margin-bottom:14px">Saldo awal akan ditambahkan ke perhitungan saldo berjalan.</p>
     ${['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'].map(p=>`<div class="form-group"><label class="form-label">${p}</label><input class="form-input" id="fSA_${p.replace(/\s+/g,'')}" type="number" value="${saldoAwal[p]||0}"></div>`).join('')}
-    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" onclick="saveSaldoAwal()">Simpan</button></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveSaldoAwal" onclick="saveSaldoAwal()">Simpan</button></div>
   `);
 }
 async function saveSaldoAwal() {
-  const btn=event.target;btn.textContent='Menyimpan...';btn.disabled=true;
+  const modal = document.getElementById('modalForm');
+  const btn = document.getElementById('btnSaveSaldoAwal');
+  
+  // Set saving flag to prevent modal from closing
+  if(modal) modal.dataset.saving = 'true';
+  if(btn) { btn.textContent='Menyimpan...'; btn.disabled=true; }
+  
   const data={};
-  ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'].forEach(p=>{ data[p]=Number(document.getElementById('fSA_'+p.replace(/\s+/g,'')).value||0); });
+  ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'].forEach(p=>{ 
+    const el = document.getElementById('fSA_'+p.replace(/\s+/g,''));
+    if(el) data[p]=Number(el.value||0); 
+  });
+  
   const res=await api('saveSaldoAwal',data);
-  btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){ Object.assign(saldoAwal,data); renderStats();renderSaldo();renderInfo();closeModal('modalForm');showToast('Saldo awal disimpan','success'); }
+  
+  if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
+  
+  // Remove saving flag
+  if(modal) delete modal.dataset.saving;
+  
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Saldo awal disimpan','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 
@@ -1650,7 +1736,11 @@ async function saveNewAnggota() {
   const data={nama:document.getElementById('fNama').value,jabatan:document.getElementById('fJabatan').value,status:document.getElementById('fStatus').value,alamat:document.getElementById('fAlamat').value,hp:document.getElementById('fHp').value};
   const res=await api('addAnggota',data);
   btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){dataAnggota.push({no:dataAnggota.length+1,...data});renderAnggota();closeModal('modalForm');showToast('Anggota ditambahkan','success');}
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Anggota ditambahkan','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 
@@ -1700,15 +1790,8 @@ async function savePemasukanPerPos(pos, key) {
     btn.textContent='Simpan';btn.disabled=false;
     
     if(res&&res.success){
-      // Tambah ke data lokal dengan fallback ID
-      const newItem = {
-        id: res.id || ('M-'+Date.now()),
-        ...data,
-        tanggal: data.tanggal || todayStr(),
-        pertemuan: data.pertemuan || 'P1'
-      };
-      dataMasuk.push(newItem);
-      renderKas();renderStats();renderSaldo();renderPertemuan();closeModal('modalForm');
+      await loadAllData();
+      closeModal('modalForm');
       showToast(`${pos} ditambahkan`,'success');
     } else {
       showToast(res?.error||'Gagal menyimpan','error');
@@ -1760,8 +1843,8 @@ async function savePengeluaranPerJenis(jenis) {
     const res=await api('addKeluar',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      dataKeluar.push({id:res.id||('K-'+Date.now()),...data});
-      renderKas();renderStats();renderSaldo();closeModal('modalForm');
+      await loadAllData();
+      closeModal('modalForm');
       showToast('Pengeluaran ditambahkan','success');
     } else {
       showToast(res?.error||'Gagal menyimpan','error');
@@ -1849,7 +1932,7 @@ function editAcara(id) {
       <button class="btn btn-secondary" style="font-size:12px;padding:8px" onclick="addSesiRow()">+ Tambah Sesi</button>
     </div>
     <div class="form-group"><label class="form-label">Catatan</label><input class="form-input" id="fAcCat" value="${escapeHtml(ac.catatan||'')}"></div>
-    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" onclick="saveEditAcara(${ac.id})">Simpan</button></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveAcara" onclick="saveEditAcara(${ac.id})">Simpan</button></div>
   `);
 }
 function addSesiRow() {
@@ -1861,14 +1944,19 @@ function addSesiRow() {
   list.appendChild(div);
 }
 async function saveEditAcara(id) {
-  const btn=event.target;btn.textContent='Menyimpan...';btn.disabled=true;
+  const btn=document.getElementById('btnSaveAcara');
+  if(btn) { btn.textContent='Menyimpan...'; btn.disabled=true; }
   const sesiRows=document.querySelectorAll('#sesiList [data-sesi]');
   const susunan=[];
   sesiRows.forEach(r=>{const inputs=r.querySelectorAll('input');susunan.push({waktu:inputs[0].value,sesi:inputs[1].value,pj:inputs[2].value});});
   const data={id,nama_acara:document.getElementById('fAcNama').value,tanggal:document.getElementById('fAcTgl').value,lokasi:document.getElementById('fAcLok').value,susunan,catatan:document.getElementById('fAcCat').value};
   const res=await api('updateAcara',data);
-  btn.textContent='Simpan';btn.disabled=false;
-  if(res&&res.success){const idx=dataAcara.findIndex(a=>a.id===id);if(idx>=0){dataAcara[idx]={...dataAcara[idx],...data};}renderAgenda();closeModal('modalForm');showToast('Acara diperbarui','success');}
+  if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
+  if(res&&res.success){
+    await loadAllData();
+    closeModal('modalForm');
+    showToast('Acara diperbarui','success');
+  }
   else showToast(res?.error||'Gagal','error');
 }
 function deleteAcaraItem(id) {
@@ -2246,5 +2334,5 @@ document.addEventListener('DOMContentLoaded', async ()=>{
   }
 });
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1f2b97acba9fd02',t:'MTc4NDcyNjIzNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
