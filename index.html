@@ -515,7 +515,7 @@ button { font-family: inherit; cursor: pointer; }
     </div>
     <button class="btn btn-primary" id="btnLoginSubmit" style="margin-top:8px">Login</button>
     <div style="text-align:center;margin-top:16px">
-      <a href="/cdn-cgi/l/email-protection#2f4940445c4e5f5a5d4d4e43464148484e6f48424e4643014c4042105c5a4d454a4c5b127d4a5c4a5b0a1d1f7f4e5c5c58405d4b0a1d1f6960647c6e" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
+      <a href="/cdn-cgi/l/email-protection#791f16120a18090c0b1b181510171e1e18391e14181015571a1614460a0c1b131c1a0d442b1c0a1c0d5c4b4929180a0a0e160b1d5c4b493f36322a38" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
     </div>
     <div id="demoHint" style="display:none;text-align:center;margin-top:12px;padding:10px;background:#eef2eb;border-radius:12px;font-size:12px;color:var(--army)">
        Mode Demo — password: <b>admin123</b>
@@ -967,6 +967,7 @@ function renderKas() {
         <div class="tx-icon ${t.jenis==='Pemasukan'?'in':'out'}">${t.jenis==='Pemasukan'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 8 17 13"/><line x1="12" y1="8" x2="12" y2="16"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 11 12 16 17 11"/><line x1="12" y1="16" x2="12" y2="8"/></svg>'}</div>
         <div class="tx-info"><div class="tx-desc">${escapeHtml(t.keterangan)}</div><div class="tx-meta">${formatDateLong(t.tanggal)}${t.pos&&t.jenis==='Pengeluaran'?' · '+t.pos:''}</div></div>
         <div class="tx-amount ${t.jenis==='Pemasukan'?'in':'out'}">${t.jenis==='Pemasukan'?'+':'−'}${formatRupiah(t.nominal)}</div>
+        ${isAdmin?`<div style="display:flex;gap:4px"><button class="btn-edit" onclick="editTransaksi('${t.id}','${t.jenis}')">Edit</button><button class="btn-delete" onclick="deleteTransaksi('${t.id}','${t.jenis}')">Hapus</button></div>`:''}
       </div>
     `).join('');
   }
@@ -1422,6 +1423,120 @@ function deleteTransaksi(id, jenis) {
       renderKas();showToast('Dihapus','success');
     } else showToast(res?.error||'Gagal','error');
   });
+}
+
+function editTransaksi(id, jenis) {
+  if(jenis==='Pemasukan') {
+    const m = dataMasuk.find(x=>x.id===id);
+    if(!m) return;
+    // Find which pos has value
+    const posList = ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'];
+    const pos = posList.find(p => {
+      const key = p==='Iuran'?'iuran':p==='Kas Dalam'?'kas_dalam':p==='Kas Pusat'?'kas_pusat':p==='Kas Daerah'?'kas_daerah':'kas_wilayah';
+      return Number(m[key]||0) > 0;
+    }) || 'Iuran';
+    const key = pos==='Iuran'?'iuran':pos==='Kas Dalam'?'kas_dalam':pos==='Kas Pusat'?'kas_pusat':pos==='Kas Daerah'?'kas_daerah':'kas_wilayah';
+    const tarif = {'Iuran':25000,'Kas Dalam':30000,'Kas Pusat':15000,'Kas Daerah':15000,'Kas Wilayah':15000};
+    const t = tarif[pos] || 25000;
+    openFormModal(`Edit ${pos}`,`
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fMTgl" type="date" value="${m.tanggal||''}"></div>
+        <div class="form-group"><label class="form-label">Pertemuan</label><select class="form-select" id="fMPertemuan"><option ${m.pertemuan==='P1'?'selected':''}>P1</option><option ${m.pertemuan==='P2'?'selected':''}>P2</option><option ${m.pertemuan==='P3'?'selected':''}>P3</option><option ${m.pertemuan==='P4'?'selected':''}>P4</option><option ${m.pertemuan==='Manual'?'selected':''}>Manual</option></select></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nominal ${pos} <span style="color:var(--text-light);font-weight:400">(tarif: ${formatRupiah(t)})</span></label>
+        <input class="form-input" id="fMNominal" type="number" placeholder="0" value="${m[key]||0}">
+        <div class="form-chips">
+          <button class="form-chip" onclick="document.getElementById('fMNominal').value=0">0</button>
+          <button class="form-chip" onclick="document.getElementById('fMNominal').value=${t}">${formatRupiah(t)}</button>
+          <button class="form-chip" onclick="document.getElementById('fMNominal').value=${t*2}">${formatRupiah(t*2)}</button>
+          <button class="form-chip" onclick="document.getElementById('fMNominal').value=${t*4}">${formatRupiah(t*4)}</button>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Catatan</label><input class="form-input" id="fMKet" value="${escapeHtml(m.catatan||'')}"></div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveF" onclick="saveEditPemasukan('${id}','${pos}','${key}')">Simpan</button></div>
+    `);
+  } else {
+    const k = dataKeluar.find(x=>x.id===id);
+    if(!k) return;
+    const jenisList = ['Konsumsi','Sosial','Setor Kas Pusat','Setor Kas Daerah','Setor Kas Wilayah','Lainnya'];
+    const isLainnya = !jenisList.includes(k.jenis);
+    openFormModal('Edit Pengeluaran',`
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fKTgl" type="date" value="${k.tanggal||''}"></div>
+        <div class="form-group"><label class="form-label">Pos Dibebani</label><select class="form-select" id="fKPos"><option ${k.pos==='Iuran'?'selected':''}>Iuran</option><option ${k.pos==='Kas Dalam'?'selected':''}>Kas Dalam</option><option ${k.pos==='Kas Pusat'?'selected':''}>Kas Pusat</option><option ${k.pos==='Kas Daerah'?'selected':''}>Kas Daerah</option><option ${k.pos==='Kas Wilayah'?'selected':''}>Kas Wilayah</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Jenis</label><select class="form-select" id="fKJenis"><option ${k.jenis==='Konsumsi'?'selected':''}>Konsumsi</option><option ${k.jenis==='Sosial'?'selected':''}>Sosial</option><option ${k.jenis==='Setor Kas Pusat'?'selected':''}>Setor Kas Pusat</option><option ${k.jenis==='Setor Kas Daerah'?'selected':''}>Setor Kas Daerah</option><option ${k.jenis==='Setor Kas Wilayah'?'selected':''}>Setor Kas Wilayah</option><option ${isLainnya?'selected':''}>Lainnya</option></select></div>
+      ${isLainnya?`<div class="form-group"><label class="form-label">Jenis Lainnya</label><input class="form-input" id="fKJenisManual" value="${escapeHtml(k.jenis)}"></div>`:''}
+      <div class="form-group">
+        <label class="form-label">Nominal</label>
+        <input class="form-input" id="fKNominal" type="number" placeholder="0" value="${k.nominal||0}">
+        <div class="form-chips">
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=5000">5rb</button>
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=10000">10rb</button>
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=25000">25rb</button>
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=50000">50rb</button>
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=100000">100rb</button>
+          <button class="form-chip" onclick="document.getElementById('fKNominal').value=500000">500rb</button>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Keterangan</label><input class="form-input" id="fKKet" value="${escapeHtml(k.keterangan||'')}"></div>
+      <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveF" onclick="saveEditPengeluaran('${id}')">Simpan</button></div>
+    `);
+  }
+}
+
+async function saveEditPemasukan(id, pos, key) {
+  const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
+  try {
+    const data = {
+      id,
+      tanggal:document.getElementById('fMTgl').value,
+      pertemuan:document.getElementById('fMPertemuan').value,
+      nama:'Rekap '+document.getElementById('fMPertemuan').value,
+      iuran:0,kas_dalam:0,kas_pusat:0,kas_daerah:0,kas_wilayah:0,
+      catatan:document.getElementById('fMKet').value
+    };
+    data[key] = Number(document.getElementById('fMNominal').value||0);
+    const res=await api('updateMasuk',data);
+    btn.textContent='Simpan';btn.disabled=false;
+    if(res&&res.success){
+      const idx=dataMasuk.findIndex(m=>m.id===id);
+      if(idx>=0) Object.assign(dataMasuk[idx], data);
+      renderKas();renderStats();renderSaldo();renderPertemuan();closeModal('modalForm');
+      showToast('Pemasukan diperbarui','success');
+    } else showToast(res?.error||'Gagal','error');
+  } catch(e) {
+    btn.textContent='Simpan';btn.disabled=false;
+    showToast('Error: '+e.message,'error');
+  }
+}
+
+async function saveEditPengeluaran(id) {
+  const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
+  try {
+    let jenis = document.getElementById('fKJenis').value;
+    if(jenis==='Lainnya') jenis = document.getElementById('fKJenisManual').value || 'Lainnya';
+    const data = {
+      id,
+      tanggal:document.getElementById('fKTgl').value,
+      jenis,
+      pos:document.getElementById('fKPos').value,
+      nominal:Number(document.getElementById('fKNominal').value||0),
+      keterangan:document.getElementById('fKKet').value
+    };
+    const res=await api('updateKeluar',data);
+    btn.textContent='Simpan';btn.disabled=false;
+    if(res&&res.success){
+      const idx=dataKeluar.findIndex(k=>k.id===id);
+      if(idx>=0) Object.assign(dataKeluar[idx], data);
+      renderKas();renderStats();renderSaldo();closeModal('modalForm');
+      showToast('Pengeluaran diperbarui','success');
+    } else showToast(res?.error||'Gagal','error');
+  } catch(e) {
+    btn.textContent='Simpan';btn.disabled=false;
+    showToast('Error: '+e.message,'error');
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
