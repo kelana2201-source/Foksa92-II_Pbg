@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-<title>FOKSA 92-II PURBALINGGA</title>
+<title>FOKSA 92-II PURBALINGGA — Premium</title>
 <style>
 /* ═══════════════════════════════════════════════════════════
    CSS VARIABLES
@@ -58,19 +58,30 @@ button { font-family: inherit; cursor: pointer; }
 .app-header {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  background: #fff; padding: 10px 14px;
-  padding-top: calc(10px + env(safe-area-inset-top));
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px) saturate(140%);
+  padding: 6px 12px;
+  padding-top: calc(6px + env(safe-area-inset-top));
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  min-height: 52px;
 }
-.header-left { display: flex; align-items: center; gap: 10px; }
+.header-left { display: flex; align-items: center; gap: 9px; }
 .header-logo {
-  width: 42px; height: 42px; border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   background: var(--army); display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; border: 2px solid var(--gold); overflow: hidden;
+  flex-shrink: 0; border: 1.5px solid var(--gold); overflow: hidden;
 }
-.header-logo svg { width: 34px; height: 34px; }
-.header-text h1 { font-size: 14px; font-weight: 800; color: var(--army); line-height: 1.2; }
-.header-text p { font-size: 11px; color: var(--text-sub); font-weight: 500; margin-top: 1px; }
+.header-logo svg { width: 28px; height: 28px; }
+.header-text { display:flex; flex-direction:column; gap:1px; }
+.header-text h1 { font-size: 13px; font-weight: 800; color: var(--army); line-height: 1.15; display:flex; align-items:center; gap:6px; }
+.header-text p { font-size: 10px; color: var(--text-sub); font-weight: 500; margin-top: 0; line-height:1; }
+.header-version {
+  font-size:8px !important; font-weight:800 !important;
+  background: linear-gradient(135deg,#b6893f,#d5b36b);
+  color:#fff !important; padding:2px 6px !important;
+  border-radius:6px !important; letter-spacing:0.3px;
+  display:inline-block !important;
+}
 .header-actions { display: flex; align-items: center; gap: 2px; }
 .header-btn {
   width: 40px; height: 40px; border-radius: 50%;
@@ -97,15 +108,15 @@ button { font-family: inherit; cursor: pointer; }
 .hero-card {
   margin: 14px 14px 0; border-radius: var(--radius);
   background: linear-gradient(135deg, var(--army), var(--army-dark));
-  color: #fff; padding: 26px 22px 32px;
+  color: #fff; padding: 12px 16px 14px; min-height: 56px;
   position: relative; overflow: hidden;
   box-shadow: 0 8px 24px rgba(58,77,42,0.25);
 }
 .hero-waves { position: absolute; bottom: 0; left: 0; right: 0; height: 72px; pointer-events: none; }
 .hero-content { position: relative; z-index: 2; }
 .hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.hero-content h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
-.hero-content p { font-size: 13px; color: var(--gold); font-weight: 500; line-height: 1.5; max-width: 240px; }
+.hero-content h2 { font-size: 16px; font-weight: 800; margin-bottom: 2px; letter-spacing: -0.2px; }
+.hero-content p { font-size: 11px; color: var(--gold); font-weight: 500; line-height: 1.3; max-width: 260px; opacity:0.9; }
 .hero-refresh-btn {
   width: 38px; height: 38px; border-radius: 50%;
   background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.18);
@@ -144,6 +155,61 @@ button { font-family: inherit; cursor: pointer; }
 .stat-label { font-size: 11.5px; color: var(--text-sub); font-weight: 500; margin-bottom: 6px; }
 .stat-value { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.1; letter-spacing: -0.5px; }
 .stat-value.small { font-size: 17px; }
+
+/* ══════════════════════════════════════════════════════════
+   DASHBOARD INSIGHTS
+   ══════════════════════════════════════════════════════════ */
+/* Compact dashboard summary */
+.dashboard-summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.dashboard-summary-block { border-radius:13px; padding:13px; border:1px solid var(--border); min-width:0; }
+.dashboard-summary-block.income { background:#f3faf3; }
+.dashboard-summary-block.expense { background:#fff5f5; }
+body.dark .dashboard-summary-block.income { background:rgba(46,125,50,.12); }
+body.dark .dashboard-summary-block.expense { background:rgba(193,39,45,.12); }
+.dashboard-summary-label { font-size:11px; color:var(--text-sub); font-weight:600; }
+.dashboard-summary-total { font-size:18px; font-weight:800; margin:4px 0 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dashboard-summary-block.income .dashboard-summary-total { color:#2e7d32; }
+.dashboard-summary-block.expense .dashboard-summary-total { color:var(--red); }
+.dashboard-breakdown { display:flex; flex-direction:column; gap:5px; }
+.dashboard-breakdown-row { display:flex; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--text-sub); }
+.dashboard-breakdown-row span:last-child { font-weight:700; color:var(--text); white-space:nowrap; }
+.dashboard-compact-link { display:inline-flex; align-items:center; margin-top:12px; color:var(--army); font-size:11px; font-weight:700; cursor:pointer; }
+@media(max-width:390px) { .dashboard-summary-grid { grid-template-columns:1fr; } }
+
+
+.dashboard-insights { display:flex; flex-direction:column; gap:10px; padding:0 14px; }
+.dashboard-insight-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:var(--shadow); }
+.dashboard-insight-title { font-size:14px; font-weight:800; color:var(--text); }
+.dashboard-insight-sub { font-size:11px; color:var(--text-light); margin-top:3px; }
+.dashboard-insight-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:13px; }
+.dashboard-progress-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+.dashboard-progress-label { font-size:12px; color:var(--text-sub); }
+.dashboard-progress-value { font-size:15px; font-weight:800; color:var(--army); }
+.dashboard-progress-track { height:10px; border-radius:99px; background:#edf0eb; overflow:hidden; }
+.dashboard-progress-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--army),#78945e); transition:width .4s ease; }
+.dashboard-member-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.dashboard-member-chip { padding:5px 9px; border-radius:12px; background:#fde8e8; color:var(--red); font-size:10.5px; font-weight:600; border:1px solid transparent; font-family:inherit; cursor:pointer; transition:all .15s; }
+.dashboard-member-chip:hover { border-color:var(--red); transform:translateY(-1px); }
+.dashboard-member-chip:active { transform:scale(.96); }
+.dashboard-trend { display:flex; align-items:flex-end; gap:8px; height:120px; padding:8px 0 0; border-bottom:1px solid var(--border); }
+.dashboard-bar-item { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; }
+.dashboard-bar { width:100%; max-width:32px; min-height:4px; border-radius:7px 7px 0 0; background:linear-gradient(180deg,var(--gold),#d4920a); }
+.dashboard-bar-label { font-size:9px; color:var(--text-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:54px; }
+.dashboard-bar-value { font-size:9px; color:var(--text-sub); white-space:nowrap; }
+.dashboard-agenda-item { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); }
+.dashboard-agenda-item:last-child { border-bottom:none; }
+.dashboard-agenda-date { width:42px; height:42px; border-radius:11px; background:var(--army); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; }
+.dashboard-agenda-date strong { font-size:16px; line-height:1; }
+.dashboard-agenda-date small { font-size:8px; margin-top:2px; }
+.dashboard-agenda-info { min-width:0; flex:1; }
+.dashboard-agenda-name { font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dashboard-agenda-meta { font-size:10.5px; color:var(--text-light); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dashboard-info-item { padding:9px 0; border-bottom:1px solid var(--border); }
+.dashboard-info-item:last-child { border-bottom:none; }
+.dashboard-info-name { font-size:12.5px; font-weight:700; }
+.dashboard-info-body { font-size:11px; line-height:1.45; color:var(--text-sub); margin-top:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.dashboard-empty { color:var(--text-light); font-size:12px; padding:8px 0; }
+@media(min-width:700px) { .dashboard-insights { display:grid; grid-template-columns:1fr 1fr; } .dashboard-insight-card.wide { grid-column:span 2; } }
 
 /* ══════════════════════════════════════════════════════════
    SALDO PER POS
@@ -380,6 +446,261 @@ button { font-family: inherit; cursor: pointer; }
    ══════════════════════════════════════════════════════════ */
 @media(min-width:480px) { .stats-grid { gap: 12px; } .stat-value { font-size: 24px; } }
 @media(max-width:340px) { .nav-item { min-width: 42px; } .nav-item.active { width: 46px; height: 46px; } }
+
+/* ═══════════════════════════════════════════════════════════
+   FOKSA V2.0 PREMIUM DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --premium-bg: #f3f6fb;
+  --premium-surface: rgba(255,255,255,.78);
+  --premium-surface-solid: #ffffff;
+  --premium-border: rgba(75,91,125,.13);
+  --premium-text: #172033;
+  --premium-muted: #718096;
+  --premium-shadow: 0 18px 45px rgba(35,49,84,.10);
+  --premium-shadow-soft: 0 8px 24px rgba(35,49,84,.08);
+  --premium-navy: #14213d;
+  --premium-blue: #4267d5;
+  --premium-green: #3f8b64;
+  --premium-gold: #cba760;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(203,167,96,.16), transparent 28%),
+    radial-gradient(circle at 95% 20%, rgba(66,103,213,.10), transparent 30%),
+    var(--premium-bg);
+  color: var(--premium-text);
+  letter-spacing: .005em;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(255,255,255,.24), transparent 48%);
+}
+body.dark {
+  --premium-bg: #0b1222;
+  --premium-surface: rgba(20,33,61,.80);
+  --premium-surface-solid: #14213d;
+  --premium-border: rgba(255,255,255,.10);
+  --premium-text: #edf2ff;
+  --premium-muted: #9da9c0;
+  --premium-shadow: 0 20px 48px rgba(0,0,0,.28);
+  --premium-shadow-soft: 0 8px 24px rgba(0,0,0,.22);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(203,167,96,.12), transparent 28%),
+    radial-gradient(circle at 95% 20%, rgba(66,103,213,.16), transparent 30%),
+    var(--premium-bg);
+}
+body.dark::before { background: linear-gradient(135deg, rgba(255,255,255,.035), transparent 48%); }
+body.dark .app-header { background:var(--premium-surface); }
+body.dark .bottom-nav { background:var(--premium-surface); }
+body.dark .modal-sheet { background:var(--premium-surface-solid); }
+body.dark .premium-footer { background: rgba(13,22,41,.76); }
+body.dark .org-profile-card { background: linear-gradient(145deg, rgba(20,33,61,.95), rgba(28,44,77,.88)); }
+body.dark .dashboard-summary-block.income { background: rgba(63,139,100,.14); }
+body.dark .dashboard-summary-block.expense { background: rgba(193,39,45,.14); }
+
+.app-header {
+  min-height: 52px;
+  padding: 6px max(12px, calc((100vw - 1040px)/2 + 12px));
+  background: var(--premium-surface);
+  border-bottom: 1px solid var(--premium-border);
+  box-shadow: 0 8px 30px rgba(20,33,61,.08);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+}
+.header-logo {
+  width: 46px; height: 46px;
+  border: 1px solid rgba(203,167,96,.75);
+  box-shadow: 0 7px 18px rgba(20,33,61,.20), inset 0 0 0 3px rgba(255,255,255,.08);
+}
+.header-text h1 { color: var(--premium-navy); font-size: 14px; letter-spacing: .025em; }
+body.dark .header-text h1 { color: #d8bd7b; }
+.header-text p { color: var(--premium-muted); }
+.header-version {
+  display:inline-flex; align-items:center; margin-left:6px; padding:3px 7px;
+  border-radius:999px; background:rgba(203,167,96,.16); color:#9b762b;
+  font-size:8px; font-weight:800; letter-spacing:.08em; vertical-align:middle;
+}
+body.dark .header-version { color:#e1c47e; background:rgba(203,167,96,.16); }
+.header-btn { color: var(--premium-muted); transition: transform .2s, background .2s, color .2s; }
+.header-btn:hover { color: var(--premium-blue); background: rgba(66,103,213,.10); transform: translateY(-1px); }
+
+.hero-card {
+  max-width: 1040px;
+  margin: 18px auto 0;
+  padding: 30px 26px 36px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, #172b50 0%, #263f70 56%, #3f5f91 100%);
+  box-shadow: 0 22px 45px rgba(20,33,61,.25), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.hero-card::after {
+  content:''; position:absolute; width:230px; height:230px; right:-80px; top:-105px;
+  border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 24px rgba(255,255,255,.035), 0 0 0 48px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.hero-content h2 { font-size: clamp(23px, 4vw, 30px); letter-spacing:-.025em; }
+.hero-content p { color:#e2c77f; font-size:13px; }
+.hero-refresh-btn { box-shadow:0 7px 18px rgba(0,0,0,.16); backdrop-filter:blur(8px); }
+
+.page-section { max-width: 1040px; margin: 0 auto; }
+.page-section.active { animation: premiumPageIn .35s ease both; }
+@keyframes premiumPageIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+.section-title { color:var(--premium-text); letter-spacing:-.015em; font-size:17px; margin-top:28px; }
+.stats-grid { max-width:1040px; margin:0 auto; gap:14px; }
+.stat-card, .saldo-card, .pertemuan-card, .member-card, .tx-card, .agenda-card, .info-card, .arisan-history-card, .dashboard-insight-card {
+  background: var(--premium-surface);
+  border: 1px solid var(--premium-border);
+  box-shadow: var(--premium-shadow-soft);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+.stat-card { border-radius:20px; padding:18px; transition:transform .22s, box-shadow .22s, border-color .22s; }
+.stat-card:hover { transform:translateY(-3px); box-shadow:var(--premium-shadow); border-color:rgba(66,103,213,.25); }
+.stat-icon { box-shadow:0 7px 14px rgba(20,33,61,.08); }
+.stat-value { color:var(--premium-text); }
+.saldo-card { border-radius:22px; padding:24px 20px; }
+.saldo-total-value { color:var(--premium-green); }
+.pertemuan-card, .member-card, .tx-card, .agenda-card, .info-card, .arisan-history-card { border-radius:18px; }
+.tx-card, .member-card { transition:transform .18s, box-shadow .18s; }
+.tx-card:hover, .member-card:hover { transform:translateY(-2px); box-shadow:var(--premium-shadow-soft); }
+.search-bar { max-width:1040px; margin-left:auto; margin-right:auto; }
+.search-bar input, .form-input, .form-select, .form-textarea {
+  background: rgba(255,255,255,.68); border:1px solid var(--premium-border); border-radius:14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 12px rgba(20,33,61,.035);
+}
+body.dark .search-bar input, body.dark .form-input, body.dark .form-select, body.dark .form-textarea { background:rgba(9,18,36,.60); color:var(--premium-text); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--premium-blue); box-shadow:0 0 0 4px rgba(66,103,213,.13); }
+.form-label { color:var(--premium-muted); font-size:12px; letter-spacing:.02em; }
+.btn { border-radius:14px; box-shadow:0 7px 16px rgba(20,33,61,.07); transition:transform .18s, box-shadow .18s, filter .18s; }
+.btn:hover { transform:translateY(-1px); box-shadow:0 10px 20px rgba(20,33,61,.12); filter:brightness(1.025); }
+.btn-primary { background:linear-gradient(135deg,#314f91,#4267d5); }
+.btn-gold { background:linear-gradient(135deg,#b6893f,#d5b36b); }
+.btn-danger { background:linear-gradient(135deg,#a91e2c,#d33c45); }
+.btn-outline { border-color:rgba(63,139,100,.55); color:var(--premium-green); }
+.kas-tabs, .info-chips { max-width:1040px; margin-left:auto; margin-right:auto; }
+.kas-tab, .info-chip, .form-chip { box-shadow:0 4px 10px rgba(20,33,61,.04); }
+.kas-tab.active, .info-chip.active { background:linear-gradient(135deg,#263f70,#4267d5); box-shadow:0 8px 18px rgba(66,103,213,.22); }
+
+.bottom-nav-wrapper { width:min(94%, 540px); bottom:18px; }
+.bottom-nav {
+  padding:7px 8px; background:var(--premium-surface); border:1px solid var(--premium-border);
+  box-shadow:0 16px 38px rgba(20,33,61,.20); backdrop-filter:blur(22px) saturate(145%); -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.nav-item { min-width:56px; padding:8px 6px; }
+.nav-item svg { width:21px; height:21px; }
+.nav-item.active { background:linear-gradient(145deg,#2F4A2B,#3A4D2A); box-shadow:0 10px 22px rgba(58,77,42,.35); }
+.nav-item:not(.active):hover { background:rgba(66,103,213,.09); }
+.admin-fab { background:linear-gradient(145deg,#263f70,#4267d5); box-shadow:0 12px 24px rgba(20,33,61,.28); transition: transform .3s cubic-bezier(0.4,0,0.2,1), opacity .3s; }
+.admin-fab.hide { transform: translateY(120px) scale(0.8); opacity:0; pointer-events:none; }
+
+.modal-overlay { background:rgba(8,15,29,.58); backdrop-filter:blur(5px); }
+.modal-sheet { background:var(--premium-surface-solid); border:1px solid var(--premium-border); box-shadow:0 -18px 50px rgba(0,0,0,.22); }
+.modal-title { letter-spacing:-.02em; }
+.modal-handle { background:linear-gradient(90deg,#b7c2d4,#d5b36b,#b7c2d4); }
+.toast { border:1px solid rgba(255,255,255,.12); box-shadow:0 12px 24px rgba(0,0,0,.20); }
+.loading-overlay { backdrop-filter:blur(8px); }
+
+.dashboard-insights { gap:14px; }
+.dashboard-insight-card { border-radius:20px; }
+.dashboard-summary-block { border-radius:16px; }
+.org-profile-card {
+  margin:0 14px 12px; padding:22px; border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(239,244,252,.72));
+  border:1px solid var(--premium-border); box-shadow:var(--premium-shadow); backdrop-filter:blur(16px);
+}
+.org-profile-head { display:flex; align-items:center; gap:15px; }
+.org-profile-logo { width:70px; height:70px; border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; background:linear-gradient(145deg,#172b50,#4267d5); border:1px solid rgba(203,167,96,.65); box-shadow:0 10px 22px rgba(20,33,61,.20); font-size:16px; font-weight:900; letter-spacing:.05em; flex-shrink:0; }
+.org-profile-logo span { font-size:10px; color:#e2c77f; margin-top:2px; }
+.org-profile-kicker { color:var(--premium-green); font-size:9px; font-weight:800; letter-spacing:.14em; }
+.org-profile-title { color:var(--premium-text); font-size:18px; font-weight:850; margin-top:4px; }
+.org-profile-subtitle { color:var(--premium-muted); font-size:11px; margin-top:4px; }
+.org-profile-body { color:var(--premium-muted); font-size:13px; line-height:1.65; margin-top:18px; }
+.org-profile-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+.org-profile-tags span { padding:6px 10px; border-radius:999px; background:rgba(66,103,213,.10); color:var(--premium-blue); font-size:10px; font-weight:700; }
+.admin-panel-head { text-align:center; padding:8px 0 18px; }
+.admin-avatar { width:62px; height:62px; border-radius:20px; background:linear-gradient(145deg,#a91e2c,#e14b53); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 11px; font-size:13px; font-weight:900; box-shadow:0 10px 22px rgba(193,39,45,.28); }
+.admin-panel-actions { display:flex; flex-direction:column; gap:10px; }
+.admin-action { justify-content:flex-start; text-align:left; padding:14px 16px; }
+.premium-footer { max-width:1040px; margin:40px auto 122px; padding:18px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--premium-muted); border-top:1px solid var(--premium-border); font-size:10px; }
+.premium-footer-brand { display:flex; align-items:center; gap:8px; color:var(--premium-text); letter-spacing:.04em; }
+.premium-footer-dot { width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,#d5b36b,#4267d5); box-shadow:0 0 0 4px rgba(66,103,213,.10); }
+.premium-footer-meta { text-align:right; }
+@media(max-width:600px) { .premium-footer { margin-top:28px; flex-direction:column; align-items:flex-start; } .premium-footer-meta { text-align:left; } }
+
+
+/* Payment percentage lines and member history */
+.payment-status-list { display:flex; flex-direction:column; gap:14px; }
+.payment-status-item { display:flex; flex-direction:column; gap:7px; }
+.payment-status-label { display:flex; justify-content:space-between; gap:10px; color:var(--premium-muted); font-size:12px; }
+.payment-status-label strong { font-size:15px; }
+.payment-paid-text { color:var(--premium-green); }
+.payment-unpaid-text { color:var(--red); }
+.payment-status-track { height:9px; border-radius:99px; overflow:hidden; background:rgba(113,128,150,.16); }
+.payment-status-fill { height:100%; border-radius:99px; transition:width .55s ease; }
+.payment-paid-fill { background:linear-gradient(90deg,#3f8b64,#80bd8e); }
+.payment-unpaid-fill { background:linear-gradient(90deg,#c1272d,#ef7676); }
+.kas-member-history-panel { margin:14px; padding:18px; }
+.kas-history-icon { width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:10px; color:var(--premium-blue); background:rgba(66,103,213,.10); font-size:20px; }
+.kas-member-history-select { margin-bottom:12px; }
+.member-history-summary { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 0 13px; border-bottom:1px solid var(--premium-border); color:var(--premium-green); }
+.member-history-summary div { display:flex; flex-direction:column; gap:3px; }
+.member-history-summary div strong { color:var(--premium-text); font-size:13px; }
+.member-history-summary div span { color:var(--premium-muted); font-size:10px; }
+.member-history-item { padding:12px 0; border-bottom:1px solid var(--premium-border); }
+.member-history-item:last-child { border-bottom:none; }
+.member-history-item-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.member-history-item-head > strong { color:var(--premium-green); font-size:13px; }
+.member-history-date { color:var(--premium-text); font-size:12.5px; font-weight:750; }
+.member-history-meeting { color:var(--premium-muted); font-size:10.5px; margin-top:3px; }
+.member-history-positions { display:flex; flex-direction:column; gap:4px; margin-top:9px; }
+.member-history-positions div { display:flex; justify-content:space-between; font-size:11px; color:var(--premium-muted); }
+.member-history-positions strong { color:var(--premium-text); }
+.member-history-note { color:var(--premium-muted); font-size:10.5px; margin-top:8px; }
+.member-history-empty { color:var(--premium-muted); text-align:center; font-size:12px; padding:18px 8px 4px; }
+@media(max-width:420px) { .kas-member-history-panel { margin:12px 14px; } }
+
+
+.kas-report-panel { margin:14px; padding:18px; }
+.kas-report-filters { padding-bottom:4px; }
+.report-preview-shell { max-height:390px; overflow:auto; margin-top:4px; border:1px solid var(--premium-border); border-radius:14px; background:rgba(255,255,255,.52); }
+body.dark .report-preview-shell { background:rgba(8,16,32,.38); }
+#kasReportPrintArea { padding:16px; color:var(--premium-text); font-size:10px; background:transparent; }
+.report-brand { display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:2px solid var(--premium-gold); }
+.report-brand-mark { width:42px; height:42px; border-radius:12px; background:linear-gradient(145deg,#172b50,#4267d5); color:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; font-weight:900; font-size:9px; line-height:1.1; }
+.report-brand-mark span { color:#e2c77f; font-size:8px; }
+.report-org-name { font-size:13px; font-weight:850; letter-spacing:.03em; }
+.report-title { font-size:11px; color:var(--premium-muted); margin-top:3px; }
+.report-meta { display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; margin:12px 0; color:var(--premium-muted); }
+.report-meta strong { color:var(--premium-text); }
+.report-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:14px; }
+.report-summary div { padding:8px; border-radius:9px; background:rgba(66,103,213,.08); display:flex; flex-direction:column; gap:3px; }
+.report-summary span { color:var(--premium-muted); font-size:9px; }
+.report-summary strong { color:var(--premium-text); font-size:11px; }
+.report-section-title { font-size:12px; margin:14px 0 7px; color:var(--premium-text); }
+.report-table-wrap { overflow-x:auto; }
+.report-table-wrap table { width:100%; min-width:650px; border-collapse:collapse; font-size:9px; }
+.report-table-wrap th { background:#172b50; color:#fff; text-align:left; padding:6px; white-space:nowrap; }
+.report-table-wrap td { border-bottom:1px solid var(--premium-border); padding:6px; color:var(--premium-text); white-space:nowrap; }
+.report-empty { text-align:center; color:var(--premium-muted); padding:12px !important; }
+.report-note { color:#a66e1d; background:rgba(203,167,96,.12); padding:7px 9px; border-radius:8px; font-size:9px; }
+.report-signature { display:flex; justify-content:space-between; gap:30px; margin-top:30px; text-align:center; color:var(--premium-text); font-size:10px; }
+.report-actions { margin-top:12px; }
+@media(max-width:430px) { .report-meta, .report-summary { grid-template-columns:1fr; } .report-preview-shell { max-height:330px; } }
+@media print {
+  @page { size:A4 portrait; margin:12mm; }
+  body * { visibility:hidden !important; }
+  #kasReportPrintArea, #kasReportPrintArea * { visibility:visible !important; }
+  #kasReportPrintArea { position:absolute !important; left:0 !important; top:0 !important; width:100% !important; padding:0 !important; color:#111 !important; background:#fff !important; font-size:10px !important; }
+  #kasReportPrintArea .report-table-wrap { overflow:visible !important; }
+  #kasReportPrintArea .report-table-wrap table { min-width:0 !important; font-size:8px !important; }
+  #kasReportPrintArea .report-table-wrap th { background:#172b50 !important; color:#fff !important; }
+  #kasReportPrintArea .report-table-wrap td, #kasReportPrintArea .report-meta, #kasReportPrintArea .report-title, #kasReportPrintArea .report-note { color:#111 !important; }
+}
+
 </style>
 </head>
 <body>
@@ -397,7 +718,7 @@ button { font-family: inherit; cursor: pointer; }
     </div>
     <div class="header-text">
       <h1>FOKSA 92-II PURBALINGGA</h1>
-      <p>Dashboard Organisasi</p>
+      <p>Dashboard Organisasi <span class="header-version">V2.0 PREMIUM</span></p>
     </div>
   </div>
   <div class="header-actions">
@@ -447,7 +768,9 @@ button { font-family: inherit; cursor: pointer; }
   <div class="section-title">Saldo Per Pos</div>
   <div class="saldo-card" id="saldoCard"></div>
 
-  <div class="section-title">Pemasukan per Pertemuan</div>
+  <div id="dashboardInsights"></div>
+
+  <div class="section-title">Pertemuan Terakhir</div>
   <div id="pertemuanList"></div>
 </section>
 
@@ -486,6 +809,12 @@ button { font-family: inherit; cursor: pointer; }
   <div id="infoContent"></div>
 </section>
 
+<!-- ═══ PREMIUM FOOTER ═══ -->
+<footer class="premium-footer">
+  <div class="premium-footer-brand"><span class="premium-footer-dot"></span><strong>FOKSA 92-II PURBALINGGA</strong></div>
+  <div class="premium-footer-meta">Portal Organisasi · V2.0 Premium · 2026</div>
+</footer>
+
 <!-- ═══ BOTTOM NAV ═══ -->
 <div class="bottom-nav-wrapper">
   <nav class="bottom-nav">
@@ -515,7 +844,7 @@ button { font-family: inherit; cursor: pointer; }
     </div>
     <button class="btn btn-primary" id="btnLoginSubmit" style="margin-top:8px">Login</button>
     <div style="text-align:center;margin-top:16px">
-      <a href="/cdn-cgi/l/email-protection#6f0900041c0e1f1a1d0d0e03060108080e2f08020e0603410c0002501c1a0d050a0c1b523d0a1c0a1b4a5d5f3f0e1c1c18001d0b4a5d5f2920243c2e" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
+      <a href="/cdn-cgi/l/email-protection#5d3b32362e3c2d282f3f3c3134333a3a3c1d3a303c3431733e3230622e283f37383e29600f382e3829786f6d0d3c2e2e2a322f39786f6d1b12160e1c" style="font-size:12.5px;color:var(--text-sub)">Lupa Password?</a>
     </div>
     <div id="demoHint" style="display:none;text-align:center;margin-top:12px;padding:10px;background:#eef2eb;border-radius:12px;font-size:12px;color:var(--army)">
        Mode Demo — password: <b>admin123</b>
@@ -553,7 +882,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ═══════════════════════════════════════════════════════════
    KONFIGURASI
    ═══════════════════════════════════════════════════════════ */
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxMRUTk14_ZAXK5q0qiMjkh74TlDVvKmFLgPkuPCG_-WEzXpmeeeMsiXTzr3tbVP7Mvow/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxlUUkQhIRNITf5LCFvE3FRr8DO0A7gTL-dObKordFpr0viPCrwTIFmjwBMjHcZj3yl/exec';
 const ADMIN_EMAIL = 'foksapurbalingga@gmail.com';
 
 /* ═══════════════════════════════════════════════════════════
@@ -565,8 +894,10 @@ let currentPage = 'beranda';
 let activeKasTab = 'Semua';
 let kasSubView = null; // null = pilihan awal, 'pemasukan' atau 'pengeluaran'
 let kasCategory = null; // kategori terpilih (nama pos atau jenis)
+let kasHistoryMemberNo = '';
 let activeInfoTab = 'Pengumuman';
 let activeAgendaTab = 'Susunan Acara';
+let activeSusunanId = null; // null = daftar, berisi ID = halaman detail susunan acara
 // Initialize dengan array kosong dulu (akan diisi setelah dummy data didefinisikan)
 let dataAnggota = [];
 let dataMasuk = [];
@@ -577,6 +908,8 @@ let dataAcara = [];
 let dataPresensi = [];
 let dataInfo = [];
 let saldoAwal = {'Iuran':0,'Kas Dalam':0,'Kas Pusat':0,'Kas Daerah':0,'Kas Wilayah':0};
+let orgName = 'FOKSA 92-II PURBALINGGA';
+let orgSubtitle = 'Dashboard Organisasi';
 let pendingConfirm = null;
 
 /* ═══════════════════════════════════════════════════════════
@@ -664,6 +997,37 @@ function getInitials(n) { return n.split(' ').map(w=>w[0]).slice(0,2).join('').t
 function escapeHtml(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 function todayStr() { return new Date().toISOString().split('T')[0]; }
 
+
+// Opsi anggota untuk input pembayaran kas masuk.
+function memberOptions(selectedNo) {
+  const selected = selectedNo === undefined || selectedNo === null ? '' : String(selectedNo);
+  let html = '<option value="">Pilih nama anggota yang membayar</option>';
+  const members = Array.isArray(dataAnggota) ? dataAnggota.slice().sort((a,b) => Number(a.no||0) - Number(b.no||0)) : [];
+  members.forEach(a => {
+    const value = String(a.no);
+    html += `<option value="${escapeHtml(value)}" ${value === selected ? 'selected' : ''}>${escapeHtml(value + ' — ' + (a.nama || 'Tanpa nama'))}</option>`;
+  });
+  // Dipertahankan untuk data lama yang masih berupa rekap umum.
+  html += `<option value="0" ${selected === '0' ? 'selected' : ''}>Rekap umum / lainnya</option>`;
+  return html;
+}
+
+function readPemasukanMember(selectId, pertemuan) {
+  const select = document.getElementById(selectId);
+  const value = select ? select.value : '';
+  if (value === '') {
+    showToast('Pilih nama anggota yang membayar terlebih dahulu', 'error');
+    return null;
+  }
+  if (value === '0') return { no: 0, nama: 'Rekap ' + (pertemuan || 'umum') };
+  const member = dataAnggota.find(a => String(a.no) === String(value));
+  if (!member) {
+    showToast('Anggota tidak ditemukan', 'error');
+    return null;
+  }
+  return { no: Number(member.no), nama: member.nama };
+}
+
 function showLoading() { document.getElementById('loadingOverlay').classList.add('show'); }
 function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
 function showToast(msg, type) {
@@ -701,10 +1065,9 @@ document.querySelectorAll('.modal-sheet').forEach(s => {
     e.stopImmediatePropagation();
   });
 });
-// Prevent form submission on Enter key in modal inputs
+// Allow Enter for login & forms, only prevent accidental double-submit
 document.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && e.target.closest('.modal-sheet')) {
-    e.preventDefault();
+  if(e.key === 'Enter' && e.target.tagName === 'TEXTAREA') {
     e.stopPropagation();
   }
 });
@@ -714,9 +1077,13 @@ document.addEventListener('keydown', e => {
    ═══════════════════════════════════════════════════════════ */
 async function api(action, payload) {
   if (!GAS_URL) return null;
-  const url = GAS_URL + (payload ? '' : '?action=' + action);
+  const url = GAS_URL + (payload ? '' : '?action=' + encodeURIComponent(action));
   const opts = payload
-    ? { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action, data: payload}) }
+    ? {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({action, data: payload, token: action === 'login' ? '' : authToken})
+      }
     : { method:'GET' };
   try {
     const res = await fetch(url, opts);
@@ -724,14 +1091,14 @@ async function api(action, payload) {
   } catch(e) { console.error(e); showToast('Koneksi gagal', 'error'); return null; }
 }
 
-async function loadAllData() {
+async function loadAllData(silent = false) {
   try {
     if (GAS_URL) {
-      showLoading();
+      if (!silent) showLoading();
       
       // Load data penting dulu (anggota, keuangan, config untuk saldo awal)
-      const [a,m,k,cfg] = await Promise.all([
-        api('getAnggota'), api('getMasuk'), api('getKeluar'), api('getConfig')
+      const [a,m,k,cfg,logo] = await Promise.all([
+        api('getAnggota'), api('getMasuk'), api('getKeluar'), api('getConfig'), api('getLogo')
       ]);
       
       if(a&&a.success&&a.data) dataAnggota = a.data;
@@ -747,11 +1114,16 @@ async function loadAllData() {
           'Kas Daerah': Number(cfg.data['SaldoAwal_KasDaerah']||0),
           'Kas Wilayah': Number(cfg.data['SaldoAwal_KasWilayah']||0)
         };
+        orgName = String(cfg.data.OrgName || orgName);
+        orgSubtitle = String(cfg.data.OrgSubtitle || orgSubtitle);
+        document.querySelector('.header-text h1').textContent = orgName;
+        document.querySelector('.header-text p').innerHTML = escapeHtml(orgSubtitle) + ' <span class="header-version">V2.0 PREMIUM</span>';
       }
+      if(logo&&logo.success&&logo.data) applyLogoData(logo.data);
       
       // Render dulu dengan data penting
       renderAll();
-      hideLoading();
+      if (!silent) hideLoading();
       
       // Load data lainnya di background (tidak blocking UI)
       setTimeout(async () => {
@@ -770,14 +1142,15 @@ async function loadAllData() {
         if(currentPage==='arisan') renderArisan();
         if(currentPage==='agenda') renderAgenda();
         if(currentPage==='info') renderInfo();
+        if(currentPage==='beranda') renderDashboardInsights();
       }, 100);
       
       const fromServer = a&&a.success&&m&&m.success;
       if (fromServer) {
-        showToast('Data dimuat dari server', 'success');
+        if (!silent) showToast('Data dimuat dari server', 'success');
         updateConnectionStatus(true);
       } else {
-        showToast('Menggunakan data lokal', 'success');
+        if (!silent) showToast('Menggunakan data lokal', 'success');
         updateConnectionStatus(false);
       }
     } else {
@@ -785,7 +1158,7 @@ async function loadAllData() {
       dataArisan=DUMMY_ARISAN; dataAgenda=DUMMY_AGENDA; dataAcara=DUMMY_ACARA;
       dataPresensi=DUMMY_PRESENSI; dataInfo=DUMMY_INFO;
       saldoAwal = SALDO_AWAL_DUMMY;
-      showToast('Mode Demo — Offline');
+      if (!silent) showToast('Mode Demo — Offline');
       updateConnectionStatus(false);
       renderAll();
     }
@@ -796,10 +1169,17 @@ async function loadAllData() {
     dataArisan=DUMMY_ARISAN; dataAgenda=DUMMY_AGENDA; dataAcara=DUMMY_ACARA;
     dataPresensi=DUMMY_PRESENSI; dataInfo=DUMMY_INFO;
     saldoAwal = SALDO_AWAL_DUMMY;
-    hideLoading();
+    if (!silent) hideLoading();
     renderAll();
-    showToast('Error memuat data, menggunakan data lokal','error');
+    if (!silent) showToast('Error memuat data, menggunakan data lokal','error');
   }
+}
+
+
+// Segarkan data tanpa mengunci layar. Dipakai setelah penyimpanan berhasil
+// agar modal segera tertutup dan pesan berhasil langsung terlihat.
+function refreshDataInBackground() {
+  loadAllData(true).catch(err => console.error('Background refresh error:', err));
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -850,6 +1230,7 @@ function renderAll() {
     renderHero();
     renderStats();
     renderSaldo();
+    renderDashboardInsights();
     renderPertemuan();
     renderAnggota();
     renderKas();
@@ -897,18 +1278,163 @@ function renderSaldo() {
   document.getElementById('saldoCard').innerHTML = `<h3>Saldo Per Pos</h3><div class="saldo-layout"><div class="donut-wrap"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${R}" fill="none" stroke="#ececec" stroke-width="14"/>${arcs}</svg><div class="donut-center"><div class="donut-center-label">TOTAL</div><div class="donut-center-value">${formatRupiah(totalAll)}</div></div></div><div class="saldo-list">${legend}</div></div><div class="saldo-total"><span class="saldo-total-label">Total Saldo Seluruh Pos</span><span class="saldo-total-value">${formatRupiah(totalAll)}</span></div>`;
 }
 
-function renderPertemuan() {
-  const meetings = dataMasuk.slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
-  if(!meetings.length) { document.getElementById('pertemuanList').innerHTML='<div class="empty-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Belum ada pemasukan.</div>'; return; }
-  let html='';
-  meetings.forEach(m=>{
-    const total=Number(m.iuran||0)+Number(m.kas_dalam||0)+Number(m.kas_pusat||0)+Number(m.kas_daerah||0)+Number(m.kas_wilayah||0);
-    const pos=[{n:'Iuran',v:Number(m.iuran||0)},{n:'Kas Dalam',v:Number(m.kas_dalam||0)},{n:'Kas Pusat',v:Number(m.kas_pusat||0)},{n:'Kas Daerah',v:Number(m.kas_daerah||0)},{n:'Kas Wilayah',v:Number(m.kas_wilayah||0)}].filter(p=>p.v>0);
-    html+=`<div class="pertemuan-card"><div class="pertemuan-header"><span class="pertemuan-title">📅 ${formatDate(m.tanggal)} — ${m.pertemuan||''}</span><span class="pertemuan-total">${formatRupiah(total)}</span></div><div class="pertemuan-rows">${pos.map(p=>`<div class="pertemuan-row"><span class="pertemuan-row-label">${p.n}</span><span class="pertemuan-row-value">${formatRupiah(p.v)}</span></div>`).join('')}</div></div>`;
+function getMeetingGroups() {
+  const groups = {};
+  (Array.isArray(dataMasuk) ? dataMasuk : []).forEach(m => {
+    const tanggal = String(m.tanggal || '');
+    const pertemuan = String(m.pertemuan || 'Manual');
+    const key = tanggal + '|' + pertemuan;
+    if (!groups[key]) {
+      groups[key] = {
+        tanggal, pertemuan, rows: [], members: new Map(),
+        iuran: 0, kas_dalam: 0, kas_pusat: 0, kas_daerah: 0, kas_wilayah: 0
+      };
+    }
+    const g = groups[key];
+    g.rows.push(m);
+    g.iuran += Number(m.iuran || 0);
+    g.kas_dalam += Number(m.kas_dalam || 0);
+    g.kas_pusat += Number(m.kas_pusat || 0);
+    g.kas_daerah += Number(m.kas_daerah || 0);
+    g.kas_wilayah += Number(m.kas_wilayah || 0);
+    const no = Number(m.no || 0);
+    const nama = String(m.nama || '').trim();
+    if (no > 0 || (nama && !/^rekap/i.test(nama))) {
+      const memberKey = no > 0 ? 'no:' + no : 'nama:' + nama.toLowerCase();
+      g.members.set(memberKey, { no, nama: nama || 'Tanpa nama' });
+    }
   });
-  document.getElementById('pertemuanList').innerHTML = html;
+  return Object.values(groups).map(g => ({
+    ...g,
+    total: g.iuran + g.kas_dalam + g.kas_pusat + g.kas_daerah + g.kas_wilayah,
+    memberCount: g.members.size,
+    members: Array.from(g.members.values())
+  })).sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
 }
 
+function renderDashboardInsights() {
+  const el = document.getElementById('dashboardInsights');
+  if (!el) return;
+  const stats = calcStats();
+  const posOrder = ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'];
+  const pemasukan = {'Iuran':0,'Kas Dalam':0,'Kas Pusat':0,'Kas Daerah':0,'Kas Wilayah':0};
+  const pengeluaran = {'Iuran':0,'Kas Dalam':0,'Kas Pusat':0,'Kas Daerah':0,'Kas Wilayah':0};
+
+  (Array.isArray(dataMasuk) ? dataMasuk : []).forEach(m => {
+    pemasukan.Iuran += Number(m.iuran || 0);
+    pemasukan['Kas Dalam'] += Number(m.kas_dalam || 0);
+    pemasukan['Kas Pusat'] += Number(m.kas_pusat || 0);
+    pemasukan['Kas Daerah'] += Number(m.kas_daerah || 0);
+    pemasukan['Kas Wilayah'] += Number(m.kas_wilayah || 0);
+  });
+  (Array.isArray(dataKeluar) ? dataKeluar : []).forEach(k => {
+    if (pengeluaran[k.pos] !== undefined) pengeluaran[k.pos] += Number(k.nominal || 0);
+  });
+
+  const breakdown = values => posOrder.map(pos => `<div class="dashboard-breakdown-row"><span>${pos}</span><span>${formatRupiah(values[pos])}</span></div>`).join('');
+  const groups = getMeetingGroups();
+  const latest = groups[0];
+  const activeCount = (Array.isArray(dataAnggota) ? dataAnggota : []).filter(a => String(a.status || '').toLowerCase() === 'aktif').length;
+
+  let html = '<div class="section-title" style="margin-top:24px">Ringkasan Kas</div><div class="dashboard-insights">';
+  html += `<div class="dashboard-insight-card wide">
+    <div class="dashboard-insight-head"><div><div class="dashboard-insight-title">Pemasukan & Pengeluaran</div><div class="dashboard-insight-sub">Rincian berdasarkan pos kas</div></div><div style="font-size:12px;font-weight:700;color:var(--army)">Saldo ${formatRupiah(stats.saldo)}</div></div>
+    <div class="dashboard-summary-grid">
+      <div class="dashboard-summary-block income"><div class="dashboard-summary-label">Total Pemasukan</div><div class="dashboard-summary-total">${formatRupiah(stats.pemasukan)}</div><div class="dashboard-breakdown">${breakdown(pemasukan)}</div></div>
+      <div class="dashboard-summary-block expense"><div class="dashboard-summary-label">Total Pengeluaran</div><div class="dashboard-summary-total">${formatRupiah(stats.pengeluaran)}</div><div class="dashboard-breakdown">${breakdown(pengeluaran)}</div></div>
+    </div>
+    <span class="dashboard-compact-link" onclick="openDashboardKas()">Lihat rincian transaksi di Kas →</span>
+  </div>`;
+
+  if (latest) {
+    const percent = activeCount ? Math.min(100, Math.round(latest.memberCount / activeCount * 100)) : 0;
+    const unpaidPercent = activeCount ? 100 - percent : 0;
+    html += `<div class="dashboard-insight-card wide"><div class="dashboard-insight-head"><div><div class="dashboard-insight-title">Status Pembayaran Terbaru</div><div class="dashboard-insight-sub">${formatDateLong(latest.tanggal)} · ${escapeHtml(latest.pertemuan)}</div></div><div style="font-size:18px;font-weight:800;color:var(--army)">${latest.memberCount}/${activeCount}</div></div><div class="payment-status-list"><div class="payment-status-item"><div class="payment-status-label"><span>Anggota tercatat membayar</span><strong class="payment-paid-text">${percent}%</strong></div><div class="payment-status-track"><div class="payment-status-fill payment-paid-fill" style="width:${percent}%"></div></div></div><div class="payment-status-item"><div class="payment-status-label"><span>Belum tercatat membayar</span><strong class="payment-unpaid-text">${unpaidPercent}%</strong></div><div class="payment-status-track"><div class="payment-status-fill payment-unpaid-fill" style="width:${unpaidPercent}%"></div></div></div></div></div>`;
+    html += `<div class="dashboard-insight-card wide"><div class="dashboard-insight-head"><div><div class="dashboard-insight-title">Pertemuan Terakhir</div><div class="dashboard-insight-sub">${formatDateLong(latest.tanggal)} · ${escapeHtml(latest.pertemuan)}</div></div><div style="font-size:18px;font-weight:800;color:var(--army)">${formatRupiah(latest.total)}</div></div><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-sub)"><span>${latest.memberCount} anggota tercatat membayar</span><span class="dashboard-compact-link" style="margin-top:0" onclick="openDashboardKas()">Lihat detail →</span></div></div>`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function memberHistoryOptions(selectedNo) {
+  const selected = String(selectedNo || '');
+  let html = '<option value="">Pilih nomor / nama anggota</option>';
+  const members = Array.isArray(dataAnggota) ? dataAnggota.slice().sort((a,b) => Number(a.no||0) - Number(b.no||0)) : [];
+  members.forEach(a => {
+    const no = String(a.no || '');
+    html += `<option value="${escapeHtml(no)}" ${no === selected ? 'selected' : ''}>No. ${escapeHtml(no)} — ${escapeHtml(a.nama || 'Tanpa nama')}</option>`;
+  });
+  return html;
+}
+
+function getMemberPaymentHistoryData(no) {
+  const member = (Array.isArray(dataAnggota) ? dataAnggota : []).find(a => String(a.no) === String(no));
+  const name = member ? member.nama : 'Anggota';
+  const nameKey = String(name || '').trim().toLowerCase();
+  const rows = (Array.isArray(dataMasuk) ? dataMasuk : []).filter(m => Number(m.no || 0) === Number(no) || (Number(m.no || 0) === 0 && String(m.nama || '').trim().toLowerCase() === nameKey));
+  const groups = {};
+  rows.forEach(m => {
+    const key = String(m.tanggal || '') + '|' + String(m.pertemuan || 'Manual');
+    if (!groups[key]) groups[key] = { tanggal:m.tanggal, pertemuan:m.pertemuan || 'Manual', catatan:m.catatan || '', total:0, pos:{} };
+    const g = groups[key];
+    [['Iuran', Number(m.iuran || 0)], ['Kas Dalam', Number(m.kas_dalam || 0)], ['Kas Pusat', Number(m.kas_pusat || 0)], ['Kas Daerah', Number(m.kas_daerah || 0)], ['Kas Wilayah', Number(m.kas_wilayah || 0)]].forEach(([pos, value]) => {
+      if (value > 0) { g.pos[pos] = (g.pos[pos] || 0) + value; g.total += value; }
+    });
+    if (m.catatan) g.catatan = m.catatan;
+  });
+  const history = Object.values(groups).sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+  return { name, history, total: history.reduce((sum,g) => sum + g.total, 0) };
+}
+
+function buildMemberHistoryCards(history) {
+  return history.map(g => `<div class="member-history-item"><div class="member-history-item-head"><div><div class="member-history-date">${formatDateLong(g.tanggal)}</div><div class="member-history-meeting">${escapeHtml(g.pertemuan)}</div></div><strong>${formatRupiah(g.total)}</strong></div><div class="member-history-positions">${Object.entries(g.pos).map(([pos,value]) => `<div><span>${pos}</span><strong>${formatRupiah(value)}</strong></div>`).join('')}</div>${g.catatan ? `<div class="member-history-note">📝 ${escapeHtml(g.catatan)}</div>` : ''}</div>`).join('');
+}
+
+function renderKasMemberHistory(memberNo) {
+  kasHistoryMemberNo = String(memberNo || '');
+  const el = document.getElementById('kasMemberHistoryContent');
+  if (!el) return;
+  if (!kasHistoryMemberNo) {
+    el.innerHTML = '<div class="member-history-empty">Pilih anggota untuk melihat riwayat pembayarannya.</div>';
+    return;
+  }
+  const result = getMemberPaymentHistoryData(kasHistoryMemberNo);
+  if (!result.history.length) {
+    el.innerHTML = `<div class="member-history-empty"><strong>${escapeHtml(result.name)}</strong> belum memiliki riwayat pembayaran.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="member-history-summary"><div><strong>${escapeHtml(result.name)}</strong><span>Riwayat pembayaran</span></div><strong>${formatRupiah(result.total)}</strong></div>${buildMemberHistoryCards(result.history)}`;
+}
+
+function showMemberPaymentHistory(no, encodedName) {
+  const result = getMemberPaymentHistoryData(no);
+  const name = result.name || decodeURIComponent(encodedName || 'Anggota');
+  let body = `<div style="padding:4px 0 10px"><div style="font-size:15px;font-weight:800;color:var(--text)">${escapeHtml(name)}</div><div style="font-size:12px;color:var(--text-light);margin-top:3px">Total riwayat pembayaran: ${formatRupiah(result.total)}</div></div>`;
+  body += result.history.length ? buildMemberHistoryCards(result.history) : '<div class="empty-placeholder" style="padding:28px 10px">Belum ada riwayat pembayaran untuk anggota ini.</div>';
+  openFormModal('Riwayat Pembayaran', body);
+}
+
+function openDashboardKas() {
+  const btn = document.querySelector('[data-page="kas"]');
+  if (btn) btn.click();
+}
+
+function renderPertemuan() {
+  const meetings = getMeetingGroups();
+  const el = document.getElementById('pertemuanList');
+  if (!el) return;
+  if(!meetings.length) { el.innerHTML='<div class="empty-placeholder">Belum ada pemasukan.</div>'; return; }
+
+  const g = meetings[0];
+  const pos=[{n:'Iuran',v:g.iuran},{n:'Kas Dalam',v:g.kas_dalam},{n:'Kas Pusat',v:g.kas_pusat},{n:'Kas Daerah',v:g.kas_daerah},{n:'Kas Wilayah',v:g.kas_wilayah}].filter(p=>p.v>0);
+  el.innerHTML = `<div class="pertemuan-card"><div class="pertemuan-header"><div><div class="pertemuan-title">📅 ${formatDate(g.tanggal)} — ${escapeHtml(g.pertemuan)}</div><div style="font-size:11px;color:var(--text-light);margin-top:3px">${g.memberCount} anggota tercatat membayar</div></div><span class="pertemuan-total">${formatRupiah(g.total)}</span></div><div class="pertemuan-rows">${pos.map(p=>`<div class="pertemuan-row"><span class="pertemuan-row-label">${p.n}</span><span class="pertemuan-row-value">${formatRupiah(p.v)}</span></div>`).join('')}</div><span class="dashboard-compact-link" onclick="openDashboardKas()">Buka detail pemasukan →</span></div>`;
+}
+
+let anggotaDebounceTimer = null;
+function debounceAnggotaSearch(q){
+  clearTimeout(anggotaDebounceTimer);
+  anggotaDebounceTimer = setTimeout(()=>{ renderAnggota(q); }, 200);
+}
 function renderAnggota(filter) {
   let list = dataAnggota;
   if(filter) { const q=filter.toLowerCase(); list=list.filter(a=>a.nama.toLowerCase().includes(q)||(a.jabatan||'').toLowerCase().includes(q)||(a.alamat||'').toLowerCase().includes(q)); }
@@ -924,13 +1450,119 @@ function renderAnggota(filter) {
   `).join('');
 }
 
+function kasReportMemberOptions(selectedNo) {
+  const selected = String(selectedNo || '');
+  let html = '<option value="">Semua anggota</option>';
+  const members = Array.isArray(dataAnggota) ? dataAnggota.slice().sort((a,b) => Number(a.no||0) - Number(b.no||0)) : [];
+  members.forEach(a => {
+    const no = String(a.no || '');
+    html += `<option value="${escapeHtml(no)}" ${no === selected ? 'selected' : ''}>No. ${escapeHtml(no)} — ${escapeHtml(a.nama || 'Tanpa nama')}</option>`;
+  });
+  return html;
+}
+
+function kasReportMeetingOptions(selectedMeeting) {
+  // Selalu tampilkan pilihan standar P1-P4, meskipun salah satu pertemuan
+  // belum memiliki transaksi di sheet MASUK.
+  const standardMeetings = ['P1','P2','P3','P4'];
+  const serverMeetings = (Array.isArray(dataMasuk) ? dataMasuk : []).map(m => String(m.pertemuan || '').trim()).filter(Boolean);
+  const meetings = [...new Set(standardMeetings.concat(serverMeetings))].sort((a,b) => {
+    const order = {P1:1,P2:2,P3:3,P4:4};
+    return (order[a] || 99) - (order[b] || 99) || a.localeCompare(b);
+  });
+  return '<option value="">Semua pertemuan</option>' + meetings.map(p => `<option value="${escapeHtml(p)}" ${p === String(selectedMeeting || '') ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('');
+}
+
+function getKasReportData() {
+  const memberNo = String(document.getElementById('reportMember')?.value || '');
+  const meeting = String(document.getElementById('reportMeeting')?.value || '');
+  const mulai = String(document.getElementById('reportStart')?.value || '');
+  const selesai = String(document.getElementById('reportEnd')?.value || '');
+  const jenis = String(document.getElementById('reportType')?.value || 'Semua');
+
+  let masuk = Array.isArray(dataMasuk) ? dataMasuk.slice() : [];
+  let keluar = Array.isArray(dataKeluar) ? dataKeluar.slice() : [];
+  if (memberNo) masuk = masuk.filter(m => String(Number(m.no || 0)) === memberNo);
+  if (meeting) masuk = masuk.filter(m => String(m.pertemuan || '') === meeting);
+  if (mulai) masuk = masuk.filter(m => String(m.tanggal || '') >= mulai);
+  if (selesai) masuk = masuk.filter(m => String(m.tanggal || '') <= selesai);
+  if (mulai) keluar = keluar.filter(k => String(k.tanggal || '') >= mulai);
+  if (selesai) keluar = keluar.filter(k => String(k.tanggal || '') <= selesai);
+
+  // Pengeluaran tidak memiliki kolom anggota/pertemuan. Agar laporan tidak menyesatkan,
+  // saat filter anggota/pertemuan dipakai laporan hanya berisi pemasukan yang cocok.
+  if (memberNo || meeting) keluar = [];
+  if (jenis === 'Pemasukan') keluar = [];
+  if (jenis === 'Pengeluaran') masuk = [];
+
+  const grouped = {};
+  masuk.forEach(m => {
+    const key = String(m.tanggal || '') + '|' + String(m.pertemuan || 'Manual') + '|' + String(m.no || 0) + '|' + String(m.nama || '');
+    if (!grouped[key]) grouped[key] = { tanggal:m.tanggal, pertemuan:m.pertemuan || 'Manual', no:m.no || 0, nama:m.nama || 'Rekap umum', iuran:0, kas_dalam:0, kas_pusat:0, kas_daerah:0, kas_wilayah:0, total:0 };
+    const g = grouped[key];
+    g.iuran += Number(m.iuran || 0); g.kas_dalam += Number(m.kas_dalam || 0); g.kas_pusat += Number(m.kas_pusat || 0); g.kas_daerah += Number(m.kas_daerah || 0); g.kas_wilayah += Number(m.kas_wilayah || 0);
+    g.total = g.iuran + g.kas_dalam + g.kas_pusat + g.kas_daerah + g.kas_wilayah;
+  });
+  const detailMasuk = Object.values(grouped).sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+  const detailKeluar = keluar.slice().sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+  const totalMasuk = detailMasuk.reduce((sum,r) => sum + r.total, 0);
+  const totalKeluar = detailKeluar.reduce((sum,r) => sum + Number(r.nominal || 0), 0);
+  return { memberNo, meeting, mulai, selesai, jenis, detailMasuk, detailKeluar, totalMasuk, totalKeluar, filterAppliedToExpense: !memberNo && !meeting };
+}
+
+function renderKasReportPreview() {
+  const data = getKasReportData();
+  const member = data.memberNo ? dataAnggota.find(a => String(a.no) === data.memberNo) : null;
+  const memberLabel = member ? 'No. ' + member.no + ' — ' + member.nama : 'Semua anggota';
+  const period = data.mulai || data.selesai ? `${data.mulai || 'awal'} s/d ${data.selesai || 'sekarang'}` : 'Semua periode';
+  const incomingRows = data.detailMasuk.map(r => `<tr><td>${escapeHtml(formatDate(r.tanggal))}</td><td>${escapeHtml(r.pertemuan)}</td><td>${escapeHtml(r.nama)}</td><td>${formatRupiah(r.iuran)}</td><td>${formatRupiah(r.kas_dalam)}</td><td>${formatRupiah(r.kas_pusat)}</td><td>${formatRupiah(r.kas_daerah)}</td><td>${formatRupiah(r.kas_wilayah)}</td><td><strong>${formatRupiah(r.total)}</strong></td></tr>`).join('');
+  const outgoingRows = data.detailKeluar.map(r => `<tr><td>${escapeHtml(formatDate(r.tanggal))}</td><td>${escapeHtml(r.jenis)}</td><td>${escapeHtml(r.pos)}</td><td>${escapeHtml(r.keterangan || '')}</td><td><strong>${formatRupiah(r.nominal)}</strong></td></tr>`).join('');
+  const empty = '<tr><td colspan="9" class="report-empty">Tidak ada data sesuai filter.</td></tr>';
+  const emptyOut = '<tr><td colspan="5" class="report-empty">Tidak ada data pengeluaran sesuai filter.</td></tr>';
+  const expenseNote = (!data.filterAppliedToExpense && data.detailKeluar.length === 0 && data.jenis !== 'Pemasukan') ? '<div class="report-note">Catatan: filter anggota/pertemuan hanya berlaku untuk pemasukan karena pengeluaran tidak memiliki kolom anggota/pertemuan.</div>' : '';
+  return `<div id="kasReportPrintArea">
+    <div class="report-brand"><div class="report-brand-mark">FOKSA<br><span>92-II</span></div><div><div class="report-org-name">FOKSA 92-II PURBALINGGA</div><div class="report-title">Laporan Kas Organisasi</div></div></div>
+    <div class="report-meta"><div><strong>Filter anggota:</strong> ${escapeHtml(memberLabel)}</div><div><strong>Pertemuan:</strong> ${escapeHtml(data.meeting || 'Semua pertemuan')}</div><div><strong>Periode:</strong> ${escapeHtml(period)}</div><div><strong>Jenis:</strong> ${escapeHtml(data.jenis)}</div></div>
+    <div class="report-summary"><div><span>Total Pemasukan</span><strong>${formatRupiah(data.totalMasuk)}</strong></div><div><span>Total Pengeluaran</span><strong>${formatRupiah(data.totalKeluar)}</strong></div><div><span>Mutasi Bersih</span><strong>${formatRupiah(data.totalMasuk-data.totalKeluar)}</strong></div></div>
+    ${data.jenis !== 'Pengeluaran' ? `<h3 class="report-section-title">Detail Pemasukan</h3><div class="report-table-wrap"><table><thead><tr><th>Tanggal</th><th>Pertemuan</th><th>Nama</th><th>Iuran</th><th>Kas Dalam</th><th>Kas Pusat</th><th>Kas Daerah</th><th>Kas Wilayah</th><th>Total</th></tr></thead><tbody>${incomingRows || empty}</tbody></table></div>` : ''}
+    ${data.jenis !== 'Pemasukan' ? `${expenseNote}<h3 class="report-section-title">Detail Pengeluaran</h3><div class="report-table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Pos</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody>${outgoingRows || emptyOut}</tbody></table></div>` : ''}
+    <div class="report-signature"><div>Ketua<br><br><br><strong>(________________)</strong></div><div>Bendahara<br><br><br><strong>(________________)</strong></div></div>
+  </div>`;
+}
+
+function updateKasReportPreview() {
+  const el = document.getElementById('kasReportPrintArea');
+  if (el) {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = renderKasReportPreview();
+    el.replaceWith(wrapper.firstElementChild);
+  }
+}
+
+function openKasReport() {
+  openFormModal('Laporan & Unduh PDF', `<div class="kas-report-filters">
+    <div class="form-row"><div class="form-group"><label class="form-label">Anggota</label><select class="form-select" id="reportMember" onchange="updateKasReportPreview()">${kasReportMemberOptions('')}</select></div><div class="form-group"><label class="form-label">Pertemuan</label><select class="form-select" id="reportMeeting" onchange="updateKasReportPreview()">${kasReportMeetingOptions('')}</select></div></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Tanggal mulai</label><input class="form-input" type="date" id="reportStart" onchange="updateKasReportPreview()"></div><div class="form-group"><label class="form-label">Tanggal selesai</label><input class="form-input" type="date" id="reportEnd" onchange="updateKasReportPreview()"></div></div>
+    <div class="form-group"><label class="form-label">Jenis laporan</label><select class="form-select" id="reportType" onchange="updateKasReportPreview()"><option>Semua</option><option>Pemasukan</option><option>Pengeluaran</option></select></div>
+  </div><div class="report-preview-shell"><div id="kasReportPrintArea"></div></div><div class="btn-row report-actions"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Tutup</button><button class="btn btn-primary" onclick="printKasReport()">Cetak / Simpan PDF</button></div>`);
+  updateKasReportPreview();
+}
+
+function printKasReport() {
+  updateKasReportPreview();
+  const cleanup = () => document.body.classList.remove('printing-report');
+  window.addEventListener('afterprint', cleanup, { once:true });
+  document.body.classList.add('printing-report');
+  setTimeout(() => { window.print(); setTimeout(cleanup, 1200); }, 100);
+}
+
 function renderKas() {
   const backBtn = (label, onClick) => `<button class="btn btn-secondary" style="margin:0 14px 10px;font-size:12px;padding:8px 16px;width:auto" onclick="${onClick}">← ${label}</button>`;
 
   // LEVEL 1: Pilih Pemasukan atau Pengeluaran
   if(!kasSubView) {
     document.getElementById('kasTabs').innerHTML='';
-    document.getElementById('kasTransactionList').innerHTML = `
+    let kasHomeHtml = `
       <div style="display:flex;flex-direction:column;gap:12px;padding:0 14px">
         <button class="btn" style="background:#e8f5e9;color:#2e7d32;padding:20px;font-size:16px;border:2px solid #c8e6c9;flex-direction:column;gap:6px" onclick="kasSubView='pemasukan';renderKas()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:32px;height:32px"><polyline points="7 13 12 8 17 13"/><line x1="12" y1="8" x2="12" y2="16"/></svg>
@@ -943,7 +1575,17 @@ function renderKas() {
           <span style="font-size:11px;font-weight:400;opacity:0.8">Sosial, Konsumsi, Setor Kas, Lainnya</span>
         </button>
       </div>
-    `;
+      <div class="kas-member-history-panel dashboard-insight-card">
+        <div class="dashboard-insight-head"><div><div class="dashboard-insight-title">Riwayat Bayar Anggota</div><div class="dashboard-insight-sub">Pilih anggota untuk melihat semua pembayaran</div></div><span class="kas-history-icon">⌕</span></div>
+        <select class="form-select kas-member-history-select" onchange="renderKasMemberHistory(this.value)">${memberHistoryOptions(kasHistoryMemberNo)}</select>
+        <div id="kasMemberHistoryContent"></div>
+      </div>
+      <div class="kas-report-panel dashboard-insight-card">
+        <div class="dashboard-insight-head"><div><div class="dashboard-insight-title">Laporan & Unduh Data</div><div class="dashboard-insight-sub">Filter transaksi lalu cetak atau simpan sebagai PDF</div></div><span class="kas-history-icon">↓</span></div>
+        <button class="btn btn-primary" onclick="openKasReport()">Buat Laporan PDF</button>
+      </div>`;
+    document.getElementById('kasTransactionList').innerHTML = kasHomeHtml;
+    renderKasMemberHistory(kasHistoryMemberNo);
     return;
   }
 
@@ -996,7 +1638,7 @@ function renderKas() {
   let tx = [];
   if(kasSubView==='pemasukan') {
     const key = kasCategory==='Iuran'?'iuran':kasCategory==='Kas Dalam'?'kas_dalam':kasCategory==='Kas Pusat'?'kas_pusat':kasCategory==='Kas Daerah'?'kas_daerah':'kas_wilayah';
-    tx = dataMasuk.filter(m=>Number(m[key]||0)>0).map(m=>({tanggal:m.tanggal,jenis:'Pemasukan',pos:kasCategory,nominal:Number(m[key]||0),keterangan:`${m.pertemuan||''} — ${m.catatan||''}`,id:m.id}));
+    tx = dataMasuk.filter(m=>Number(m[key]||0)>0).map(m=>({tanggal:m.tanggal,jenis:'Pemasukan',pos:kasCategory,nominal:Number(m[key]||0),nama:m.nama||'Rekap umum',keterangan:`${m.pertemuan||''}${m.catatan?' — '+m.catatan:''}`,id:m.id}));
   } else {
     tx = dataKeluar.filter(k=>k.jenis===kasCategory).map(k=>({tanggal:k.tanggal,jenis:k.jenis,pos:k.pos,nominal:Number(k.nominal||0),keterangan:k.keterangan||'',id:k.id}));
   }
@@ -1009,7 +1651,7 @@ function renderKas() {
     html += tx.map(t=>`
       <div class="tx-card">
         <div class="tx-icon ${t.jenis==='Pemasukan'?'in':'out'}">${t.jenis==='Pemasukan'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 13 12 8 17 13"/><line x1="12" y1="8" x2="12" y2="16"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="7 11 12 16 17 11"/><line x1="12" y1="16" x2="12" y2="8"/></svg>'}</div>
-        <div class="tx-info"><div class="tx-desc">${escapeHtml(t.keterangan)}</div><div class="tx-meta">${formatDateLong(t.tanggal)}${t.pos&&t.jenis==='Pengeluaran'?' · '+t.pos:''}</div></div>
+        <div class="tx-info"><div class="tx-desc">${escapeHtml(t.jenis==='Pemasukan' ? t.nama : t.keterangan)}</div><div class="tx-meta">${formatDateLong(t.tanggal)}${t.jenis==='Pemasukan'&&t.keterangan?' · '+escapeHtml(t.keterangan):''}${t.pos&&t.jenis==='Pengeluaran'?' · '+t.pos:''}</div></div>
         <div class="tx-amount ${t.jenis==='Pemasukan'?'in':'out'}">${t.jenis==='Pemasukan'?'+':'−'}${formatRupiah(t.nominal)}</div>
         ${isAdmin?`<div style="display:flex;gap:4px"><button class="btn-edit" onclick="editTransaksi('${t.id}','${t.jenis}')">Edit</button><button class="btn-delete" onclick="deleteTransaksi('${t.id}','${t.jenis}')">Hapus</button></div>`:''}
       </div>
@@ -1046,6 +1688,48 @@ function renderArisan() {
   if(btnKocok) btnKocok.onclick=doKocokArisan;
 }
 
+function renderSusunanDetailPage(ac) {
+  let sesiList = [];
+  try {
+    sesiList = typeof ac.susunan === 'string' ? JSON.parse(ac.susunan || '[]') : (ac.susunan || []);
+  } catch(e) { sesiList = []; }
+  const d = ac.tanggal ? new Date(ac.tanggal + 'T00:00:00') : null;
+  const tanggal = d && !isNaN(d.getTime()) ? formatDateLong(ac.tanggal) : '-';
+
+  return `<div style="padding:10px 12px 90px">
+    <button class="btn btn-secondary" style="width:auto;margin:0 0 10px;padding:7px 14px;font-size:11px;border-radius:10px" onclick="closeSusunanDetail()">← Kembali</button>
+    <div class="agenda-card" style="padding:14px 14px 10px;margin:0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="background:#e8f5e9;color:#2e7d32;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px">${escapeHtml(tanggal)}</span>
+        <span style="color:var(--gold);font-weight:700;font-size:12px">${sesiList.length} sesi</span>
+      </div>
+      <div style="font-size:17px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:4px">${escapeHtml(ac.nama_acara||'Susunan Acara')}</div>
+      <div style="font-size:11px;color:var(--text-light);margin-bottom:10px">${escapeHtml(ac.lokasi||'-')}</div>
+      <div style="border-top:1px dashed var(--border);">
+        ${sesiList.length ? sesiList.map((s,i)=>`<div style="display:flex;gap:8px;padding:7px 0;align-items:center;border-bottom:1px solid rgba(0,0,0,0.06);min-height:36px">
+          <span style="font-size:12.5px;font-weight:700;color:var(--text);width:42px;flex-shrink:0;letter-spacing:-0.2px">${escapeHtml(s.waktu||'-')}</span>
+          <span style="font-size:10px;color:#fff;background:var(--premium-navy);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700">${i+1}</span>
+          <div style="flex:1;min-width:0;display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:13px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(s.sesi||'-')}</span><span style="font-size:10px;color:var(--text-light);white-space:nowrap;flex-shrink:0">PJ: ${escapeHtml(s.pj||'-')}</span></div>
+        </div>`).join('') : '<div class="empty-placeholder" style="padding:18px 0">Belum ada sesi acara</div>'}
+      </div>
+      ${ac.catatan?`<div style="margin-top:14px;font-size:12px;color:var(--text-sub)">📝 ${escapeHtml(ac.catatan)}</div>`:''}
+      ${isAdmin?`<div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-outline" style="font-size:12px;padding:9px" onclick="editAcara(${ac.id})">Edit Acara</button><button class="btn btn-danger" style="font-size:12px;padding:9px" onclick="deleteAcaraItem(${ac.id})">Hapus</button></div>`:''}
+    </div>
+  </div>`;
+}
+
+function openSusunanDetail(id) {
+  activeSusunanId = id;
+  renderAgenda();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function closeSusunanDetail() {
+  activeSusunanId = null;
+  renderAgenda();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function renderAgenda() {
   // Sub-tabs: Kegiatan, Susunan Acara, Presensi
   const tabs = ['Kegiatan','Susunan Acara','Presensi'];
@@ -1077,43 +1761,51 @@ function renderAgenda() {
     }
   }
   else if(activeAgendaTab==='Susunan Acara') {
-    html += '<div class="section-title">Susunan Acara</div>';
-    if(!dataAcara.length) html+='<div class="empty-placeholder">Belum ada susunan acara</div>';
-    else {
-      html += dataAcara.map(ac=>{
-        const sesiList = typeof ac.susunan==='string' ? JSON.parse(ac.susunan||'[]') : (ac.susunan||[]);
-        const totalSesi = sesiList.length;
-        const showSesi = sesiList.slice(0,3);
-        const sisaSesi = totalSesi - 3;
-        const d = new Date(ac.tanggal+'T00:00:00');
-        const tglStr = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
-        return `<div class="agenda-card" style="padding:20px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-            <span style="background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">${tglStr}</span>
-            <span style="color:var(--gold);font-weight:700;font-size:14px">${totalSesi} sesi</span>
-          </div>
-          <div style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px;line-height:1.3">${escapeHtml(ac.nama_acara)}</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:14px">${escapeHtml(ac.lokasi||'-')}</div>
-          <div style="border-top:1px dashed var(--border);padding-top:12px">
-            ${showSesi.map((s,i)=>`<div style="display:flex;gap:14px;padding:6px 0;align-items:baseline">
-              <span style="font-size:14px;font-weight:700;color:var(--text);width:50px;flex-shrink:0">${s.waktu}</span>
-              <span style="font-size:12px;color:var(--text-light);width:20px;flex-shrink:0">${i+1}</span>
-              <span style="font-size:13.5px;color:var(--text);flex:1">${escapeHtml(s.sesi)}</span>
-            </div>`).join('')}
-            ${sisaSesi>0?`<div style="font-size:13px;color:var(--text-light);padding:6px 0">+${sisaSesi} sesi lainnya</div>`:''}
-          </div>
-          <button class="btn btn-outline" style="margin-top:14px;font-size:13px" onclick="toggleSusunan(${ac.id})">Lihat Susunan</button>
-          <div id="susunan-detail-${ac.id}" style="display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
-            ${sesiList.map((s,i)=>`<div style="display:flex;gap:14px;padding:7px 0;align-items:baseline;border-bottom:1px solid var(--border)">
-              <span style="font-size:14px;font-weight:700;color:var(--text);width:50px;flex-shrink:0">${s.waktu}</span>
-              <span style="font-size:12px;color:var(--text-light);width:20px;flex-shrink:0">${i+1}</span>
-              <div style="flex:1"><div style="font-size:13.5px;color:var(--text)">${escapeHtml(s.sesi)}</div><div style="font-size:11px;color:var(--text-light)">PJ: ${escapeHtml(s.pj||'-')}</div></div>
-            </div>`).join('')}
-            ${ac.catatan?`<div style="margin-top:10px;font-size:12px;color:var(--text-sub)">📝 ${escapeHtml(ac.catatan)}</div>`:''}
-          </div>
-          ${isAdmin?`<div style="display:flex;gap:6px;margin-top:12px"><button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="editAcara(${ac.id})">Edit Acara</button><button class="btn btn-danger" style="font-size:12px;padding:8px" onclick="deleteAcaraItem(${ac.id})">Hapus</button></div>`:''}
-        </div>`;
-      }).join('');
+    // Saat detail dipilih, tampilkan hanya halaman detail tersebut.
+    if (activeSusunanId !== null) {
+      const selectedAcara = dataAcara.find(ac => String(ac.id) === String(activeSusunanId));
+      if (selectedAcara) {
+        html = renderSusunanDetailPage(selectedAcara);
+      } else {
+        activeSusunanId = null;
+      }
+    }
+
+    // Tampilan daftar susunan acara.
+    if (activeSusunanId === null) {
+      html += '<div class="section-title">Susunan Acara</div>';
+      if(!dataAcara.length) html+='<div class="empty-placeholder">Belum ada susunan acara</div>';
+      else {
+        html += dataAcara.map(ac=>{
+          let sesiList = [];
+          try {
+            sesiList = typeof ac.susunan==='string' ? JSON.parse(ac.susunan||'[]') : (ac.susunan||[]);
+          } catch(e) { sesiList = []; }
+          const totalSesi = sesiList.length;
+          const showSesi = sesiList.slice(0,3);
+          const sisaSesi = Math.max(0, totalSesi - 3);
+          const d = new Date(ac.tanggal+'T00:00:00');
+          const tglStr = String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+          return `<div class="agenda-card" style="padding:20px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <span style="background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">${tglStr}</span>
+              <span style="color:var(--gold);font-weight:700;font-size:14px">${totalSesi} sesi</span>
+            </div>
+            <div style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px;line-height:1.3">${escapeHtml(ac.nama_acara)}</div>
+            <div style="font-size:12px;color:var(--text-light);margin-bottom:14px">${escapeHtml(ac.lokasi||'-')}</div>
+            <div style="border-top:1px dashed var(--border);padding-top:12px">
+              ${showSesi.map((s,i)=>`<div style="display:flex;gap:8px;padding:5px 0;align-items:center">
+                <span style="font-size:12px;font-weight:700;color:var(--text);width:42px;flex-shrink:0">${escapeHtml(s.waktu||'')}</span>
+                <span style="font-size:12px;color:var(--text-light);width:20px;flex-shrink:0">${i+1}</span>
+                <span style="font-size:13.5px;color:var(--text);flex:1">${escapeHtml(s.sesi||'')}</span>
+              </div>`).join('')}
+              ${sisaSesi>0?`<div style="font-size:13px;color:var(--text-light);padding:6px 0">+${sisaSesi} sesi lainnya</div>`:''}
+            </div>
+            <button class="btn btn-outline" style="margin-top:14px;font-size:13px" onclick="openSusunanDetail(${ac.id})">Lihat Susunan</button>
+            ${isAdmin?`<div style="display:flex;gap:6px;margin-top:12px"><button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="editAcara(${ac.id})">Edit Acara</button><button class="btn btn-danger" style="font-size:12px;padding:8px" onclick="deleteAcaraItem(${ac.id})">Hapus</button></div>`:''}
+          </div>`;
+        }).join('');
+      }
     }
   }
   else if(activeAgendaTab==='Presensi') {
@@ -1128,7 +1820,7 @@ function renderAgenda() {
             <span style="background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px">${formatDate(p.tanggal)}</span>
             <div style="display:flex;align-items:center;gap:8px">
               <span style="color:var(--army);font-weight:700;font-size:14px">${totalHadir}/${dataAnggota.length} hadir</span>
-              ${isAdmin?`<div style="display:flex;gap:4px"><button class="btn-edit" onclick="editPresensi('${p.tanggal}')">Edit</button><button class="btn-delete" onclick="deletePresensiItem('${p.tanggal}')">Hapus</button></div>`:''}
+              ${isAdmin?`<div style="display:flex;gap:4px"><button class="btn-edit" onclick="editPresensi('${p.id}')">Edit</button><button class="btn-delete" onclick="deletePresensiItem('${p.id}')">Hapus</button></div>`:''}
             </div>
           </div>
           <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:4px">${escapeHtml(p.judul)}</div>
@@ -1161,9 +1853,9 @@ function renderInfo() {
     if(!dataInfo.length) html='<div class="empty-placeholder">Belum ada pengumuman</div>';
     else html=dataInfo.map(i=>`<div class="info-card"><div style="display:flex;justify-content:space-between;align-items:start"><div class="info-title">${escapeHtml(i.judul)}</div>${isAdmin?`<div style="display:flex;gap:2px"><button class="btn-edit" onclick="editInfo(${i.id})">Edit</button><button class="btn-delete" onclick="deleteInfoItem(${i.id})">Hapus</button></div>`:''}</div><div class="info-body">${escapeHtml(i.isi)}</div><span class="info-tag" style="background:#eef2eb;color:var(--army)">${formatDate(i.tanggal)}</span></div>`).join('');
   } else if(activeInfoTab==='Tentang') {
-    html='<div class="info-card"><div class="info-title">Tentang FOKSA 92-II</div><div class="info-body">FOKSA 92-II Purbalingga adalah portal informasi dan administrasi organisasi alumni untuk mengelola data anggota, kas, arisan, agenda, presensi, dan komunikasi antar anggota.</div>';
+    html='<div class="org-profile-card"><div class="org-profile-head"><div class="org-profile-logo">FOKSA<span>92-II</span></div><div><div class="org-profile-kicker">PROFIL ORGANISASI</div><div class="org-profile-title">FOKSA 92-II Purbalingga</div><div class="org-profile-subtitle">Portal Informasi & Administrasi Digital</div></div></div><div class="org-profile-body">FOKSA 92-II Purbalingga adalah portal informasi dan administrasi organisasi alumni untuk mengelola data anggota, kas, arisan, agenda, presensi, dan komunikasi antar anggota secara terintegrasi.</div><div class="org-profile-tags"><span>Organisasi Alumni</span><span>Administrasi Digital</span><span>V2.0 Premium</span></div></div>';
     if(isAdmin) {
-      html+=`<div style="margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border)">
+      html+=`<div class="info-card" style="margin:12px 14px 0;padding-top:16px;border-top:1.5px solid var(--border)">
         <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px">️ Pengaturan Organisasi</div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <button class="btn btn-secondary" style="font-size:13px;justify-content:flex-start;text-align:left;padding:12px 16px" onclick="editNamaOrganisasi()">
@@ -1181,7 +1873,6 @@ function renderInfo() {
         </div>
       </div>`;
     }
-    html+='</div>';
   } else if(activeInfoTab==='Bantuan') {
     html='<div class="info-card"><div class="info-title">Bantuan</div><div class="info-body"><b>Navigasi:</b> Gunakan menu bawah untuk berpindah halaman.<br><b>Muat Ulang:</b> Tekan ikon refresh di hero card.<br><b>Mode Admin:</b> Tekan ikon profil untuk login.<br><b>Pintasan Android:</b> Tambahkan ke layar utama dari menu browser.</div></div>';
   } else if(activeInfoTab==='Kontak') {
@@ -1208,6 +1899,7 @@ function updateAdminUI() {
   if(currentPage==='arisan') renderArisan();
   if(currentPage==='agenda') { renderAgenda(); }
   if(currentPage==='info') renderInfo();
+  if(currentPage==='beranda') renderDashboardInsights();
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -1230,33 +1922,33 @@ async function doLogin() {
   btn.textContent='Memproses...'; btn.disabled=true;
   
   let loginOk = false;
-  let authToken = '';
   
-  // Coba login via API dulu
+  // Jika GAS_URL aktif, login harus selalu diverifikasi server.
   if(GAS_URL) {
     try {
       const res = await api('login',{password:pwd});
       if(res && res.success) {
         loginOk = true;
-        authToken = res.token;
+        authToken = res.token || '';
+      } else {
+        showToast(res?.error || 'Login gagal','error');
       }
     } catch(e) {
       console.error('Login API error:', e);
+      showToast('Login gagal: server tidak dapat dihubungi','error');
     }
+  } else if(pwd === 'admin123') {
+    // Hanya untuk mode demo tanpa GAS_URL.
+    loginOk = true;
+    authToken = 'demo-token';
+  } else {
+    showToast('Password salah. Demo: admin123','error');
   }
-  
-  // Fallback ke demo mode jika API gagal
+
   if(!loginOk) {
-    if(pwd === 'admin123') {
-      loginOk = true;
-      authToken = 'demo-token';
-      console.log('Login menggunakan demo mode');
-    } else {
-      showToast('Password salah. Demo: admin123','error');
-      btn.textContent='Login';
-      btn.disabled=false;
-      return;
-    }
+    btn.textContent='Login';
+    btn.disabled=false;
+    return;
   }
 
   if(loginOk) {
@@ -1275,15 +1967,15 @@ function openAdminMenu() {
   const body = document.getElementById('modalFormBody');
   document.getElementById('modalFormTitle').textContent='Menu Admin';
   body.innerHTML = `
-    <div style="text-align:center;padding:10px 0 16px">
-      <div style="width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:14px;font-weight:800">ADMIN</div>
+    <div class="admin-panel-head">
+      <div class="admin-avatar">ADMIN</div>
       <div style="font-size:14px;font-weight:700;color:var(--text)">Mode Admin Aktif</div>
       <div style="font-size:12px;color:var(--text-light);margin-top:4px">Kelola data & pengaturan organisasi</div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <button class="btn btn-secondary" onclick="closeModal('modalForm');switchToInfoTab('Tentang')">⚙️ Pengaturan Organisasi</button>
-      <button class="btn btn-secondary" onclick="closeModal('modalForm');openModal('modalGantiPassword')">🔑 Ganti Password</button>
-      <button class="btn btn-danger" onclick="doLogout()">🚪 Keluar Mode Admin</button>
+    <div class="admin-panel-actions">
+      <button class="btn btn-secondary admin-action" onclick="closeModal('modalForm');switchToInfoTab('Tentang')">⚙️ Pengaturan Organisasi</button>
+      <button class="btn btn-secondary admin-action" onclick="closeModal('modalForm');openModal('modalGantiPassword')">🔑 Ganti Password</button>
+      <button class="btn btn-danger admin-action" onclick="doLogout()">🚪 Keluar Mode Admin</button>
     </div>
   `;
   openModal('modalForm');
@@ -1300,7 +1992,11 @@ function switchToInfoTab(tab) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function doLogout() {
+async function doLogout() {
+  const token = authToken;
+  if (GAS_URL && token && token !== 'demo-token') {
+    await api('logout', {});
+  }
   isAdmin=false; authToken=''; sessionStorage.removeItem('foksa_token');
   closeModal('modalForm');
   showToast('Keluar dari Mode Admin');
@@ -1360,7 +2056,7 @@ async function doKocokArisan() {
   let result = null;
   if(GAS_URL) {
     // Use server-side random
-    const res = await api('kocokArisan');
+    const res = await api('kocokArisan', {});
     if(res&&res.success) result=res.data;
   }
   if(!result) {
@@ -1416,7 +2112,7 @@ function deleteArisanItem(id) {
   showConfirm('Hapus Riwayat Arisan','Yakin ingin menghapus riwayat ini?',async()=>{
     const res=await api('deleteArisan',{id});
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       showToast('Riwayat arisan dihapus','success');
     }
     else showToast(res?.error||'Gagal','error');
@@ -1446,7 +2142,7 @@ async function saveEditAnggota(no) {
   const res=await api('updateAnggota',data);
   btn.textContent='Simpan';btn.disabled=false;
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Anggota diperbarui','success');
   }
@@ -1457,7 +2153,7 @@ function deleteAnggota(no) {
   showConfirm('Hapus Anggota',`Yakin ingin menghapus ${a?.nama||'anggota ini'}?`,async()=>{
     const res=await api('deleteAnggota',{no});
     if(res&&res.success){
-      await loadAllData(); // Reload semua data dari server
+      refreshDataInBackground(); // Reload semua data dari server
       showToast('Anggota dihapus','success');
     }
     else showToast(res?.error||'Gagal','error');
@@ -1472,7 +2168,7 @@ function deleteTransaksi(id, jenis) {
     const action = jenis==='Pemasukan'?'deleteMasuk':'deleteKeluar';
     const res=await api(action,{id});
     if(res&&res.success){
-      await loadAllData(); // Reload semua data dari server
+      refreshDataInBackground(); // Reload semua data dari server
       showToast('Transaksi dihapus','success');
     } else showToast(res?.error||'Gagal','error');
   });
@@ -1496,6 +2192,7 @@ function editTransaksi(id, jenis) {
         <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fMTgl" type="date" value="${m.tanggal||''}"></div>
         <div class="form-group"><label class="form-label">Pertemuan</label><select class="form-select" id="fMPertemuan"><option ${m.pertemuan==='P1'?'selected':''}>P1</option><option ${m.pertemuan==='P2'?'selected':''}>P2</option><option ${m.pertemuan==='P3'?'selected':''}>P3</option><option ${m.pertemuan==='P4'?'selected':''}>P4</option><option ${m.pertemuan==='Manual'?'selected':''}>Manual</option></select></div>
       </div>
+      <div class="form-group"><label class="form-label">Nama Anggota yang Membayar</label><select class="form-select" id="fMMember">${memberOptions(m.no)}</select></div>
       <div class="form-group">
         <label class="form-label">Nominal ${pos} <span style="color:var(--text-light);font-weight:400">(tarif: ${formatRupiah(t)})</span></label>
         <input class="form-input" id="fMNominal" type="number" placeholder="0" value="${m[key]||0}">
@@ -1542,11 +2239,15 @@ function editTransaksi(id, jenis) {
 async function saveEditPemasukan(id, pos, key) {
   const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
   try {
+    const pertemuan = document.getElementById('fMPertemuan').value;
+    const member = readPemasukanMember('fMMember', pertemuan);
+    if (!member) { btn.textContent='Simpan'; btn.disabled=false; return; }
     const data = {
       id,
       tanggal:document.getElementById('fMTgl').value,
-      pertemuan:document.getElementById('fMPertemuan').value,
-      nama:'Rekap '+document.getElementById('fMPertemuan').value,
+      pertemuan,
+      no:member.no,
+      nama:member.nama,
       iuran:0,kas_dalam:0,kas_pusat:0,kas_daerah:0,kas_wilayah:0,
       catatan:document.getElementById('fMKet').value
     };
@@ -1554,7 +2255,7 @@ async function saveEditPemasukan(id, pos, key) {
     const res=await api('updateMasuk',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       closeModal('modalForm');
       showToast('Pemasukan diperbarui','success');
     } else showToast(res?.error||'Gagal','error');
@@ -1580,7 +2281,7 @@ async function saveEditPengeluaran(id) {
     const res=await api('updateKeluar',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       closeModal('modalForm');
       showToast('Pengeluaran diperbarui','success');
     } else showToast(res?.error||'Gagal','error');
@@ -1609,7 +2310,7 @@ async function saveEditAgenda(id) {
   const res=await api('updateAgenda',data);
   if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Agenda diperbarui','success');
   }
@@ -1619,7 +2320,7 @@ function deleteAgendaItem(id) {
   showConfirm('Hapus Agenda','Yakin ingin menghapus agenda ini?',async()=>{
     const res=await api('deleteAgenda',{id});
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       showToast('Agenda dihapus','success');
     }
     else showToast(res?.error||'Gagal','error');
@@ -1645,7 +2346,7 @@ async function saveEditInfo(id) {
   const res=await api('updateInfo',data);
   if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Info diperbarui','success');
   }
@@ -1655,7 +2356,7 @@ function deleteInfoItem(id) {
   showConfirm('Hapus Pengumuman','Yakin ingin menghapus pengumuman ini?',async()=>{
     const res=await api('deleteInfo',{id});
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       showToast('Pengumuman dihapus','success');
     }
     else showToast(res?.error||'Gagal','error');
@@ -1694,7 +2395,7 @@ async function saveSaldoAwal() {
   if(modal) delete modal.dataset.saving;
   
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Saldo awal disimpan','success');
   }
@@ -1737,7 +2438,7 @@ async function saveNewAnggota() {
   const res=await api('addAnggota',data);
   btn.textContent='Simpan';btn.disabled=false;
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Anggota ditambahkan','success');
   }
@@ -1760,6 +2461,7 @@ function showFormPemasukanPerPos(pos) {
       <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fMTgl" type="date" value="${todayStr()}"></div>
       <div class="form-group"><label class="form-label">Pertemuan</label><select class="form-select" id="fMPertemuan"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>Manual</option></select></div>
     </div>
+    <div class="form-group"><label class="form-label">Nama Anggota yang Membayar</label><select class="form-select" id="fMMember">${memberOptions()}</select></div>
     <div class="form-group">
       <label class="form-label">Nominal ${pos} <span style="color:var(--text-light);font-weight:400">(tarif: ${formatRupiah(t)})</span></label>
       <input class="form-input" id="fMNominal" type="number" placeholder="0" value="${t}">
@@ -1777,10 +2479,14 @@ function showFormPemasukanPerPos(pos) {
 async function savePemasukanPerPos(pos, key) {
   const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
   try {
+    const pertemuan = document.getElementById('fMPertemuan').value;
+    const member = readPemasukanMember('fMMember', pertemuan);
+    if (!member) { btn.textContent='Simpan'; btn.disabled=false; return; }
     const data = {
       tanggal:document.getElementById('fMTgl').value,
-      pertemuan:document.getElementById('fMPertemuan').value,
-      nama:'Rekap '+document.getElementById('fMPertemuan').value,
+      pertemuan,
+      no:member.no,
+      nama:member.nama,
       iuran:0,kas_dalam:0,kas_pusat:0,kas_daerah:0,kas_wilayah:0,
       catatan:document.getElementById('fMKet').value
     };
@@ -1790,7 +2496,7 @@ async function savePemasukanPerPos(pos, key) {
     btn.textContent='Simpan';btn.disabled=false;
     
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       closeModal('modalForm');
       showToast(`${pos} ditambahkan`,'success');
     } else {
@@ -1843,7 +2549,7 @@ async function savePengeluaranPerJenis(jenis) {
     const res=await api('addKeluar',data);
     btn.textContent='Simpan';btn.disabled=false;
     if(res&&res.success){
-      await loadAllData();
+      refreshDataInBackground();
       closeModal('modalForm');
       showToast('Pengeluaran ditambahkan','success');
     } else {
@@ -1896,13 +2602,9 @@ function openFormModal(title, bodyHtml) {
   openModal('modalForm');
 }
 
-// Toggle susunan detail
+// Kompatibilitas untuk pemanggilan lama.
 function toggleSusunan(id) {
-  const el = document.getElementById('susunan-detail-'+id);
-  if(!el) return;
-  const btn = el.previousElementSibling;
-  if(el.style.display==='none') { el.style.display='block'; btn.textContent='Tutup Susunan'; }
-  else { el.style.display='none'; btn.textContent='Lihat Susunan'; }
+  openSusunanDetail(id);
 }
 // Toggle presensi detail
 function togglePresensi(id) {
@@ -1953,7 +2655,7 @@ async function saveEditAcara(id) {
   const res=await api('updateAcara',data);
   if(btn) { btn.textContent='Simpan'; btn.disabled=false; }
   if(res&&res.success){
-    await loadAllData();
+    refreshDataInBackground();
     closeModal('modalForm');
     showToast('Acara diperbarui','success');
   }
@@ -1962,26 +2664,57 @@ async function saveEditAcara(id) {
 function deleteAcaraItem(id) {
   showConfirm('Hapus Acara','Yakin ingin menghapus susunan acara ini?',async()=>{
     const res=await api('deleteAcara',{id});
-    if(res&&res.success){dataAcara=dataAcara.filter(a=>a.id!==id);renderAgenda();showToast('Dihapus','success');}
+    if(res&&res.success){activeSusunanId=null;dataAcara=dataAcara.filter(a=>a.id!==id);renderAgenda();showToast('Dihapus','success');}
     else showToast(res?.error||'Gagal','error');
   });
 }
+function getDefaultSesiTemplate(){
+  return [
+    {waktu:'08:00', sesi:'Pembukaan', pj:'Ketua'},
+    {waktu:'08:10', sesi:'Sambutan Ketua', pj:'Ketua'},
+    {waktu:'08:20', sesi:'Laporan Keuangan', pj:'Bendahara'},
+    {waktu:'08:35', sesi:'Iuran & Kas', pj:'Sekretaris'},
+    {waktu:'09:00', sesi:'Arisan', pj:'Bendahara'},
+    {waktu:'09:20', sesi:'Pembahasan Program', pj:'Ketua'},
+    {waktu:'10:00', sesi:'Lain-lain / Tanya Jawab', pj:'Humas'},
+    {waktu:'10:30', sesi:'Penutup & Doa', pj:'Ketua'}
+  ];
+}
 function showFormAcara() {
-  openFormModal('Tambah Susunan Acara',`
-    <div class="form-group"><label class="form-label">Nama Acara</label><input class="form-input" id="fAcNama" placeholder="PERTEMUAN RUTIN FOKSA 92-II"></div>
-    <div class="form-row"><div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fAcTgl" type="date"></div><div class="form-group"><label class="form-label">Lokasi</label><input class="form-input" id="fAcLok"></div></div>
-    <div class="form-group"><label class="form-label">Susunan Acara</label>
-      <div id="sesiList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px">
-        <div class="form-row" style="grid-template-columns:70px 1fr 1fr 28px;gap:6px;align-items:center" data-sesi="0">
-          <input class="form-input" placeholder="08:00" value="08:00" style="font-size:13px;padding:8px"><input class="form-input" placeholder="Pembukaan" value="Pembukaan" style="font-size:13px;padding:8px"><input class="form-input" placeholder="Ketua" value="Ketua" style="font-size:13px;padding:8px"><button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--red);font-size:16px;cursor:pointer">✕</button>
-        </div>
+  const defaults = getDefaultSesiTemplate();
+  openFormModal('Tambah Susunan Acara (8 sesi)',`
+    <div class="form-group"><label class="form-label">Nama Acara</label><input class="form-input" id="fAcNama" placeholder="PERTEMUAN RUTIN FOKSA 92-II" value="PERTEMUAN RUTIN"></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fAcTgl" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="form-group"><label class="form-label">Lokasi</label><input class="form-input" id="fAcLok" placeholder="Rumah..."></div></div>
+    <div class="form-group"><label class="form-label">Susunan Acara - <span style="color:var(--premium-green);font-weight:700">Template 8 sesi siap pakai</span>, bisa edit</label>
+      <div id="sesiList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
+        ${defaults.map((s,i)=>`<div class="form-row" style="grid-template-columns:62px 1fr 90px 28px;gap:6px;align-items:center" data-sesi="${i}">
+          <input class="form-input" value="${s.waktu}" style="font-size:12px;padding:7px">
+          <input class="form-input" value="${s.sesi}" style="font-size:12px;padding:7px">
+          <input class="form-input" value="${s.pj}" style="font-size:12px;padding:7px">
+          <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--red);font-size:16px;cursor:pointer">✕</button>
+        </div>`).join('')}
       </div>
-      <button class="btn btn-secondary" style="font-size:12px;padding:8px" onclick="addSesiRow()">+ Tambah Sesi</button>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-secondary" style="font-size:11px;padding:7px 10px;width:auto" onclick="addSesiRow()">+ Tambah</button>
+        <button class="btn btn-outline" style="font-size:11px;padding:7px 10px;width:auto" onclick="resetToDefaultSesi()">↺ Reset 8 sesi</button>
+      </div>
     </div>
-    <div class="form-group"><label class="form-label">Catatan</label><input class="form-input" id="fAcCat"></div>
+    <div class="form-group"><label class="form-label">Catatan</label><input class="form-input" id="fAcCat" placeholder="Opsional"></div>
     <div class="btn-row"><button class="btn btn-secondary" onclick="closeModal('modalForm')">Batal</button><button class="btn btn-primary" id="btnSaveF" onclick="saveNewAcara()">Simpan</button></div>
   `);
 }
+function resetToDefaultSesi(){
+  const list=document.getElementById('sesiList');
+  if(!list) return;
+  const defaults=getDefaultSesiTemplate();
+  list.innerHTML=defaults.map((s,i)=>`<div class="form-row" style="grid-template-columns:62px 1fr 90px 28px;gap:6px;align-items:center" data-sesi="${i}">
+    <input class="form-input" value="${s.waktu}" style="font-size:12px;padding:7px">
+    <input class="form-input" value="${s.sesi}" style="font-size:12px;padding:7px">
+    <input class="form-input" value="${s.pj}" style="font-size:12px;padding:7px">
+    <button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--red);font-size:16px;cursor:pointer">✕</button>
+  </div>`).join('');
+}
+
 async function saveNewAcara() {
   const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
   const sesiRows=document.querySelectorAll('#sesiList [data-sesi]');
@@ -2078,13 +2811,13 @@ async function saveNewPresensi() {
   const res=await api('addPresensi',data);
   btn.textContent='Simpan';btn.disabled=false;
   if(res&&res.success){
-    dataPresensi.push({id:'P-'+data.tanggal,...data});
+    dataPresensi.push({id:res.id || ('P-'+data.tanggal),...data});
     renderAgenda();closeModal('modalForm');showToast('Presensi disimpan','success');
   } else showToast(res?.error||'Gagal','error');
 }
 
-function editPresensi(tanggal) {
-  const p=dataPresensi.find(x=>x.tanggal===tanggal);
+function editPresensi(id) {
+  const p=dataPresensi.find(x=>String(x.id)===String(id));
   if(p) showFormPresensi(p);
 }
 
@@ -2092,20 +2825,20 @@ async function saveEditPresensi(id) {
   const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
   const hadir = getHadirList();
   const tanggal = document.getElementById('fPrTgl').value;
-  const data={tanggal,judul:document.getElementById('fPrJudul').value,lokasi:document.getElementById('fPrLok').value,hadir,ada_foto:false,catatan:document.getElementById('fPrCat').value};
+  const data={id,tanggal,judul:document.getElementById('fPrJudul').value,lokasi:document.getElementById('fPrLok').value,hadir,ada_foto:false,catatan:document.getElementById('fPrCat').value};
   const res=await api('updatePresensi',data);
   btn.textContent='Simpan';btn.disabled=false;
   if(res&&res.success){
-    const idx=dataPresensi.findIndex(p=>p.id===id);
-    if(idx>=0){dataPresensi[idx]={...dataPresensi[idx],...data,id:'P-'+tanggal};}
+    const idx=dataPresensi.findIndex(p=>String(p.id)===String(id));
+    if(idx>=0){dataPresensi[idx]={...dataPresensi[idx],...data,id};}
     renderAgenda();closeModal('modalForm');showToast('Presensi diperbarui','success');
   } else showToast(res?.error||'Gagal','error');
 }
 
-function deletePresensiItem(tanggal) {
+function deletePresensiItem(id) {
   showConfirm('Hapus Presensi','Yakin ingin menghapus data presensi ini?',async()=>{
-    const res=await api('deletePresensi',{tanggal});
-    if(res&&res.success){dataPresensi=dataPresensi.filter(p=>p.tanggal!==tanggal);renderAgenda();showToast('Dihapus','success');}
+    const res=await api('deletePresensi',{id});
+    if(res&&res.success){dataPresensi=dataPresensi.filter(p=>String(p.id)!==String(id));renderAgenda();showToast('Dihapus','success');}
     else showToast(res?.error||'Gagal','error');
   });
 }
@@ -2115,11 +2848,11 @@ function editNamaOrganisasi() {
   openFormModal('Edit Nama Organisasi',`
     <div class="form-group">
       <label class="form-label">Nama Organisasi (Header)</label>
-      <input class="form-input" id="fOrgName" value="FOKSA 92-II PURBALINGGA" placeholder="FOKSA 92-II PURBALINGGA">
+      <input class="form-input" id="fOrgName" value="${escapeHtml(orgName)}" placeholder="FOKSA 92-II PURBALINGGA">
     </div>
     <div class="form-group">
       <label class="form-label">Sub-judul (Header)</label>
-      <input class="form-input" id="fOrgSub" value="Dashboard Organisasi" placeholder="Dashboard Organisasi">
+      <input class="form-input" id="fOrgSub" value="${escapeHtml(orgSubtitle)}" placeholder="Dashboard Organisasi">
     </div>
     <p style="font-size:12px;color:var(--text-light);margin-bottom:14px">Perubahan akan tampil di header aplikasi.</p>
     <div class="btn-row">
@@ -2130,11 +2863,13 @@ function editNamaOrganisasi() {
 }
 async function saveNamaOrganisasi() {
   const btn=document.getElementById('btnSaveF');btn.textContent='Menyimpan...';btn.disabled=true;
-  const nama=document.getElementById('fOrgName').value;
-  const sub=document.getElementById('fOrgSub').value;
+  const nama=document.getElementById('fOrgName').value.trim() || 'FOKSA 92-II PURBALINGGA';
+  const sub=document.getElementById('fOrgSub').value.trim() || 'Dashboard Organisasi';
+  orgName = nama;
+  orgSubtitle = sub;
   // Update header langsung
-  document.querySelector('.header-text h1').textContent=nama;
-  document.querySelector('.header-text p').textContent=sub;
+  document.querySelector('.header-text h1').textContent=orgName;
+  document.querySelector('.header-text p').innerHTML=escapeHtml(orgSubtitle)+' <span class="header-version">V2.0 PREMIUM</span>';
   btn.textContent='Simpan';btn.disabled=false;
   // Simpan ke server jika ada
   if(GAS_URL) {
@@ -2145,6 +2880,27 @@ async function saveNamaOrganisasi() {
     showToast('Nama organisasi diperbarui (mode demo)','success');
   }
   closeModal('modalForm');
+}
+
+function defaultLogoSvg() {
+  return `<svg viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="36" fill="var(--army)" stroke="var(--gold)" stroke-width="1.5"/>
+    <text x="40" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="system-ui">FOKSA</text>
+    <text x="40" y="48" text-anchor="middle" fill="var(--gold)" font-size="10" font-weight="700" font-family="system-ui">92-II</text>
+    <text x="40" y="58" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="5.5" font-weight="600" font-family="system-ui">PURBALINGGA</text>
+  </svg>`;
+}
+
+function setHeaderLogo(dataUrl) {
+  const logo = document.querySelector('.app-header .header-logo');
+  if (!logo) return;
+  logo.innerHTML = dataUrl
+    ? `<img src="${dataUrl}" alt="Logo organisasi" style="width:100%;height:100%;object-fit:cover">`
+    : defaultLogoSvg();
+}
+
+function applyLogoData(data) {
+  setHeaderLogo(data && data.source === 'custom' && data.dataUrl ? data.dataUrl : '');
 }
 
 // ── EDIT LOGO ORGANISASI ──
@@ -2207,13 +2963,13 @@ async function saveLogoOrganisasi() {
       const res=await api('saveLogo',{base64});
       btn.textContent='Simpan Logo';btn.disabled=false;
       if(res&&res.success) {
-        document.querySelector('.header-logo').innerHTML=`<img src="${canvas.toDataURL('image/jpeg',0.85)}" style="width:100%;height:100%;object-fit:cover">`;
+        setHeaderLogo(canvas.toDataURL('image/jpeg',0.85));
         showToast('Logo berhasil diperbarui','success');
         closeModal('modalForm');
       } else showToast(res?.error||'Gagal menyimpan logo','error');
     } else {
       // Demo mode: update tampilan saja
-      document.querySelector('.header-logo').innerHTML=`<img src="${canvas.toDataURL('image/jpeg',0.85)}" style="width:100%;height:100%;object-fit:cover">`;
+      setHeaderLogo(canvas.toDataURL('image/jpeg',0.85));
       btn.textContent='Simpan Logo';btn.disabled=false;
       showToast('Logo diperbarui (mode demo)','success');
       closeModal('modalForm');
@@ -2224,7 +2980,7 @@ async function saveLogoOrganisasi() {
 
 function kembalikanLogoDefault() {
   showConfirm('Kembalikan Logo','Yakin ingin mengembalikan logo default FOKSA?',()=>{
-    document.querySelector('.header-logo').innerHTML=`<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="36" fill="var(--army)" stroke="var(--gold)" stroke-width="1.5"/><text x="40" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="system-ui">FOKSA</text><text x="40" y="48" text-anchor="middle" fill="var(--gold)" font-size="10" font-weight="700" font-family="system-ui">92-II</text><text x="40" y="58" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="5.5" font-weight="600" font-family="system-ui">PURBALINGGA</text></svg>`;
+    setHeaderLogo('');
     if(GAS_URL) api('saveLogo',{base64:'',restore:true});
     showToast('Logo dikembalikan ke default','success');
   });
@@ -2237,12 +2993,32 @@ function openGantiPasswordDariTentang() {
 /* ══════════════════════════════════════════════════════════
    EVENT LISTENERS
    ═══════════════════════════════════════════════════════════ */
+
+// FAB auto-hide on scroll
+let lastScrollY = window.scrollY;
+let fabHideTimer = null;
+window.addEventListener('scroll', ()=>{
+  const fab = document.getElementById('adminFab');
+  if(!fab || !fab.classList.contains('show')) return;
+  clearTimeout(fabHideTimer);
+  const curr = window.scrollY;
+  if(curr > lastScrollY + 10 && curr > 100) {
+    fab.classList.add('hide');
+  } else if(curr < lastScrollY - 10) {
+    fab.classList.remove('hide');
+  }
+  lastScrollY = curr;
+  fabHideTimer = setTimeout(()=> fab.classList.remove('hide'), 1500);
+}, {passive:true});
+
+
 document.querySelectorAll('.nav-item').forEach(btn=>{btn.addEventListener('click',()=>{
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   currentPage=btn.dataset.page;
   // Reset kas state saat pindah halaman
   if(currentPage!=='kas') { kasSubView=null; kasCategory=null; }
+  if(currentPage!=='agenda') activeSusunanId=null;
   document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
   document.getElementById('page-'+currentPage).classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -2250,14 +3026,14 @@ document.querySelectorAll('.nav-item').forEach(btn=>{btn.addEventListener('click
 });});
 
 document.getElementById('btnRefresh').addEventListener('click',function(){this.classList.add('spinning');loadAllData().then(()=>setTimeout(()=>this.classList.remove('spinning'),500));});
-document.getElementById('searchAnggota').addEventListener('input',function(){renderAnggota(this.value);});
+document.getElementById('searchAnggota').addEventListener('input',function(){debounceAnggotaSearch(this.value);});
 document.getElementById('kasTabs').addEventListener('click',e=>{const t=e.target.closest('.kas-tab');if(t){activeKasTab=t.dataset.kastab;renderKas();}});
 document.getElementById('infoChips').addEventListener('click',e=>{const t=e.target.closest('.info-chip');if(t){activeInfoTab=t.dataset.tab;renderInfo();}});
 
 // Agenda sub-tabs (delegated)
 document.getElementById('agendaContent').addEventListener('click',e=>{
   const t=e.target.closest('[data-agendatab]');
-  if(t){activeAgendaTab=t.dataset.agendatab;renderAgenda();}
+  if(t){activeAgendaTab=t.dataset.agendatab;activeSusunanId=null;renderAgenda();}
 });
 document.getElementById('btnNotif').addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));document.querySelector('[data-page="info"]').classList.add('active');currentPage='info';document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));document.getElementById('page-info').classList.add('active');activeInfoTab='Pengumuman';renderInfo();window.scrollTo({top:0,behavior:'smooth'});});
 
@@ -2313,6 +3089,18 @@ async function checkConnection() {
   return false;
 }
 
+async function validateStoredSession() {
+  if (!GAS_URL || !authToken || authToken === 'demo-token') return false;
+  try {
+    const res = await fetch(GAS_URL + '?action=validateToken&token=' + encodeURIComponent(authToken), {method:'GET'});
+    const json = await res.json();
+    if (json && json.success) return true;
+  } catch(e) { console.error('Token validation failed:', e); }
+  authToken = '';
+  sessionStorage.removeItem('foksa_token');
+  return false;
+}
+
 /* ═══════════════════════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════════════════════ */
@@ -2321,7 +3109,9 @@ document.addEventListener('DOMContentLoaded', async ()=>{
   hideLoading();
   
   try {
-    if(authToken) { isAdmin = true; }
+    if(authToken) {
+      isAdmin = GAS_URL ? await validateStoredSession() : true;
+    }
     
     await loadAllData();
     await checkConnection();
@@ -2334,5 +3124,5 @@ document.addEventListener('DOMContentLoaded', async ()=>{
   }
 });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1f2b97acba9fd02',t:'MTc4NDcyNjIzNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
