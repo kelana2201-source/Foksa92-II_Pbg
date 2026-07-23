@@ -1076,7 +1076,7 @@ document.addEventListener('keydown', e => {
    API
    ═══════════════════════════════════════════════════════════ */
 async function api(action, payload) {
-  if (!GAS_URL) return null;
+  if (!GAS_URL) return null; // offline-first, no server
   const url = GAS_URL + (payload ? '' : '?action=' + encodeURIComponent(action));
   const opts = payload
     ? {
@@ -1148,10 +1148,10 @@ async function loadAllData(silent = false) {
       const fromServer = a&&a.success&&m&&m.success;
       if (fromServer) {
         if (!silent) showToast('Data dimuat dari server', 'success');
-        updateConnectionStatus(true);
+        updateConnectionStatus();
       } else {
         if (!silent) showToast('Menggunakan data lokal', 'success');
-        updateConnectionStatus(false);
+        updateConnectionStatus();
       }
     } else {
       dataAnggota=DUMMY_ANGGOTA; dataMasuk=DUMMY_MASUK; dataKeluar=DUMMY_KELUAR;
@@ -1159,7 +1159,7 @@ async function loadAllData(silent = false) {
       dataPresensi=DUMMY_PRESENSI; dataInfo=DUMMY_INFO;
       saldoAwal = SALDO_AWAL_DUMMY;
       if (!silent) showToast('Mode Demo — Offline');
-      updateConnectionStatus(false);
+      updateConnectionStatus();
       renderAll();
     }
   } catch(e) {
@@ -1238,7 +1238,7 @@ function renderAll() {
     renderAgenda();
     renderInfo();
     updateAdminUI();
-    updateConnectionStatus(isOnline);
+    updateConnectionStatus();
   } catch(e) {
     console.error('Render error:', e);
     hideLoading();
@@ -2997,6 +2997,8 @@ function openGantiPasswordDariTentang() {
 // FAB auto-hide on scroll
 let lastScrollY = window.scrollY;
 let fabHideTimer = null;
+window.addEventListener('online', updateConnectionStatus);
+window.addEventListener('offline', updateConnectionStatus);
 window.addEventListener('scroll', ()=>{
   const fab = document.getElementById('adminFab');
   if(!fab || !fab.classList.contains('show')) return;
@@ -3061,12 +3063,13 @@ applyTheme(savedTheme);
    CONNECTION STATUS
    ═══════════════════════════════════════════════════════════ */
 let isOnline = false;
-function updateConnectionStatus(online) {
-  isOnline = online;
+function updateConnectionStatus() {
+  isOnline = navigator.onLine;
   const badge = document.getElementById('connBadge');
   const dot = document.getElementById('connDot');
   const text = document.getElementById('connText');
-  if (online) {
+  if(!badge || !dot || !text) return;
+  if (isOnline) {
     badge.style.background = '#e8f5e9';
     badge.style.color = '#2e7d32';
     dot.style.background = '#2e7d32';
@@ -3079,13 +3082,13 @@ function updateConnectionStatus(online) {
   }
 }
 async function checkConnection() {
-  if (!GAS_URL) { updateConnectionStatus(false); return false; }
+  if (!GAS_URL) { updateConnectionStatus(); return false; }
   try {
     const res = await fetch(GAS_URL + '?action=ping', {method:'GET'});
     const json = await res.json();
-    if (json && json.success) { updateConnectionStatus(true); return true; }
+    if (json && json.success) { updateConnectionStatus(); return true; }
   } catch(e) { console.error('Connection check failed:', e); }
-  updateConnectionStatus(false);
+  updateConnectionStatus();
   return false;
 }
 
