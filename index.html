@@ -448,7 +448,7 @@ body.dark .dashboard-summary-block.expense { background:rgba(193,39,45,.12); }
 @media(max-width:340px) { .nav-item { min-width: 42px; } .nav-item.active { width: 46px; height: 46px; } }
 
 /* ═══════════════════════════════════════════════════════════
-   FOKSA V4.1 EYE+DROPDOWN DESIGN SYSTEM
+   FOKSA V4.4 FINAL DESIGN SYSTEM
    ═══════════════════════════════════════════════════════════ */
 :root {
   --premium-bg: #f3f6fb;
@@ -708,28 +708,108 @@ body.dark .report-preview-shell { background:rgba(8,16,32,.38); }
 .pw-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;pointer-events:auto}
 
 
+/* FORCE LIGHT color-scheme for native fallback - prevents black dropdown */
+select, .form-select { color-scheme: light !important; }
+body.dark select, body.dark .form-select { color-scheme: light !important; }
+
+/* MODERN ELEGANT SELECT - V4.4 PREMIUM FIX */
 .modern-select-wrap{position:relative;width:100%}
-.modern-select-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14px;font-weight:500;cursor:pointer;min-height:48px}
-.modern-select-trigger.active{border-color:#3A4D2A;box-shadow:0 0 0 3px rgba(58,77,42,.12)}
-.modern-select-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9998;display:none}
-.modern-select-backdrop.show{display:block}
-.modern-select-dropdown{position:fixed;left:12px;right:12px;bottom:20px;max-height:70vh;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);z-index:10000;display:none;flex-direction:column;overflow:hidden}
-.modern-select-dropdown.show{display:flex;animation:msUp .25s ease}
-@keyframes msUp{from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1}}
-.ms-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3f4f6}
-.ms-search{margin:12px;padding:10px 12px;background:#f3f4f6;border-radius:12px;display:flex;gap:8px;align-items:center}
-.ms-search input{flex:1;border:none;background:transparent;outline:none;font-size:14px}
-.ms-list{flex:1;overflow-y:auto;padding:8px;overscroll-behavior:contain}
-.ms-option{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;cursor:pointer}
-.ms-option:hover{background:#f9fafb}
-.ms-option.selected{background:#f0fdf4}
-.ms-avatar{width:36px;height:36px;border-radius:10px;background:#e8f5e9;color:#2e7d32;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.ms-option.selected .ms-avatar{background:#2e7d32;color:#fff}
+.modern-select-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:13px 14px;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(16px) saturate(125%);
+  border:1px solid var(--premium-border);
+  border-radius:14px;
+  font-size:14px;font-weight:600;color:var(--premium-text);
+  cursor:pointer;min-height:50px;
+  box-shadow:0 4px 12px rgba(20,33,61,.04), inset 0 1px 0 rgba(255,255,255,.6);
+  transition: all .2s;
+}
+.modern-select-trigger:hover{border-color:rgba(66,103,213,.25);transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,33,61,.08)}
+.modern-select-trigger.active{border-color:var(--premium-blue);box-shadow:0 0 0 4px rgba(66,103,213,.13), 0 8px 18px rgba(20,33,61,.08)}
+.modern-select-trigger .ms-placeholder{color:var(--premium-muted);font-weight:500}
+.modern-select-trigger svg{color:var(--premium-muted);transition:transform .2s}
+.modern-select-trigger.active svg{transform:rotate(180deg)}
+
+.modern-select-backdrop{position:fixed;inset:0;background:rgba(8,15,29,.48);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:9998;display:none;opacity:0;transition:opacity .25s}
+.modern-select-backdrop.show{display:block;opacity:1}
+
+.modern-select-dropdown{
+  position:fixed;left:50%;right:auto;bottom:24px;transform:translateX(-50%);
+  width:min(calc(100vw - 24px), 520px);max-height:72vh;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:22px;
+  box-shadow:0 24px 60px rgba(20,33,61,.22), 0 8px 24px rgba(20,33,61,.12);
+  z-index:10000;display:none;flex-direction:column;overflow:hidden;
+}
+.modern-select-dropdown.show{display:flex;animation:msUp .32s cubic-bezier(.16,1,.3,1)}
+@keyframes msUp{from{transform:translateX(-50%) translateY(24px);opacity:0} to{transform:translateX(-50%) translateY(0);opacity:1}}
+
+.ms-header{
+  padding:18px 18px 14px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--premium-border);
+}
+.ms-header b{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--premium-text)}
+.ms-header button{width:36px;height:36px;border-radius:50%;border:1px solid var(--premium-border);background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ms-header button:hover{background:#fff;transform:rotate(90deg)}
+
+.ms-search{
+  margin:14px 14px 8px;padding:11px 14px;
+  background:rgba(243,246,251,.9);border:1px solid var(--premium-border);border-radius:14px;
+  display:flex;gap:10px;align-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.ms-search svg{color:var(--premium-muted);flex-shrink:0}
+.ms-search input{flex:1;border:none;background:transparent;outline:none;font-size:14px;font-weight:500;color:var(--premium-text)}
+.ms-search input::placeholder{color:var(--premium-muted)}
+
+.ms-list{flex:1;overflow-y:auto;padding:8px 8px 12px;overscroll-behavior:contain}
+.ms-list::-webkit-scrollbar{width:4px}
+.ms-list::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:99px}
+
+.ms-option{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 12px;border-radius:14px;cursor:pointer;
+  transition:all .18s; border:1px solid transparent;
+}
+.ms-option:hover{background:rgba(66,103,213,.06);border-color:rgba(66,103,213,.10);transform:translateY(-1px)}
+.ms-option.selected{
+  background:linear-gradient(135deg, rgba(38,63,112,.08), rgba(66,103,213,.10));
+  border-color:rgba(66,103,213,.18);
+  box-shadow:0 4px 12px rgba(66,103,213,.10);
+}
+.ms-avatar{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,#f3f6fb,#e8eef9);
+  color:var(--premium-navy);border:1px solid var(--premium-border);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:12px;letter-spacing:.02em;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(20,33,61,.06);
+}
+.ms-option.selected .ms-avatar{
+  background:linear-gradient(135deg,#263f70,#4267d5);color:#fff;border-color:transparent;
+  box-shadow:0 6px 14px rgba(66,103,213,.25)
+}
 .ms-option-main{flex:1;min-width:0}
-.ms-option-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ms-option-sub{font-size:11px;color:#6b7280}
-.ms-check{width:22px;height:22px;border-radius:50%;border:2px solid #e5e7eb;display:flex;align-items:center;justify-content:center}
-.ms-option.selected .ms-check{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.ms-option-name{font-weight:700;font-size:14px;color:var(--premium-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.ms-option-sub{font-size:11.5px;color:var(--premium-muted);font-weight:500;margin-top:2px}
+.ms-check{
+  width:24px;height:24px;border-radius:50%;
+  border:1.5px solid var(--premium-border);background:rgba(255,255,255,.8);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .18s;
+}
+.ms-option.selected .ms-check{background:var(--premium-green);border-color:var(--premium-green);color:#fff;box-shadow:0 4px 10px rgba(63,139,100,.25)}
+
+body.dark .modern-select-trigger{background:rgba(20,33,61,.75);border-color:rgba(255,255,255,.10);color:#edf2ff}
+body.dark .modern-select-dropdown{background:rgba(20,33,61,.92);border-color:rgba(255,255,255,.10)}
+body.dark .ms-search{background:rgba(11,18,34,.6);border-color:rgba(255,255,255,.08)}
+body.dark .ms-option:hover{background:rgba(255,255,255,.06)}
+body.dark .ms-avatar{background:rgba(255,255,255,.08);color:#cbd5e0;border-color:rgba(255,255,255,.08)}
+
 
 </style>
 </head>
@@ -748,7 +828,7 @@ body.dark .report-preview-shell { background:rgba(8,16,32,.38); }
     </div>
     <div class="header-text">
       <h1>FOKSA 92-II PURBALINGGA</h1>
-      <p>Dashboard Organisasi <span class="header-version">V4.1 EYE+DROPDOWN</span></p>
+      <p>Dashboard Organisasi <span class="header-version">V4.4 FINAL</span></p>
     </div>
   </div>
   <div class="header-actions">
@@ -1150,7 +1230,7 @@ async function loadAllData(silent = false) {
         orgName = String(cfg.data.OrgName || orgName);
         orgSubtitle = String(cfg.data.OrgSubtitle || orgSubtitle);
         document.querySelector('.header-text h1').textContent = orgName;
-        document.querySelector('.header-text p').innerHTML = escapeHtml(orgSubtitle) + ' <span class="header-version">V4.1 EYE+DROPDOWN</span>';
+        document.querySelector('.header-text p').innerHTML = escapeHtml(orgSubtitle) + ' <span class="header-version">V4.4 FINAL</span>';
       }
       if(logo&&logo.success&&logo.data) applyLogoData(logo.data);
       
@@ -1180,10 +1260,11 @@ async function loadAllData(silent = false) {
       
       const fromServer = a&&a.success&&m&&m.success;
       if (fromServer) {
-        if (!silent) showToast('Data dimuat dari server', 'success');
+        // toast server dihilangkan
+        if (!silent) { }
         updateConnectionStatus(true);
       } else {
-        if (!silent) showToast('Menggunakan data lokal', 'success');
+        if (!silent) { }
         updateConnectionStatus(false);
       }
     } else {
@@ -2247,7 +2328,7 @@ function editTransaksi(id, jenis) {
     openFormModal('Edit Pengeluaran',`
       <div class="form-row">
         <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fKTgl" type="date" value="${k.tanggal||''}"></div>
-        <div class="form-group"><label class="form-label">Pos Dibebani</label><select class="form-select" id="fKPos"><option ${k.pos==='Iuran'?'selected':''}>Iuran</option><option ${k.pos==='Kas Dalam'?'selected':''}>Kas Dalam</option><option ${k.pos==='Kas Pusat'?'selected':''}>Kas Pusat</option><option ${k.pos==='Kas Daerah'?'selected':''}>Kas Daerah</option><option ${k.pos==='Kas Wilayah'?'selected':''}>Kas Wilayah</option></select></div>
+        <div class="form-group"><label class="form-label">Pos Dibebani <span style="font-weight:400;color:var(--premium-muted)">(semua pos)</span></label><select class="form-select" id="fKPos"><option value="Iuran" ${k.pos==='Iuran'?'selected':''}>Iuran</option><option value="Kas Dalam" ${k.pos==='Kas Dalam'?'selected':''}>Kas Dalam</option><option value="Kas Pusat" ${k.pos==='Kas Pusat'?'selected':''}>Kas Pusat</option><option value="Kas Daerah" ${k.pos==='Kas Daerah'?'selected':''}>Kas Daerah</option><option value="Kas Wilayah" ${k.pos==='Kas Wilayah'?'selected':''}>Kas Wilayah</option></select></div>
       </div>
       <div class="form-group"><label class="form-label">Jenis</label><select class="form-select" id="fKJenis"><option ${k.jenis==='Konsumsi'?'selected':''}>Konsumsi</option><option ${k.jenis==='Sosial'?'selected':''}>Sosial</option><option ${k.jenis==='Setor Kas Pusat'?'selected':''}>Setor Kas Pusat</option><option ${k.jenis==='Setor Kas Daerah'?'selected':''}>Setor Kas Daerah</option><option ${k.jenis==='Setor Kas Wilayah'?'selected':''}>Setor Kas Wilayah</option><option ${isLainnya?'selected':''}>Lainnya</option></select></div>
       ${isLainnya?`<div class="form-group"><label class="form-label">Jenis Lainnya</label><input class="form-input" id="fKJenisManual" value="${escapeHtml(k.jenis)}"></div>`:''}
@@ -2545,10 +2626,12 @@ async function savePemasukanPerPos(pos, key) {
 // ── FORM PENGELUARAN PER JENIS ──
 function showFormPengeluaranPerJenis(jenis) {
   const isLainnya = jenis==='Lainnya';
+  const allPos = ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'];
+  const posOptions = allPos.map(p=>`<option value="${p}">${p}</option>`).join('');
   openFormModal(`Input ${jenis}`,`
     <div class="form-row">
       <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" id="fKTgl" type="date" value="${todayStr()}"></div>
-      <div class="form-group"><label class="form-label">Pos Dibebani</label><select class="form-select" id="fKPos"><option>Iuran</option><option>Kas Dalam</option><option>Kas Pusat</option><option>Kas Daerah</option><option>Kas Wilayah</option></select></div>
+      <div class="form-group"><label class="form-label">Pos Dibebani <span style="font-weight:400;color:var(--premium-muted)">(semua pos termasuk Iuran)</span></label><select class="form-select" id="fKPos">${posOptions}</select></div>
     </div>
     ${isLainnya?'<div class="form-group"><label class="form-label">Jenis Pengeluaran</label><input class="form-input" id="fKJenisManual" placeholder="Tulis jenis pengeluaran lainnya"></div>':''}
     <div class="form-group">
@@ -2902,7 +2985,7 @@ async function saveNamaOrganisasi() {
   orgSubtitle = sub;
   // Update header langsung
   document.querySelector('.header-text h1').textContent=orgName;
-  document.querySelector('.header-text p').innerHTML=escapeHtml(orgSubtitle)+' <span class="header-version">V4.1 EYE+DROPDOWN</span>';
+  document.querySelector('.header-text p').innerHTML=escapeHtml(orgSubtitle)+' <span class="header-version">V4.4 FINAL</span>';
   btn.textContent='Simpan';btn.disabled=false;
   // Simpan ke server jika ada
   if(GAS_URL) {
@@ -3091,68 +3174,132 @@ const savedTheme = localStorage.getItem('foksa_theme') || 'light';
 applyTheme(savedTheme);
 
 /* ══════════════════════════════════════════════════════════
-   CONNECTION STATUS
+   CONNECTION STATUS - FIXED FOR AIRPLANE MODE
    ═══════════════════════════════════════════════════════════ */
-let isOnline = false;
+let isOnline = navigator.onLine; // init from browser
+
 function updateConnectionStatus(online) {
+  // Double-check navigator.onLine - if browser says offline, force offline
+  if(!navigator.onLine) online = false;
+  
   isOnline = online;
   const badge = document.getElementById('connBadge');
   const dot = document.getElementById('connDot');
   const text = document.getElementById('connText');
+  if(!badge || !dot || !text) return;
+  
   if (online) {
     badge.style.background = '#e8f5e9';
     badge.style.color = '#2e7d32';
+    badge.style.border = '1px solid #c8e6c9';
     dot.style.background = '#2e7d32';
+    dot.style.boxShadow = '0 0 0 3px rgba(46,125,50,.18)';
     text.textContent = 'Online';
   } else {
     badge.style.background = '#fde8e8';
     badge.style.color = '#c62828';
+    badge.style.border = '1px solid #f5c6cb';
     dot.style.background = '#c62828';
+    dot.style.boxShadow = '0 0 0 3px rgba(198,40,40,.18)';
     text.textContent = 'Offline';
   }
 }
+
 async function checkConnection() {
-  if (!GAS_URL) { updateConnectionStatus(false); return false; }
+  // Step 1: Cek navigator.onLine dulu - kalau false, langsung offline (airplane mode)
+  if(!navigator.onLine){
+    console.log('Browser offline - airplane mode');
+    updateConnectionStatus(false);
+    return false;
+  }
+  if (!GAS_URL) { 
+    updateConnectionStatus(false); 
+    return false; 
+  }
   try {
-    const res = await fetch(GAS_URL + '?action=ping', {method:'GET'});
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(), 5000);
+    const res = await fetch(GAS_URL + '?action=ping&_=' + Date.now(), {
+      method:'GET',
+      cache:'no-store',
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
     const json = await res.json();
-    if (json && json.success) { updateConnectionStatus(true); return true; }
-  } catch(e) { console.error('Connection check failed:', e); }
+    if (json && json.success) { 
+      updateConnectionStatus(true); 
+      return true; 
+    }
+  } catch(e) { 
+    console.warn('Connection check failed:', e.name, e.message); 
+  }
   updateConnectionStatus(false);
   return false;
 }
 
 async function validateStoredSession() {
+  if (!navigator.onLine) return false; // jangan validasi kalau offline
   if (!GAS_URL || !authToken || authToken === 'demo-token') return false;
   try {
-    const res = await fetch(GAS_URL + '?action=validateToken&token=' + encodeURIComponent(authToken), {method:'GET'});
+    const controller = new AbortController();
+    setTimeout(()=>controller.abort(), 5000);
+    const res = await fetch(GAS_URL + '?action=validateToken&token=' + encodeURIComponent(authToken) + '&_=' + Date.now(), {
+      method:'GET',
+      cache:'no-store',
+      signal: controller.signal
+    });
     const json = await res.json();
     if (json && json.success) return true;
-  } catch(e) { console.error('Token validation failed:', e); }
+  } catch(e) { console.warn('Token validation failed (offline?):', e); }
   authToken = '';
   sessionStorage.removeItem('foksa_token');
   return false;
 }
 
+// Real-time online/offline listeners
+window.addEventListener('online', async ()=>{
+  console.log('Browser back online');
+  showToast('Koneksi kembali online', 'success');
+  await checkConnection();
+  // Auto refresh data when back online
+  loadAllData(true).catch(()=>{});
+});
+window.addEventListener('offline', ()=>{
+  console.log('Browser went offline - airplane mode');
+  updateConnectionStatus(false);
+  showToast('Mode offline - tidak ada koneksi', 'error');
+});
+
+// Periodic check every 30 detik kalau online, 10 detik kalau offline
+setInterval(()=>{
+  if(navigator.onLine) checkConnection();
+  else updateConnectionStatus(false);
+}, 15000);
+
+
 /* ═══════════════════════════════════════════════════════════
    INIT
    ═══════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', async ()=>{
-  // Hide loading di awal untuk memastikan tidak stuck
   hideLoading();
+  // Set status awal langsung dari navigator.onLine - penting untuk airplane mode
+  updateConnectionStatus(navigator.onLine);
   
   try {
-    if(authToken) {
+    if(authToken && navigator.onLine) {
       isAdmin = GAS_URL ? await validateStoredSession() : true;
     }
     
     await loadAllData();
-    await checkConnection();
+    // checkConnection sudah cek navigator.onLine juga
+    if(navigator.onLine) await checkConnection();
+    else updateConnectionStatus(false);
     
     hideLoading();
   } catch(e) {
     console.error('Init error:', e);
     hideLoading();
+    updateConnectionStatus(navigator.onLine);
     showToast('Error init: ' + e.message, 'error');
   }
 });
@@ -3165,50 +3312,172 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 
 (function(){
   var backdrop=document.createElement('div'); backdrop.id='ms-backdrop'; backdrop.className='modern-select-backdrop'; document.body.appendChild(backdrop);
-  function closeAll(){ document.querySelectorAll('.modern-select-dropdown.show').forEach(function(d){ d.classList.remove('show'); }); document.querySelectorAll('.modern-select-trigger.active').forEach(function(t){ t.classList.remove('active'); }); backdrop.classList.remove('show'); document.body.style.overflow=''; }
+  function closeAll(){ 
+    document.querySelectorAll('.modern-select-dropdown.show').forEach(function(d){ d.classList.remove('show'); }); 
+    document.querySelectorAll('.modern-select-trigger.active').forEach(function(t){ t.classList.remove('active'); }); 
+    backdrop.classList.remove('show'); 
+    document.body.style.overflow=''; 
+  }
   backdrop.onclick=closeAll;
   window.closeAllModern=closeAll;
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(); });
+
   function makeModern(select){
     if(!select || select.dataset.modernDone) return;
+    // Jangan proses select yang hidden atau tanpa opsi berarti
     if(select.options.length<=1) return;
+    // Tandai sudah diproses
     select.dataset.modernDone='1';
     select.style.display='none';
+
     var wrap=document.createElement('div'); wrap.className='modern-select-wrap';
     var trigger=document.createElement('div'); trigger.className='modern-select-trigger';
     var placeholderText = select.options[0] ? select.options[0].text : 'Pilih';
-    trigger.innerHTML='<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="ms-placeholder">'+placeholderText+'</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+    var isAnggota = placeholderText.toLowerCase().indexOf('anggota')>-1 || placeholderText.toLowerCase().indexOf('nomor')>-1;
+    var titleText = isAnggota ? 'Pilih Anggota' : placeholderText;
+    
+    trigger.innerHTML='<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="ms-placeholder">'+placeholderText+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
     wrap.appendChild(trigger);
-    select.parentNode.insertBefore(wrap, select.nextSibling);
+    // Sisipkan setelah select
+    if(select.parentNode) select.parentNode.insertBefore(wrap, select.nextSibling);
+
     var dropdown=document.createElement('div'); dropdown.className='modern-select-dropdown';
-    dropdown.innerHTML='<div class="ms-header"><b>'+placeholderText+'</b><button type="button" style="width:32px;height:32px;border-radius:50%;border:none;background:#f3f4f6;display:flex;align-items:center;justify-content:center" onclick="closeAllModern()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="ms-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari nama..."></div><div class="ms-list"></div>';
+    dropdown.innerHTML='<div class="ms-header"><b>'+titleText+'</b><button type="button" aria-label="Tutup" onclick="closeAllModern()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="ms-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" placeholder="Cari nama / nomor..."></div><div class="ms-list"></div>';
     document.body.appendChild(dropdown);
+
     var searchInput=dropdown.querySelector('input');
     var list=dropdown.querySelector('.ms-list');
+
     function render(filter){
       filter=filter||''; list.innerHTML=''; var q=filter.toLowerCase(); var count=0;
+      var firstText = (select.options[0] && select.options[0].text || '').toLowerCase();
+      var hasPlaceholder = firstText.indexOf('pilih')>-1 || firstText.indexOf('nomor')>-1 || select.options[0].value==='' || firstText.indexOf('rekap')>-1;
+      
       Array.from(select.options).forEach(function(opt, idx){
-        if(idx===0) return;
-        if(filter && opt.text.toLowerCase().indexOf(q)===-1) return;
-        var num=''; var name=opt.text; var m=opt.text.match(/No\.\s*(\d+)\s*[—-]\s*(.*)/); if(m){ num=m[1]; name=m[2]; } else if(opt.value){ num=opt.value; }
-        var isSel = select.value===opt.value;
-        var initials = name.trim().split(/\s+/).map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
+        // Hanya skip placeholder jika memang ada placeholder
+        if(hasPlaceholder && idx===0) return;
+        if(filter && opt.text.toLowerCase().indexOf(q)===-1 && String(opt.value).toLowerCase().indexOf(q)===-1) return;
+        
+        var num=''; var name=opt.text; var m=opt.text.match(/No\.\s*(\d+)\s*[—-]\s*(.*)/); 
+        if(m){ num=m[1]; name=m[2]; } 
+        else {
+          // Untuk pos kas seperti Iuran, Kas Dalam, dll
+          name = opt.text;
+          num = opt.value || opt.text;
+        }
+        
+        var isSel = String(select.value)===String(opt.value);
+        var isPosKas = ['Iuran','Kas Dalam','Kas Pusat','Kas Daerah','Kas Wilayah'].indexOf(opt.text)>-1;
+        
+        var initials = '';
+        var avatarContent = '';
+        if(isPosKas){
+          var map = {'Iuran':'IU','Kas Dalam':'KD','Kas Pusat':'KP','Kas Daerah':'KD','Kas Wilayah':'KW'};
+          // bedakan KD
+          if(opt.text==='Kas Dalam') avatarContent='KD';
+          else if(opt.text==='Kas Daerah') avatarContent='KDa';
+          else avatarContent = map[opt.text] || opt.text.substring(0,2).toUpperCase();
+        } else {
+          initials = name.trim().split(/\s+/).map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
+          avatarContent = initials || num || '?';
+        }
+        
+        var subText = '';
+        if(isPosKas){
+          var saldoInfo = '';
+          try {
+            if(typeof calcStats==='function' && typeof saldoAwal!=='undefined'){
+              var stats = calcStats();
+              if(stats && stats.posData && stats.posData[opt.text]!==undefined){
+                // saldoInfo = 'Saldo: ' + stats.posData[opt.text]
+              }
+            }
+          } catch(e){}
+          subText = 'Pos ' + opt.text + (saldoInfo ? ' • ' + saldoInfo : '');
+        } else {
+          subText = num ? 'No. '+num : 'Pilihan';
+          if(opt.text.indexOf('Rekap')>-1) subText = 'Rekap umum';
+        }
+        
         var div=document.createElement('div'); div.className='ms-option'+(isSel?' selected':'');
-        div.innerHTML='<div class="ms-avatar">'+(initials||num)+'</div><div class="ms-option-main"><div class="ms-option-name">'+name+'</div><div class="ms-option-sub">No. '+num+'</div></div><div class="ms-check">'+(isSel?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>':'')+'</div>';
-        div.onclick=function(e){ e.stopPropagation(); select.value=opt.value; select.dispatchEvent(new Event('change',{bubbles:true})); trigger.querySelector('span').textContent=opt.text; trigger.querySelector('span').classList.remove('ms-placeholder'); closeAll(); };
+        div.innerHTML='<div class="ms-avatar">'+avatarContent+'</div><div class="ms-option-main"><div class="ms-option-name">'+name+'</div><div class="ms-option-sub">'+subText+'</div></div><div class="ms-check">'+(isSel?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>':'')+'</div>';
+        div.onclick=function(e){ 
+          e.stopPropagation(); 
+          select.value=opt.value; 
+          select.dispatchEvent(new Event('change',{bubbles:true})); 
+          var span=trigger.querySelector('span');
+          span.textContent=opt.text; 
+          span.classList.remove('ms-placeholder'); 
+          closeAll(); 
+        };
         list.appendChild(div); count++;
       });
-      if(count===0){ list.innerHTML='<div style="padding:20px;text-align:center;color:#9ca3af;font-size:13px">Tidak ada hasil</div>'; }
+      if(count===0){ list.innerHTML='<div style="padding:24px;text-align:center;color:var(--premium-muted);font-size:13px">Tidak ada hasil untuk "'+filter+'"</div>'; }
     }
-    trigger.onclick=function(e){ e.stopPropagation(); var isOpen=dropdown.classList.contains('show'); closeAll(); if(!isOpen){ dropdown.classList.add('show'); trigger.classList.add('active'); backdrop.classList.add('show'); document.body.style.overflow='hidden'; searchInput.value=''; render(''); setTimeout(function(){searchInput.focus()},150); } };
+
+    function openDD(){
+      // Tutup lain
+      document.querySelectorAll('.modern-select-dropdown.show').forEach(function(d){ if(d!==dropdown) d.classList.remove('show'); });
+      document.querySelectorAll('.modern-select-trigger.active').forEach(function(t){ if(t!==trigger) t.classList.remove('active'); });
+      dropdown.classList.add('show'); 
+      trigger.classList.add('active'); 
+      backdrop.classList.add('show'); 
+      document.body.style.overflow='hidden'; 
+      searchInput.value=''; 
+      render(''); 
+    }
+
+    trigger.onclick=function(e){ e.stopPropagation(); var isOpen=dropdown.classList.contains('show'); closeAll(); if(!isOpen){ openDD(); } };
     searchInput.addEventListener('input', function(){ render(searchInput.value); });
     dropdown.addEventListener('touchmove', function(e){ e.stopPropagation(); }, {passive:false});
-    if(select.value){ var opt=select.options[select.selectedIndex]; if(opt){ trigger.querySelector('span').textContent=opt.text; trigger.querySelector('span').classList.remove('ms-placeholder'); } }
+
+    // Set initial value
+    if(select.value && select.selectedIndex>0){ 
+      var opt=select.options[select.selectedIndex]; 
+      if(opt){ trigger.querySelector('span').textContent=opt.text; trigger.querySelector('span').classList.remove('ms-placeholder'); } 
+    }
+
+    // Sync kalau value berubah dari luar
+    var mo = new MutationObserver(function(){ 
+      if(select.value && select.selectedIndex>0){
+        var opt=select.options[select.selectedIndex];
+        if(opt){ trigger.querySelector('span').textContent=opt.text; trigger.querySelector('span').classList.remove('ms-placeholder'); }
+      }
+    });
+    mo.observe(select, {attributes:true, childList:true, subtree:true});
   }
-  function scan(){ document.querySelectorAll('select').forEach(function(s){ if(s.dataset.modernDone) return; if(s.options.length>=3) makeModern(s); }); }
+
+  function scan(){
+    document.querySelectorAll('select.form-select, select#kasFilterJenis, select').forEach(function(s){
+      // Lewati yang memang disembunyikan manual atau sudah diproses
+      if(s.dataset.modernDone) return;
+      // Hanya proses select yang punya minimal 2 opsi (placeholder + 1 data) dan terlihat di modal/form
+      if(s.options.length>=2) makeModern(s);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', scan);
+  // Intercept openModal
   var origOpen = window.openModal;
-  window.openModal = function(id){ if(typeof origOpen==='function') origOpen(id); setTimeout(scan, 150); };
-  var obs=new MutationObserver(function(){ scan(); }); obs.observe(document.body,{childList:true,subtree:true});
+  window.openModal = function(id){ 
+    if(typeof origOpen==='function') origOpen(id); 
+    setTimeout(scan, 100); 
+    setTimeout(scan, 400); // double check untuk dynamic options
+  };
+  // Observer global untuk modal yang inject HTML via innerHTML
+  var obs=new MutationObserver(function(mutations){
+    var need=false;
+    mutations.forEach(function(m){ if(m.addedNodes.length>0) need=true; });
+    if(need) setTimeout(scan, 80);
+  }); 
+  obs.observe(document.body,{childList:true,subtree:true});
+
+  // Juga scan tiap openFormModal
+  var origOpenForm = window.openFormModal;
+  if(typeof origOpenForm === 'function'){
+    // akan di-override setelahnya, jadi kita patch lewat setInterval cek
+  }
+  setInterval(scan, 1000); // safety net untuk memastikan tidak ada yang lolos jadi hitam
 })();
 </script>
 
