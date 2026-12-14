@@ -2454,6 +2454,7 @@
         closeAdminModal();
         applyAdminUI();
         renderAll();
+        pollLiveArisan();
         showToast("Mode Admin aktif.");
       } else {
         showToast("PIN admin salah.");
@@ -2638,7 +2639,7 @@
     }
 
     async function pollLiveArisan() {
-      if (state.isRolling || state.isAdmin) return;
+      if (state.isRolling) return;
       try {
         const res = await fetch(gasUrlWithParams({ action: "getArisanState" }), { cache: "no-store" });
         const data = await res.json();
@@ -2688,7 +2689,10 @@
           changed = true;
         } else if (
           serverDraft &&
-          (!state.draftWinner || state.draftWinner.nama !== serverDraft.nama || state.draftWinner.periode !== serverDraft.periode)
+          (!state.draftWinner ||
+            state.draftWinner.nama !== serverDraft.nama ||
+            state.draftWinner.periode !== serverDraft.periode ||
+            Number(state.draftWinner.updatedAt || 0) !== Number(serverDraft.updatedAt || 0))
         ) {
           state.draftWinner = serverDraft;
           state.savedWinnerDisplay = null;
