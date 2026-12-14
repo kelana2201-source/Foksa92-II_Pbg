@@ -516,7 +516,7 @@
     .section-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--maroon-deep); }
     .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--maroon-dark); margin: 22px 0 10px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .toolbar input, .toolbar select { width: auto; min-width: 150px; }
+    .toolbar input, .toolbar select { width: auto; min-width: 145px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -630,17 +630,6 @@
     .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #f1e6e9; color: var(--maroon-dark); }
     .badge-ok { background: #dcfce7; color: #15803d; }
     .badge-warn { background: #fef3c7; color: #b45309; }
-
-    .agenda-note-box {
-      background: #fdf8f8;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      color: #3f2329;
-      margin-bottom: 12px;
-      white-space: pre-line;
-    }
 
     .logo-preview-box {
       display: flex;
@@ -1117,6 +1106,24 @@
       <div class="section-header">
         <h2>Presensi Kehadiran</h2>
         <div class="toolbar">
+          <input type="search" id="searchPresensi" placeholder="Cari pertemuan ke-1 / nama..." />
+          <select id="filterBulanPresensi" title="Filter bulan pertemuan">
+            <option value="">Semua Bulan</option>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+          <input type="date" id="filterTanggalPresensi" title="Filter tanggal pertemuan" />
+          <button class="btn btn-sm" type="button" id="btnResetFilterPresensi">Reset</button>
           <button class="btn btn-sm btn-danger admin-only" type="button" id="btnHapusSemuaPresensi">Hapus Semua Presensi</button>
         </div>
       </div>
@@ -1322,7 +1329,7 @@
       }
     };
 
-    const LOCAL_KEY = "foksa92_ii_dash_v7";
+    const LOCAL_KEY = "foksa92_ii_dash_v8";
 
     const state = {
       isAdmin: false,
@@ -1364,6 +1371,12 @@
       const s = String(val).trim();
       if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
       return s;
+    }
+
+    function extractMonthMM(dateVal) {
+      const d = cleanDate(dateVal);
+      const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? m[2] : "";
     }
 
     function cleanDateTime(val) {
@@ -1624,7 +1637,6 @@
       updateRaffleStageUI();
     }
 
-    // --- RUNDOWN BUILDER (WAKTU & PENANGGUNG JAWAB) ---
     function formatRundownText(items) {
       if (!Array.isArray(items) || !items.length) return "";
       return items.map((it, idx) => {
@@ -1935,11 +1947,30 @@
           </tr>`).join("")
         : `<tr><td colspan="8" class="empty">Belum ada susunan acara.</td></tr>`;
 
-      // Presensi (dengan Tanggal Pertemuan, Edit, Hapus & tombol Hapus Semua)
-      $("tbodyPresensi").innerHTML = state.presensi.length
-        ? state.presensi.map((raw) => {
-          const p = normalizePresensiRow(raw);
-          return `
+      // Presensi (dengan pencarian kata kunci, filter bulan & filter tanggal)
+      const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
+      const blnPrs = $("filterBulanPresensi")?.value || "";
+      const tglPrs = cleanDate($("filterTanggalPresensi")?.value || "");
+
+      const filteredPresensi = state.presensi
+        .map((raw) => normalizePresensiRow(raw))
+        .filter((p) => {
+          const matchDate = !tglPrs || cleanDate(p.Tanggal_Pertemuan) === tglPrs;
+          const matchMonth = !blnPrs || extractMonthMM(p.Tanggal_Pertemuan) === blnPrs;
+          const hay = [
+            p.Tanggal_Pertemuan,
+            p.Judul_Agenda,
+            p.Agenda_ID,
+            p.Nama_Anggota,
+            p.Status_Hadir,
+            p.Waktu
+          ].join(" ").toLowerCase();
+          const matchQuery = !qPrs || hay.includes(qPrs);
+          return matchDate && matchMonth && matchQuery;
+        });
+
+      $("tbodyPresensi").innerHTML = filteredPresensi.length
+        ? filteredPresensi.map((p) => `
             <tr>
               <td><strong>${esc(p.Tanggal_Pertemuan)}</strong></td>
               <td>${esc(p.Judul_Agenda)}</td>
@@ -1953,9 +1984,8 @@
                   <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('PRESENSI', '${esc(p.ID)}')">Hapus</button>
                 </div>
               </td>
-            </tr>`;
-        }).join("")
-        : `<tr><td colspan="7" class="empty">Belum ada data presensi.</td></tr>`;
+            </tr>`).join("")
+        : `<tr><td colspan="7" class="empty">Tidak ada data presensi yang cocok.</td></tr>`;
 
       // Info
       $("tbodyInfo").innerHTML = state.info.length
@@ -2459,7 +2489,6 @@
       e.preventDefault();
       if (!state.isAdmin) return;
 
-      // Jika user mengetik di input builder tapi lupa klik + Tambah Acara, ikutkan otomatis
       const pendingWaktu = $("rdWaktu").value.trim();
       const pendingNama = $("rdNama").value.trim();
       const pendingPj = $("rdPj").value.trim();
@@ -2770,6 +2799,15 @@
 
     $("searchAnggota").addEventListener("input", renderAll);
     $("filterKasJenis").addEventListener("change", renderAll);
+    $("searchPresensi").addEventListener("input", renderAll);
+    $("filterBulanPresensi").addEventListener("change", renderAll);
+    $("filterTanggalPresensi").addEventListener("change", renderAll);
+    $("btnResetFilterPresensi").addEventListener("click", () => {
+      $("searchPresensi").value = "";
+      $("filterBulanPresensi").value = "";
+      $("filterTanggalPresensi").value = "";
+      renderAll();
+    });
     $("btnSync").addEventListener("click", () => syncFromGas(true));
 
     let deferredPrompt = null;
