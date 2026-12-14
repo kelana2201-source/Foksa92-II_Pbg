@@ -718,7 +718,7 @@
       <button class="nav-item active" data-view="beranda" data-label="Dashboard">📊 <span>Dashboard</span></button>
       <button class="nav-item" data-view="anggota" data-label="Data Anggota">👥 <span>Data Anggota</span></button>
       <button class="nav-item" data-view="kas" data-label="Kas & Keuangan">💰 <span>Kas & Keuangan</span></button>
-      <button class="nav-item" data-view="arisan" data-label="Arisan Live">🎲 <span>Arisan Live</span></button>
+      <button class="nav-item" data-view="arisan" data-label="Arisan Foksa">🎲 <span>Arisan Foksa</span></button>
       <button class="nav-item" data-view="agenda" data-label="Susunan Acara">📅 <span>Susunan Acara</span></button>
       <button class="nav-item" data-view="presensi" data-label="Presensi Kehadiran">✅ <span>Presensi Kehadiran</span></button>
       <button class="nav-item" data-view="info" data-label="Info & Pengumuman">📢 <span>Info & Pengumuman</span></button>
@@ -783,7 +783,7 @@
           </button>
           <button class="quick-tile" type="button" onclick="navigateTo('arisan')">
             <span class="quick-icon">🎲</span>
-            <span class="quick-text">Kocok Arisan</span>
+            <span class="quick-text">Arisan Foksa</span>
           </button>
           <button class="quick-tile" type="button" onclick="navigateTo('presensi')">
             <span class="quick-icon">✅</span>
@@ -941,10 +941,10 @@
       </div>
     </section>
 
-    <!-- ARISAN -->
+    <!-- ARISAN FOKSA -->
     <section id="view-arisan" class="view">
       <div class="section-header">
-        <h2>Arisan & Panggung Undian</h2>
+        <h2>Arisan Foksa</h2>
         <div class="toolbar">
           <span class="badge badge-warn" id="sessionStatusBadge">Sesi Kocok: DITUTUP</span>
           <button class="btn btn-sm admin-only" id="btnToggleSession" type="button">Buka Sesi Kocok</button>
@@ -1329,7 +1329,7 @@
       }
     };
 
-    const LOCAL_KEY = "foksa92_ii_dash_v8";
+    const LOCAL_KEY = "foksa92_ii_dash_v9";
 
     const state = {
       isAdmin: false,
@@ -1947,7 +1947,7 @@
           </tr>`).join("")
         : `<tr><td colspan="8" class="empty">Belum ada susunan acara.</td></tr>`;
 
-      // Presensi (dengan pencarian kata kunci, filter bulan & filter tanggal)
+      // Presensi
       const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
       const blnPrs = $("filterBulanPresensi")?.value || "";
       const tglPrs = cleanDate($("filterTanggalPresensi")?.value || "");
