@@ -10,198 +10,241 @@
   <link id="appManifest" rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #faf6f6;
+      --bg: #f4f5f8;
       --surface: #ffffff;
-      --surface-2: #fdf8f8;
-      --text: #1f1215;
-      --muted: #6e565b;
-      --primary: #7a1c31;
-      --primary-dark: #571121;
-      --primary-deep: #3d0b16;
-      --primary-soft: rgba(122, 28, 49, 0.1);
+      --surface-2: #faf7f8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --maroon: #7a1c31;
+      --maroon-dark: #571121;
+      --maroon-deep: #3d0b16;
+      --maroon-soft: rgba(122, 28, 49, 0.1);
       --gold: #d97706;
-      --gold-soft: #fef3c7;
+      --gold-bright: #f59e0b;
+      --navy: #1e3a8a;
+      --purple: #6d28d9;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --border: #eadcdf;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-sm: 0 2px 6px rgba(61, 11, 22, 0.05);
-      --shadow-md: 0 14px 30px -6px rgba(61, 11, 22, 0.14);
+      --border: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 30px -6px rgba(61, 11, 22, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(122, 28, 49, 0.09), transparent 45%),
-        radial-gradient(circle at top left, rgba(217, 119, 6, 0.06), transparent 40%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    header {
+    /* TOPBAR */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: linear-gradient(135deg, #5c1223 0%, #7a1c31 60%, #4b0d1b 100%);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 6px 20px rgba(61, 11, 22, 0.18);
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
     }
 
-    .topbar {
+    .topbar-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .topbar-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
 
-    .brand-logo-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid #f5d0d8;
+      background: #fdf2f4;
+      color: var(--maroon-dark);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      overflow: hidden;
     }
+    .menu-toggle-btn:hover { background: #fae3e8; }
 
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    .brand-text { min-width: 0; }
-    .brand h1 {
-      font-size: 1.02rem;
+    .topbar-title {
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: 0.01em;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand p {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .head-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .conn-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.12);
-      font-size: 0.76rem;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #ffffff;
+      color: #166534;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .conn-pill:hover { background: rgba(255, 255, 255, 0.2); }
+    .conn-pill.is-offline {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+    }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #fbbf24;
+      background: #22c55e;
       flex-shrink: 0;
     }
-    .dot.online { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); }
-    .dot.offline { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25); }
+    .dot.offline { background: #ef4444; }
 
-    .btn-header {
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      padding: 6px 11px;
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: var(--maroon-dark);
       font-size: 0.78rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn-header:hover { background: rgba(255, 255, 255, 0.24); }
-    .btn-header.active-admin {
-      background: #fbbf24;
-      border-color: #fbbf24;
-      color: #3d0b16;
     }
 
-    nav {
+    /* SIDEBAR DRAWER MARON ELEGAN */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      display: none;
+    }
+    .drawer-backdrop.show { display: block; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 272px;
+      background: linear-gradient(180deg, #6e162a 0%, #4c0d1b 100%);
+      color: #ffffff;
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
+      flex-direction: column;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.25);
     }
-    nav::-webkit-scrollbar { display: none; }
+    .sidebar.open { transform: translateX(0); }
 
-    .nav-btn {
-      flex: 0 0 auto;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.88);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
+    .sidebar-head {
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
-    .nav-btn.active {
+
+    .sidebar-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
       background: #ffffff;
-      border-color: #ffffff;
-      color: var(--primary-dark);
+      padding: 2px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; }
+    .sidebar-brand-sub { font-size: 0.7rem; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+
+    .sidebar-nav {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.12); }
+    .nav-item.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
 
-    @media (min-width: 980px) {
-      .topbar { flex-direction: row; align-items: center; justify-content: space-between; padding: 13px 24px; }
-      .brand h1 { font-size: 1.12rem; }
+    .sidebar-foot {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.72);
     }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 18px 16px 60px; }
-    @media (min-width: 980px) { main { padding: 24px 24px 68px; } }
+    /* MAIN */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    @media (min-width: 900px) { main { padding: 22px 24px 72px; } }
 
     .install-bar {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      background: #fffbeb;
       border: 1px solid #fde68a;
       border-radius: var(--radius-md);
       padding: 11px 14px;
@@ -222,39 +265,190 @@
       color: #78350f;
       font-weight: 600;
     }
+    .install-info img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #fff; }
 
-    .install-info img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #fff;
-      object-fit: cover;
+    /* 4 KARTU STATISTIK BERWARNA */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     }
 
-    .grid-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
-    @media (min-width: 768px) { .grid-stats { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-    .grid-stats.cols-3 { grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .grid-stats.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      color: #ffffff;
+      overflow: hidden;
+      min-height: 114px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.c-maroon { background: linear-gradient(135deg, #7f1d1d, #991b1b); }
+    .kpi-card.c-navy { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
+    .kpi-card.c-gold { background: linear-gradient(135deg, #b45309, #d97706); }
+    .kpi-card.c-purple { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
 
-    .stat-card, .card {
+    .kpi-label { font-size: 0.86rem; font-weight: 600; opacity: 0.92; }
+    .kpi-num { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 8px; }
+    .kpi-watermark {
+      position: absolute;
+      right: 16px;
+      bottom: 10px;
+      font-size: 3rem;
+      opacity: 0.16;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* QUICK MENU & REKAP BOX */
+    .panel-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 18px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
-    .stat-card { border-top: 3px solid var(--primary); }
-    @media (min-width: 768px) { .card { padding: 22px; } }
+    @media (min-width: 768px) { .panel-box { padding: 20px 22px; } }
 
-    .card-title { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
-    .card-value { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; color: var(--primary-deep); }
-    @media (min-width: 768px) { .card-value { font-size: 1.52rem; } }
+    .panel-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-    .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .section-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--primary-deep); }
-    .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); margin: 24px 0 12px; }
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--maroon-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
 
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .quick-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    }
+
+    .quick-tile {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+    .quick-tile:hover {
+      border-color: var(--maroon);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-icon { font-size: 1.35rem; color: var(--maroon); }
+    .quick-text { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+
+    /* REKAP PROGRESS BAR */
+    .seg-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--maroon);
+      color: #ffffff;
+    }
+
+    .rekap-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.86rem;
+    }
+    .rekap-row:last-child { border-bottom: none; }
+    .rekap-label { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--maroon), #1d4ed8);
+      transition: width 0.3s ease;
+    }
+    .rekap-val { text-align: right; font-weight: 800; color: var(--maroon-dark); min-width: 72px; }
+
+    /* KAS SUMMARY 3 KARTU */
+    .kas-3-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 640px) { .kas-3-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .kas-stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--maroon);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kas-stat-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kas-stat-val { font-size: 1.4rem; font-weight: 800; color: var(--maroon-deep); margin-top: 4px; }
+
+    /* FORM & BUTTONS */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--maroon-deep); }
+    .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--maroon-dark); margin: 22px 0 10px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbar input, .toolbar select { width: auto; min-width: 150px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -274,53 +468,43 @@
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      background: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: #ffffff;
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px var(--maroon-soft);
     }
 
-    .toolbar input, .toolbar select { width: auto; min-width: 150px; }
     .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
 
     .btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: #ffffff;
       color: var(--text);
       padding: 8px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: #d6bfc4; }
+    .btn:hover:not(:disabled) { background: #f8fafc; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      border-color: var(--primary-dark);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(122, 28, 49, 0.24);
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      border-color: var(--maroon-dark);
+      color: #ffffff;
     }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-
     .btn-gold {
       background: linear-gradient(135deg, #f59e0b, #d97706);
       border-color: #b45309;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
     }
-
     .btn-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
-    .btn-danger:hover:not(:disabled) { background: #fecaca; }
-
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    /* PANGGUNG UNDIAN ARISAN LIVE */
+    /* ARISAN ROLLER */
     .raffle-stage {
       background: linear-gradient(145deg, #3d0b16 0%, #6b1628 55%, #4a0d1b 100%);
       color: #ffffff;
@@ -331,36 +515,9 @@
       text-align: center;
       border: 1px solid rgba(251, 191, 36, 0.28);
     }
-
-    .raffle-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .raffle-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.76);
-      font-weight: 700;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fde68a;
-    }
-
+    .raffle-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .raffle-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.78); font-weight: 700; }
+    .live-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(255, 255, 255, 0.14); color: #fde68a; }
     .reel-window {
       margin: 0 auto 14px;
       max-width: 520px;
@@ -373,72 +530,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: all 0.25s ease;
     }
-
-    .reel-window.rolling {
-      border-color: #fbbf24;
-      box-shadow: 0 0 26px rgba(251, 191, 36, 0.34);
-      transform: scale(1.015);
-    }
-
-    .reel-window.winner {
-      background: linear-gradient(135deg, rgba(217, 119, 6, 0.42), rgba(122, 28, 49, 0.55));
-      border-color: #fde68a;
-      box-shadow: 0 0 30px rgba(253, 230, 138, 0.38);
-    }
-
-    .reel-name {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      word-break: break-word;
-    }
-    @media (min-width: 640px) { .reel-name { font-size: 1.65rem; } }
-
+    .reel-window.rolling { border-color: #fbbf24; box-shadow: 0 0 26px rgba(251, 191, 36, 0.34); }
+    .reel-window.winner { background: linear-gradient(135deg, rgba(217, 119, 6, 0.42), rgba(122, 28, 49, 0.55)); border-color: #fde68a; }
+    .reel-name { font-size: 1.45rem; font-weight: 800; color: #ffffff; word-break: break-word; }
     .reel-sub { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); margin-top: 4px; }
-
-    .raffle-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .raffle-controls input {
-      max-width: 240px;
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.26);
-      color: #ffffff;
-    }
+    .raffle-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+    .raffle-controls input { max-width: 240px; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.26); color: #ffffff; }
     .raffle-controls input::placeholder { color: rgba(255, 255, 255, 0.72); }
 
-    /* TABEL */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-    }
-
+    /* TABLE & BADGE */
+    .table-wrap { overflow-x: auto; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
     table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     td.wrap-cell { white-space: pre-line; min-width: 180px; max-width: 320px; }
-    th {
-      background: #f9eff1;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary-dark);
-    }
+    th { background: #fdf2f4; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--maroon-dark); }
     tr:last-child td { border-bottom: none; }
     .empty { padding: 28px 18px; text-align: center; color: var(--muted); }
 
-    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #f1e6e9; color: var(--primary-dark); }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #f1e6e9; color: var(--maroon-dark); }
     .badge-ok { background: #dcfce7; color: #15803d; }
     .badge-warn { background: #fef3c7; color: #b45309; }
 
@@ -462,15 +572,7 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
     }
-
-    .logo-preview-box img {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-      border: 2px solid var(--primary);
-    }
+    .logo-preview-box img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid var(--maroon); }
 
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
@@ -482,12 +584,11 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* MODAL ADMIN */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 18, 21, 0.5);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -495,22 +596,14 @@
       z-index: 70;
     }
     .modal-backdrop.show { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 380px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-    }
+    .modal-card { width: 100%; max-width: 380px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
 
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
       background: #3d0b16;
-      color: #fff;
+      color: #ffffff;
       padding: 10px 16px;
       border-radius: var(--radius-md);
       font-size: 0.84rem;
@@ -519,85 +612,132 @@
       transform: translateY(12px);
       transition: all 0.2s ease;
       z-index: 80;
-      box-shadow: var(--shadow-md);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="topbar">
-      <div class="topbar-head">
-        <div class="brand">
-          <div class="brand-logo-wrap">
-            <img id="headerLogo" src="./logo-foksa.png" alt="Logo FOKSA" />
-          </div>
-          <div class="brand-text">
-            <h1 id="appTitle">FOKSA 92-II PURABLINGA</h1>
-            <p id="appSubtitle">Forum Komunikasi dan Silaturahmi Angkatan 392-II</p>
-          </div>
-        </div>
-
-        <div class="head-actions">
-          <button class="conn-pill" id="btnSync" type="button" title="Klik untuk sinkronkan data">
-            <span class="dot" id="statusDot"></span>
-            <span id="statusText">Offline</span>
-          </button>
-          <button class="btn-header" id="btnAdminToggle" type="button">Admin</button>
-        </div>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="menu-toggle-btn" id="btnMenuToggle" type="button" aria-label="Buka Menu">☰</button>
+        <h1 class="topbar-title" id="topbarPageTitle">Dashboard</h1>
       </div>
 
-      <nav id="navMenu">
-        <button class="nav-btn active" data-view="beranda">Beranda</button>
-        <button class="nav-btn" data-view="anggota">Anggota</button>
-        <button class="nav-btn" data-view="kas">Kas</button>
-        <button class="nav-btn" data-view="arisan">Arisan</button>
-        <button class="nav-btn" data-view="agenda">Agenda & Presensi</button>
-        <button class="nav-btn" data-view="info">Info</button>
-        <button class="nav-btn admin-only" data-view="pengaturan">Pengaturan</button>
-      </nav>
+      <div class="topbar-right">
+        <button class="conn-pill" id="btnSync" type="button" title="Klik untuk sinkronkan data">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Online</span>
+        </button>
+        <div class="clock-pill" id="liveClock">🕒 Memuat waktu...</div>
+      </div>
     </div>
   </header>
+
+  <!-- BACKDROP & SIDEBAR MARON -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="sidebar" id="sidebarMenu">
+    <div class="sidebar-head">
+      <img class="sidebar-logo" id="sidebarLogo" src="./logo-foksa.png" alt="Logo FOKSA" />
+      <div>
+        <div class="sidebar-brand-title" id="appTitle">FOKSA 92-II PURABLINGA</div>
+        <div class="sidebar-brand-sub" id="appSubtitle">Forum Komunikasi & Silaturahmi</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav">
+      <button class="nav-item active" data-view="beranda" data-label="Dashboard">📊 <span>Dashboard</span></button>
+      <button class="nav-item" data-view="anggota" data-label="Data Anggota">👥 <span>Data Anggota</span></button>
+      <button class="nav-item" data-view="kas" data-label="Kas & Keuangan">💰 <span>Kas & Keuangan</span></button>
+      <button class="nav-item" data-view="arisan" data-label="Arisan Live">🎲 <span>Arisan Live</span></button>
+      <button class="nav-item" data-view="agenda" data-label="Agenda & Presensi">📅 <span>Agenda & Presensi</span></button>
+      <button class="nav-item" data-view="info" data-label="Info & Pengumuman">📢 <span>Info & Pengumuman</span></button>
+      <button class="nav-item admin-only" data-view="pengaturan" data-label="Pengaturan Aplikasi">⚙️ <span>Pengaturan Aplikasi</span></button>
+      <button class="nav-item" id="btnAdminDrawer" type="button">🔐 <span id="adminDrawerText">Masuk Admin</span></button>
+    </div>
+
+    <div class="sidebar-foot">FOKSA 92-II • Purbalingga</div>
+  </aside>
 
   <main>
     <!-- BAR INSTAL / PINTASAN ANDROID -->
     <div class="install-bar" id="installBanner" style="display: none;">
       <div class="install-info">
         <img id="installLogo" src="./logo-foksa.png" alt="Ikon Aplikasi" />
-        <span id="installPromptText">Pasang aplikasi FOKSA 92-II di layar utama HP Anda.</span>
+        <span>Pasang pintasan <strong>FOKSA 92-II</strong> di layar utama HP Android.</span>
       </div>
       <div style="display: flex; gap: 6px;">
-        <button class="btn btn-primary btn-sm" id="btnInstallApp" type="button">Instal / Buat Pintasan</button>
+        <button class="btn btn-primary btn-sm" id="btnInstallApp" type="button">Instal / Pintasan</button>
         <button class="btn btn-sm" id="btnDismissInstall" type="button">Nanti</button>
       </div>
     </div>
 
-    <!-- BERANDA -->
+    <!-- BERANDA / DASHBOARD -->
     <section id="view-beranda" class="view active">
-      <div class="grid-stats">
-        <div class="stat-card">
-          <div class="card-title">Total Anggota</div>
-          <div class="card-value" id="statAnggota">0</div>
+      <div class="kpi-grid">
+        <div class="kpi-card c-maroon">
+          <div class="kpi-label">Total Anggota</div>
+          <div class="kpi-num" id="statAnggota">0</div>
+          <div class="kpi-watermark">👥</div>
         </div>
-        <div class="stat-card">
-          <div class="card-title">Posisi Kas Sekarang</div>
-          <div class="card-value" id="statSaldo">Rp 0</div>
+        <div class="kpi-card c-navy">
+          <div class="kpi-label">Posisi Kas Sekarang</div>
+          <div class="kpi-num" id="statSaldo">Rp 0</div>
+          <div class="kpi-watermark">💰</div>
         </div>
-        <div class="stat-card">
-          <div class="card-title">Hasil Arisan</div>
-          <div class="card-value" id="statArisan">0</div>
+        <div class="kpi-card c-gold">
+          <div class="kpi-label">Hasil Arisan</div>
+          <div class="kpi-num" id="statArisan">0</div>
+          <div class="kpi-watermark">🏆</div>
         </div>
-        <div class="stat-card">
-          <div class="card-title">Agenda Terdaftar</div>
-          <div class="card-value" id="statAgenda">0</div>
+        <div class="kpi-card c-purple">
+          <div class="kpi-label">Agenda Terdaftar</div>
+          <div class="kpi-num" id="statAgenda">0</div>
+          <div class="kpi-watermark">📅</div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 style="font-size: 1rem; margin-bottom: 6px; color: var(--primary-deep);">Informasi Sekretariat</h2>
-        <p style="font-size: 0.88rem; color: var(--muted);">
-          Sistem informasi anggota, kas, arisan live, agenda, dan presensi <strong>FOKSA 92-II PURABLINGA</strong>. Masuk sebagai <strong>Admin</strong> di kanan atas untuk mengelola data, membuka sesi kocok arisan, dan mengatur aplikasi.
-        </p>
+      <!-- QUICK MENU -->
+      <div class="panel-box">
+        <div class="panel-heading">
+          <div class="panel-title">⚡ Quick Menu</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-tile" type="button" onclick="navigateTo('anggota')">
+            <span class="quick-icon">👥</span>
+            <span class="quick-text">Data Anggota</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('kas')">
+            <span class="quick-icon">💰</span>
+            <span class="quick-text">Catatan Kas</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('arisan')">
+            <span class="quick-icon">🎲</span>
+            <span class="quick-text">Kocok Arisan</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('agenda')">
+            <span class="quick-icon">✅</span>
+            <span class="quick-text">Presensi</span>
+          </button>
+          <button class="quick-tile" type="button" id="quickAdminBtn">
+            <span class="quick-icon">🛡️</span>
+            <span class="quick-text" id="quickAdminLabel">Mode Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- REKAP DATA -->
+      <div class="panel-box">
+        <div class="panel-heading">
+          <div class="panel-title">📊 Rekap Data</div>
+          <div class="seg-tabs" id="rekapTabs">
+            <button class="seg-btn active" data-rekap="anggota" type="button">Anggota</button>
+            <button class="seg-btn" data-rekap="kas" type="button">Kas</button>
+            <button class="seg-btn" data-rekap="presensi" type="button">Presensi</button>
+          </div>
+        </div>
+        <div id="rekapBarsContainer"></div>
       </div>
     </section>
 
@@ -610,7 +750,7 @@
         </div>
       </div>
 
-      <form class="card form-grid admin-only" id="formAnggota">
+      <form class="panel-box form-grid admin-only" id="formAnggota">
         <div class="field">
           <label for="angNama">Nama Lengkap</label>
           <input id="angNama" required placeholder="Contoh: Budi Santoso" />
@@ -666,22 +806,22 @@
         </div>
       </div>
 
-      <div class="grid-stats cols-3" style="margin-bottom: 18px;">
-        <div class="stat-card">
-          <div class="card-title">Saldo Kas Sebelumnya</div>
-          <div class="card-value" id="kasSaldoSebelumnya">Rp 0</div>
+      <div class="kas-3-grid">
+        <div class="kas-stat">
+          <div class="kas-stat-title">Saldo Kas Sebelumnya</div>
+          <div class="kas-stat-val" id="kasSaldoSebelumnya">Rp 0</div>
         </div>
-        <div class="stat-card">
-          <div class="card-title">Posisi Sekarang</div>
-          <div class="card-value" id="kasPosisiSekarang">Rp 0</div>
+        <div class="kas-stat">
+          <div class="kas-stat-title">Posisi Sekarang</div>
+          <div class="kas-stat-val" id="kasPosisiSekarang">Rp 0</div>
         </div>
-        <div class="stat-card">
-          <div class="card-title">Total Kas Masuk</div>
-          <div class="card-value" id="kasTotalMasuk">Rp 0</div>
+        <div class="kas-stat">
+          <div class="kas-stat-title">Total Kas Masuk</div>
+          <div class="kas-stat-val" id="kasTotalMasuk">Rp 0</div>
         </div>
       </div>
 
-      <form class="card form-grid admin-only" id="formKas">
+      <form class="panel-box form-grid admin-only" id="formKas">
         <div class="field">
           <label for="kasTanggal">Tanggal</label>
           <input type="date" id="kasTanggal" required />
@@ -739,11 +879,10 @@
         </div>
       </div>
 
-      <!-- PANGGUNG UNDIAN LIVE NAMA BERJALAN -->
       <div class="raffle-stage">
         <div class="raffle-top">
-          <span class="raffle-label">Panggung Kocok Arisan</span>
-          <span class="live-pill" id="liveSyncInfo">Live Sync Aktif</span>
+          <span class="raffle-label">Panggung Kocok Arisan (Khusus Anggota Aktif)</span>
+          <span class="live-pill" id="liveSyncInfo">Live • 0 aktif</span>
         </div>
 
         <div class="reel-window" id="reelWindow">
@@ -757,7 +896,6 @@
         </div>
       </div>
 
-      <!-- TABEL HASIL KOCOKAN RINGKAS UNTUK SEMUA PENGUNJUNG -->
       <div class="section-sub">Daftar Pemenang Arisan</div>
       <div class="table-wrap">
         <table>
@@ -772,13 +910,12 @@
         </table>
       </div>
 
-      <!-- RIWAYAT LENGKAP & KONTROL KHUSUS MODE ADMIN -->
-      <div class="admin-only" style="margin-top: 26px;">
+      <div class="admin-only" style="margin-top: 24px;">
         <div class="section-header">
-          <h3 style="font-size: 1rem; color: var(--primary-deep);">Riwayat & Kelola Arisan (Mode Admin)</h3>
+          <h3 style="font-size: 1rem; color: var(--maroon-deep);">Riwayat & Kelola Arisan (Mode Admin)</h3>
         </div>
 
-        <form class="card form-grid cols-3" id="formArisan">
+        <form class="panel-box form-grid cols-3" id="formArisan">
           <div class="field">
             <label for="ariPeriode">Periode</label>
             <input id="ariPeriode" required placeholder="Contoh: Putaran 1 - 2026" />
@@ -788,19 +925,8 @@
             <input type="date" id="ariTanggal" required />
           </div>
           <div class="field">
-            <label for="ariAnggota">Anggota</label>
-            <select id="ariAnggota"></select>
-          </div>
-          <div class="field">
-            <label for="ariStatusBayar">Status Bayar</label>
-            <select id="ariStatusBayar">
-              <option value="Lunas">Lunas</option>
-              <option value="Belum">Belum</option>
-            </select>
-          </div>
-          <div class="field" style="grid-column: span 2;">
             <label for="ariPemenang">Pemenang Kocokan</label>
-            <input id="ariPemenang" placeholder="Nama pemenang (bisa diganti/diisi manual)" />
+            <input id="ariPemenang" required placeholder="Nama pemenang" />
           </div>
           <div class="form-actions">
             <button class="btn btn-primary" type="submit" id="btnSubmitArisan">Simpan Data Arisan</button>
@@ -815,8 +941,6 @@
                 <th>ID</th>
                 <th>Periode</th>
                 <th>Tanggal</th>
-                <th>Nama Anggota</th>
-                <th>Status Bayar</th>
                 <th>Pemenang</th>
                 <th>Diperbarui</th>
                 <th>Aksi</th>
@@ -834,7 +958,7 @@
         <h2>Agenda & Susunan Acara</h2>
       </div>
 
-      <form class="card form-grid cols-3 admin-only" id="formAgenda">
+      <form class="panel-box form-grid cols-3 admin-only" id="formAgenda">
         <div class="field">
           <label for="agJudul">Judul Agenda</label>
           <input id="agJudul" required placeholder="Contoh: Pertemuan Rutin" />
@@ -849,7 +973,7 @@
         </div>
         <div class="field" style="grid-column: 1 / -1;">
           <label for="agSusunan">Susunan Acara</label>
-          <textarea id="agSusunan" rows="3" placeholder="1. Pembukaan&#10;2. Sambutan Ketua&#10;3. Laporan Kas & Kocok Arisan&#10;4. Penutup"></textarea>
+          <textarea id="agSusunan" rows="3" placeholder="1. Pembukaan&#10;2. Sambutan&#10;3. Kocok Arisan&#10;4. Penutup"></textarea>
         </div>
         <div class="field" style="grid-column: 1 / -1;">
           <label for="agDeskripsi">Deskripsi / Keterangan Tambahan</label>
@@ -879,7 +1003,7 @@
       </div>
 
       <div class="section-sub">Presensi Kehadiran</div>
-      <div class="card admin-only" style="margin-bottom: 16px;">
+      <div class="panel-box admin-only" style="margin-bottom: 16px;">
         <div class="form-grid" style="margin-bottom: 10px;">
           <div class="field">
             <label for="prAgenda">Pilih Agenda</label>
@@ -917,7 +1041,6 @@
           <thead>
             <tr>
               <th>Agenda ID</th>
-              <th>Susunan Acara</th>
               <th>Nama Anggota</th>
               <th>Status Hadir</th>
               <th>Waktu</th>
@@ -935,7 +1058,7 @@
         <h2>Papan Info & Pengumuman</h2>
       </div>
 
-      <form class="card form-grid admin-only" id="formInfo">
+      <form class="panel-box form-grid admin-only" id="formInfo">
         <div class="field">
           <label for="infoJudul">Judul Info</label>
           <input id="infoJudul" required placeholder="Judul pengumuman" />
@@ -969,20 +1092,20 @@
       </div>
     </section>
 
-    <!-- PENGATURAN KHUSUS ADMIN -->
+    <!-- PENGATURAN ADMIN -->
     <section id="view-pengaturan" class="view">
       <div class="section-header">
         <h2>Pengaturan Aplikasi (Admin)</h2>
       </div>
 
-      <form class="card form-grid" id="formPengaturan">
+      <form class="panel-box form-grid" id="formPengaturan">
         <div class="field">
           <label for="cfgTitle">Nama Aplikasi / Organisasi</label>
           <input id="cfgTitle" required placeholder="FOKSA 92-II PURABLINGA" />
         </div>
         <div class="field">
           <label for="cfgSubtitle">Subjudul / Keterangan</label>
-          <input id="cfgSubtitle" placeholder="Forum Komunikasi dan Silaturahmi Angkatan 392-II" />
+          <input id="cfgSubtitle" placeholder="Forum Komunikasi & Silaturahmi" />
         </div>
         <div class="field" style="grid-column: 1 / -1;">
           <label for="cfgLogoFile">Ganti Logo Aplikasi (PNG / JPG)</label>
@@ -993,7 +1116,7 @@
             <img id="cfgLogoPreview" src="./logo-foksa.png" alt="Preview Logo" />
             <div style="font-size: 0.84rem; color: var(--muted);">
               <strong style="color: var(--text); display: block; margin-bottom: 2px;">Preview Logo Aktif</strong>
-              Logo ini dipakai di header web serta ikon pintasan saat dipasang di layar utama HP Android.
+              Digunakan pada sidebar navigasi serta ikon pintasan saat dipasang di HP Android.
             </div>
           </div>
         </div>
@@ -1008,7 +1131,7 @@
   <!-- MODAL PIN ADMIN -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-card">
-      <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--primary-deep);">Masuk Mode Admin</h3>
+      <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--maroon-deep);">Masuk Mode Admin</h3>
       <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
         Masukkan PIN admin untuk mengelola data, membuka sesi kocok arisan, dan mengatur aplikasi.
       </p>
@@ -1032,7 +1155,7 @@
       GAS_URL: "https://script.google.com/macros/s/AKfycbyRM7rNWNNWM9vNLIa4DhIeWd6lJo1RgIzFZAyw_p9uD2a7trlMIzQxgQryvT-EyE2mdQ/exec",
       ADMIN_PIN: "1234",
       DEFAULT_TITLE: "FOKSA 92-II PURABLINGA",
-      DEFAULT_SUBTITLE: "Forum Komunikasi dan Silaturahmi Angkatan 392-II",
+      DEFAULT_SUBTITLE: "Forum Komunikasi & Silaturahmi",
       DEFAULT_LOGO: "./logo-foksa.png",
       SHEETS: {
         CONFIG: "CONFIG",
@@ -1045,10 +1168,11 @@
       }
     };
 
-    const LOCAL_KEY = "foksa92_ii_live_v4";
+    const LOCAL_KEY = "foksa92_ii_dash_v5";
 
     const state = {
       isAdmin: false,
+      rekapTab: "anggota",
       arisanSessionOpen: false,
       arisanPeriodeActive: "",
       lastSeenDrawId: "",
@@ -1068,11 +1192,24 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function updateClock() {
+      const now = new Date();
+      const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()];
+      const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"][now.getMonth()];
+      const jam = String(now.getHours()).padStart(2, "0");
+      const menit = String(now.getMinutes()).padStart(2, "0");
+      if ($("liveClock")) {
+        $("liveClock").textContent = `🕒 ${hari}, ${now.getDate()} ${bulan} ${now.getFullYear()} ${jam}.${menit}`;
+      }
+    }
+
     function setOnlineStatus(isOnline) {
       const dot = $("statusDot");
       const txt = $("statusText");
+      const pill = $("btnSync");
       dot.className = "dot " + (isOnline ? "online" : "offline");
       txt.textContent = isOnline ? "Online" : "Offline";
+      pill.classList.toggle("is-offline", !isOnline);
     }
 
     function showToast(msg) {
@@ -1107,7 +1244,7 @@
       $("appSubtitle").textContent = subtitle;
       document.title = title;
 
-      $("headerLogo").src = logo;
+      $("sidebarLogo").src = logo;
       $("installLogo").src = logo;
       $("cfgLogoPreview").src = logo;
       $("appFavicon").href = logo;
@@ -1136,8 +1273,7 @@
           ]
         };
         const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const blobUrl = URL.createObjectURL(blob);
-        $("appManifest").href = blobUrl;
+        $("appManifest").href = URL.createObjectURL(blob);
       } catch (err) {
         console.error(err);
       }
@@ -1188,31 +1324,66 @@
       }
     }
 
+    function openDrawer() {
+      $("sidebarMenu").classList.add("open");
+      $("drawerBackdrop").classList.add("show");
+    }
+
+    function closeDrawer() {
+      $("sidebarMenu").classList.remove("open");
+      $("drawerBackdrop").classList.remove("show");
+    }
+
+    window.navigateTo = function (viewName) {
+      const targetBtn = document.querySelector(`.nav-item[data-view="${viewName}"]`);
+      if (!targetBtn) return;
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      targetBtn.classList.add("active");
+      $("view-" + viewName).classList.add("active");
+      $("topbarPageTitle").textContent = targetBtn.dataset.label || "Dashboard";
+      closeDrawer();
+      if (viewName === "arisan") pollLiveArisan();
+    };
+
+    $("btnMenuToggle").addEventListener("click", openDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.view));
+    });
+
     function getRaffleCandidates() {
-      const pool = state.anggota.filter((a) => a.Status !== "Nonaktif");
+      const pool = state.anggota.filter((a) => String(a.Status || "").trim().toLowerCase() === "aktif");
+      if (!pool.length) return [];
+
       const periode = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim().toLowerCase();
       const sudahMenang = new Set(
         state.arisan
           .filter((r) => !periode || String(r.Periode || "").toLowerCase() === periode)
-          .map((r) => String(r.Pemenang || "").toLowerCase())
+          .map((r) => String(r.Pemenang || "").trim().toLowerCase())
       );
-      const belumMenang = pool.filter((a) => !sudahMenang.has(String(a.Nama || "").toLowerCase()));
+
+      const belumMenang = pool.filter((a) => !sudahMenang.has(String(a.Nama || "").trim().toLowerCase()));
       return belumMenang.length ? belumMenang : pool;
     }
 
     function updateRaffleStageUI() {
       const candidates = getRaffleCandidates();
-      $("liveSyncInfo").textContent = `Live • ${candidates.length} kandidat`;
+      $("liveSyncInfo").textContent = `Live • ${candidates.length} aktif`;
       $("sessionStatusBadge").textContent = state.arisanSessionOpen ? "Sesi Kocok: DIBUKA" : "Sesi Kocok: DITUTUP";
       $("sessionStatusBadge").className = "badge " + (state.arisanSessionOpen ? "badge-ok" : "badge-warn");
       $("btnToggleSession").textContent = state.arisanSessionOpen ? "Tutup Sesi Kocok" : "Buka Sesi Kocok";
-      $("btnKocokSekarang").disabled = !state.arisanSessionOpen || state.isRolling;
+      $("btnKocokSekarang").disabled = !state.arisanSessionOpen || state.isRolling || !candidates.length;
 
       if (!state.isRolling && !$("reelWindow").classList.contains("winner")) {
-        if (state.arisanSessionOpen) {
+        if (!candidates.length) {
+          $("reelName").textContent = "Belum Ada Anggota Aktif";
+          $("reelSub").textContent = "Aktifkan anggota di menu Data Anggota untuk mengundi";
+        } else if (state.arisanSessionOpen) {
           const per = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim();
           $("reelName").textContent = "Sesi Kocok Dibuka";
-          $("reelSub").textContent = per ? `Periode aktif: ${per} — Menunggu kocokan admin` : "Menunggu kocokan admin";
+          $("reelSub").textContent = per ? `Periode aktif: ${per} — Siap dikocok` : "Siap dikocok";
         } else {
           $("reelName").textContent = "Menunggu Sesi Kocok";
           $("reelSub").textContent = "Admin membuka sesi kocok untuk memulai undian";
@@ -1222,23 +1393,16 @@
 
     function applyAdminUI() {
       document.body.classList.toggle("is-admin", state.isAdmin);
-      $("btnAdminToggle").textContent = state.isAdmin ? "Keluar Admin" : "Admin";
-      $("btnAdminToggle").classList.toggle("active-admin", state.isAdmin);
+      $("adminDrawerText").textContent = state.isAdmin ? "Keluar Admin" : "Masuk Admin";
+      $("quickAdminLabel").textContent = state.isAdmin ? "Admin Aktif" : "Mode Admin";
 
       if (!state.isAdmin && $("view-pengaturan")?.classList.contains("active")) {
-        document.querySelector('.nav-btn[data-view="beranda"]')?.click();
+        navigateTo("beranda");
       }
       updateRaffleStageUI();
     }
 
     function populateSelects() {
-      const activeAnggota = state.anggota.filter((a) => a.Status !== "Nonaktif");
-      const listAnggota = activeAnggota.length ? activeAnggota : state.anggota;
-
-      $("ariAnggota").innerHTML = listAnggota.length
-        ? listAnggota.map((a) => `<option value="${a.ID}">${a.Nama} (${a.ID})</option>`).join("")
-        : `<option value="">Belum ada anggota</option>`;
-
       const prevAgenda = $("prAgenda").value;
       $("prAgenda").innerHTML = state.agenda.length
         ? state.agenda.map((g) => `<option value="${g.ID}">${g.Judul} (${g.Tanggal})</option>`).join("")
@@ -1246,7 +1410,6 @@
       if (prevAgenda && state.agenda.some((g) => g.ID === prevAgenda)) {
         $("prAgenda").value = prevAgenda;
       }
-
       renderPresensiChecklist();
     }
 
@@ -1302,6 +1465,56 @@
       badge.textContent = isHadir ? "Hadir" : "Tidak Hadir";
       badge.className = "badge " + (isHadir ? "badge-ok" : "badge-warn");
     };
+
+    function renderRekapBars() {
+      const container = $("rekapBarsContainer");
+      if (!container) return;
+
+      let items = [];
+      if (state.rekapTab === "anggota") {
+        const aktif = state.anggota.filter((a) => String(a.Status || "").toLowerCase() === "aktif").length;
+        const nonaktif = state.anggota.length - aktif;
+        items = [
+          { label: "Aktif", val: aktif },
+          { label: "Nonaktif", val: nonaktif }
+        ];
+      } else if (state.rekapTab === "kas") {
+        const masuk = state.kas.filter((k) => k.Jenis === "MASUK").reduce((s, k) => s + Number(k.Nominal || 0), 0);
+        const keluar = state.kas.filter((k) => k.Jenis === "KELUAR").reduce((s, k) => s + Number(k.Nominal || 0), 0);
+        items = [
+          { label: "Kas Masuk", val: masuk, display: formatRupiah(masuk) },
+          { label: "Kas Keluar", val: keluar, display: formatRupiah(keluar) }
+        ];
+      } else {
+        const hadir = state.presensi.filter((p) => p.Status_Hadir === "Hadir").length;
+        const absen = state.presensi.filter((p) => p.Status_Hadir === "Tidak Hadir").length;
+        items = [
+          { label: "Hadir", val: hadir },
+          { label: "Tidak Hadir", val: absen }
+        ];
+      }
+
+      const maxVal = Math.max(1, ...items.map((i) => Number(i.val || 0)));
+      container.innerHTML = items.map((it) => {
+        const pct = Math.min(100, Math.round((Number(it.val || 0) / maxVal) * 100));
+        return `
+          <div class="rekap-row">
+            <div class="rekap-label">${it.label}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <div class="rekap-val">${it.display || it.val}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#rekapTabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rekapTabs .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.rekapTab = btn.dataset.rekap;
+        renderRekapBars();
+      });
+    });
 
     function renderAll() {
       const totalMasuk = state.kas
@@ -1380,15 +1593,13 @@
           </tr>`).join("")
         : `<tr><td colspan="3" class="empty">Belum ada hasil kocokan arisan.</td></tr>`;
 
-      // Arisan Admin
+      // Arisan Admin (tanpa Nama Anggota & Status Bayar)
       $("tbodyArisanAdmin").innerHTML = state.arisan.length
         ? state.arisan.map((r) => `
           <tr>
             <td>${r.ID}</td>
             <td>${r.Periode}</td>
             <td>${r.Tanggal}</td>
-            <td>${r.Nama_Anggota}</td>
-            <td><span class="badge ${r.Status_Bayar === "Lunas" ? "badge-ok" : "badge-warn"}">${r.Status_Bayar}</span></td>
             <td><strong>${r.Pemenang || "-"}</strong></td>
             <td>${r.Diperbarui || "-"}</td>
             <td style="display:flex;gap:6px;">
@@ -1396,9 +1607,9 @@
               <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('ARISAN', '${r.ID}')">Hapus</button>
             </td>
           </tr>`).join("")
-        : `<tr><td colspan="8" class="empty">Belum ada data arisan.</td></tr>`;
+        : `<tr><td colspan="6" class="empty">Belum ada data arisan.</td></tr>`;
 
-      // Agenda (dengan Susunan Acara)
+      // Agenda
       $("tbodyAgenda").innerHTML = state.agenda.length
         ? state.agenda.map((g) => `
           <tr>
@@ -1415,207 +1626,74 @@
           </tr>`).join("")
         : `<tr><td colspan="8" class="empty">Belum ada agenda.</td></tr>`;
 
-      // Presensi (dengan Susunan Acara)
+      // Presensi (bersih tanpa susunan acara berulang per baris)
       $("tbodyPresensi").innerHTML = state.presensi.length
-        ? state.presensi.map((p) => {
-            const agObj = state.agenda.find((g) => String(g.ID) === String(p.Agenda_ID));
-            const susunan = p.Susunan_Acara || (agObj ? agObj.Susunan_Acara : "") || "-";
-            return `
-              <tr>
-                <td>${p.Agenda_ID}</td>
-                <td class="wrap-cell">${susunan}</td>
-                <td>${p.Nama_Anggota}</td>
-                <td><span class="badge ${p.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${p.Status_Hadir}</span></td>
-                <td>${p.Waktu || "-"}</td>
-                <td class="admin-only">${p.Diperbarui || "-"}</td>
-              </tr>`;
-          }).join("")
-        : `<tr><td colspan="6" class="empty">Belum ada data presensi.</td></tr>`;
+        ? state.presensi.map((p) => `
+          <tr>
+            <td>${p.Agenda_ID}</td>
+            <td><strong>${p.Nama_Anggota}</strong></td>
+            <td><span class="badge ${p.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${p.Status_Hadir}</span></td>
+            <td>${p.Waktu || "-"}</td>
+            <td class="admin-only">${p.Diperbarui || "-"}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" class="empty">Belum ada data presensi.</td></tr>`;
 
       // Info
       $("tbodyInfo").innerHTML = state.info.length
-        ? state.info.map((i) => `
+        ? state.info.map((f) => `
           <tr>
-            <td><strong>${i.Judul}</strong></td>
-            <td>${i.Tanggal}</td>
-            <td class="wrap-cell">${i.Isi}</td>
-            <td class="admin-only">${i.Diperbarui || "-"}</td>
+            <td><strong>${f.Judul}</strong></td>
+            <td>${f.Tanggal}</td>
+            <td class="wrap-cell">${f.Isi}</td>
+            <td class="admin-only">${f.Diperbarui || "-"}</td>
             <td class="admin-only">
-              <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('INFO', '${i.ID}')">Hapus</button>
+              <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('INFO', '${f.ID}')">Hapus</button>
             </td>
           </tr>`).join("")
         : `<tr><td colspan="5" class="empty">Belum ada pengumuman.</td></tr>`;
 
       populateSelects();
-      applyAdminUI();
+      renderRekapBars();
+      updateRaffleStageUI();
       saveLocal();
     }
 
-    async function sendToGas(action, sheetName, payload) {
-      if (!APP_CONFIG.GAS_URL) return false;
-      try {
-        const res = await fetch(APP_CONFIG.GAS_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, sheet: sheetName, ...payload })
-        });
-        const json = await res.json();
-        const ok = Boolean(json && json.ok);
-        setOnlineStatus(ok);
-        return ok;
-      } catch (err) {
-        console.error(err);
-        setOnlineStatus(false);
-        return false;
-      }
+    function openAdminModal() {
+      $("inputPin").value = "";
+      $("adminModal").classList.add("show");
+      $("inputPin").focus();
     }
 
-    function applyRemoteConfig(configList, triggerLiveDraw = false) {
-      if (!Array.isArray(configList)) return;
-
-      const titleRow = configList.find((c) => c.Kunci === "APP_TITLE");
-      const subRow = configList.find((c) => c.Kunci === "APP_SUBTITLE");
-      const logoRow = configList.find((c) => c.Kunci === "APP_LOGO");
-      const sessRow = configList.find((c) => c.Kunci === "ARISAN_SESSION");
-      const perRow = configList.find((c) => c.Kunci === "ARISAN_PERIODE");
-      const drawRow = configList.find((c) => c.Kunci === "ARISAN_LIVE_DRAW");
-
-      if (titleRow && titleRow.Nilai) state.appTitle = titleRow.Nilai;
-      if (subRow && subRow.Nilai) state.appSubtitle = subRow.Nilai;
-      if (logoRow && logoRow.Nilai) state.appLogo = logoRow.Nilai;
-      applyBranding();
-
-      if (sessRow) {
-        const isOpen = String(sessRow.Nilai || "").toUpperCase() === "OPEN";
-        if (state.arisanSessionOpen !== isOpen) {
-          state.arisanSessionOpen = isOpen;
-          if (isOpen) $("reelWindow").classList.remove("winner");
-        }
-      }
-
-      if (perRow && perRow.Nilai) {
-        state.arisanPeriodeActive = perRow.Nilai;
-        if ($("kocokPeriode") && document.activeElement !== $("kocokPeriode")) {
-          $("kocokPeriode").value = perRow.Nilai;
-        }
-      }
-
-      if (drawRow && drawRow.Nilai) {
-        try {
-          const parsedDraw = JSON.parse(drawRow.Nilai);
-          if (parsedDraw && parsedDraw.drawId) {
-            if (!state.lastSeenDrawId) {
-              // Saat pertama kali membuka halaman, catat drawId terakhir tanpa memutar ulang animasi lama
-              state.lastSeenDrawId = parsedDraw.drawId;
-            } else if (triggerLiveDraw && parsedDraw.drawId !== state.lastSeenDrawId && !state.isRolling) {
-              state.lastSeenDrawId = parsedDraw.drawId;
-              saveLocal();
-              const candidates = getRaffleCandidates();
-              const pool = candidates.length ? candidates : [{ ID: parsedDraw.winnerId || "-", Nama: parsedDraw.winnerName }];
-              state.isRolling = true;
-              updateRaffleStageUI();
-              runNameRoller(pool, { ID: parsedDraw.winnerId || "-", Nama: parsedDraw.winnerName }).then(() => {
-                state.isRolling = false;
-                updateRaffleStageUI();
-              });
-            }
-          }
-        } catch (err) {
-          console.error(err);
-        }
-      }
-
-      updateRaffleStageUI();
+    function closeAdminModal() {
+      $("adminModal").classList.remove("show");
     }
 
-    async function syncFromGas(silent = false) {
-      if (!APP_CONFIG.GAS_URL) {
-        setOnlineStatus(false);
-        return;
-      }
-      try {
-        const res = await fetch(`${APP_CONFIG.GAS_URL}?action=all`);
-        const json = await res.json();
-        if (json && json.ok && json.data) {
-          ["anggota", "kas", "arisan", "agenda", "presensi", "info"].forEach((key) => {
-            if (Array.isArray(json.data[key])) state[key] = json.data[key];
-          });
-          applyRemoteConfig(json.data.config, false);
-          renderAll();
-          setOnlineStatus(true);
-          if (!silent) showToast("Data tersinkron.");
-        } else {
-          setOnlineStatus(false);
-        }
-      } catch (err) {
-        console.error(err);
-        setOnlineStatus(false);
-        if (!silent) showToast("Offline — gagal terhubung ke Sheet.");
-      }
-    }
-
-    // Polling ringan setiap 3.5 detik saat tab Arisan aktif agar semua HP anggota ikut melihat sesi & animasi kocok live
-    async function pollLiveArisan() {
-      if (!APP_CONFIG.GAS_URL || document.hidden) return;
-      const arisanViewActive = $("view-arisan")?.classList.contains("active");
-      if (!arisanViewActive || state.isRolling) return;
-
-      try {
-        const res = await fetch(`${APP_CONFIG.GAS_URL}?action=live_arisan`);
-        const json = await res.json();
-        if (json && json.ok) {
-          setOnlineStatus(true);
-          if (Array.isArray(json.arisan)) state.arisan = json.arisan;
-          applyRemoteConfig(json.config, true);
-          renderAll();
-        }
-      } catch (err) {
-        setOnlineStatus(false);
-      }
-    }
-
-    setInterval(pollLiveArisan, 3500);
-
-    // Hapus baris
-    window.deleteRow = async function (sheetName, id) {
-      if (!state.isAdmin) return;
-      if (!confirm(`Hapus data ${id}?`)) return;
-      const key = sheetName.toLowerCase();
-      if (Array.isArray(state[key])) {
-        state[key] = state[key].filter((item) => item.ID !== id);
-      }
-      if (sheetName === "ARISAN" && state.editingArisanId === id) {
-        $("btnCancelEditArisan").click();
-      }
-      renderAll();
-      const ok = await sendToGas("delete", sheetName, { id });
-      showToast(ok ? `Data dihapus.` : `Dihapus lokal (Offline).`);
-    };
-
-    // Modal Admin
-    $("btnAdminToggle").addEventListener("click", () => {
+    function toggleAdminAction() {
       if (state.isAdmin) {
         state.isAdmin = false;
-        state.editingArisanId = null;
-        $("btnCancelEditArisan").style.display = "none";
-        $("btnSubmitArisan").textContent = "Simpan Data Arisan";
         applyAdminUI();
         renderAll();
-        showToast("Keluar dari Mode Admin.");
+        showToast("Mode Admin dinonaktifkan.");
       } else {
-        $("inputPin").value = "";
-        $("adminModal").classList.add("show");
-        setTimeout(() => $("inputPin").focus(), 50);
+        openAdminModal();
       }
-    });
+    }
 
-    $("btnCloseModal").addEventListener("click", () => $("adminModal").classList.remove("show"));
+    $("btnAdminDrawer").addEventListener("click", () => {
+      closeDrawer();
+      toggleAdminAction();
+    });
+    $("quickAdminBtn").addEventListener("click", toggleAdminAction);
+    $("btnCloseModal").addEventListener("click", closeAdminModal);
+    $("adminModal").addEventListener("click", (e) => {
+      if (e.target === $("adminModal")) closeAdminModal();
+    });
 
     $("formPinAdmin").addEventListener("submit", (e) => {
       e.preventDefault();
-      if ($("inputPin").value === APP_CONFIG.ADMIN_PIN) {
+      if ($("inputPin").value.trim() === APP_CONFIG.ADMIN_PIN) {
         state.isAdmin = true;
-        $("adminModal").classList.remove("show");
+        closeAdminModal();
         applyAdminUI();
         renderAll();
         showToast("Mode Admin aktif.");
@@ -1624,109 +1702,214 @@
       }
     });
 
-    // Buka / Tutup Sesi Kocok Live
-    $("btnToggleSession").addEventListener("click", async () => {
-      if (!state.isAdmin || state.isRolling) return;
-      state.arisanSessionOpen = !state.arisanSessionOpen;
-      const periodeVal = ($("kocokPeriode").value || "").trim() || `Putaran ${state.arisan.length + 1} - ${new Date().getFullYear()}`;
-      state.arisanPeriodeActive = periodeVal;
-      $("reelWindow").classList.remove("winner");
-      applyAdminUI();
-      saveLocal();
-
-      const ok = await sendToGas("save_config", APP_CONFIG.SHEETS.CONFIG, {
-        items: [
-          { Kunci: "ARISAN_SESSION", Nilai: state.arisanSessionOpen ? "OPEN" : "CLOSED", Keterangan: "Status sesi kocok arisan" },
-          { Kunci: "ARISAN_PERIODE", Nilai: periodeVal, Keterangan: "Periode kocok arisan aktif" }
-        ]
-      });
-
-      showToast(
-        state.arisanSessionOpen
-          ? (ok ? "Sesi kocok DIBUKA untuk semua pengguna." : "Sesi dibuka lokal (Offline).")
-          : (ok ? "Sesi kocok DITUTUP." : "Sesi ditutup lokal (Offline).")
-      );
-    });
-
-    $("kocokPeriode").addEventListener("input", updateRaffleStageUI);
-
-    function runNameRoller(candidates, winnerObj) {
-      return new Promise((resolve) => {
-        const winBox = $("reelWindow");
-        const nameEl = $("reelName");
-        const subEl = $("reelSub");
-
-        winBox.classList.remove("winner");
-        winBox.classList.add("rolling");
-
-        let step = 0;
-        const totalSteps = 34;
-
-        function tick() {
-          step++;
-          if (step < totalSteps) {
-            const pick = candidates[step % candidates.length];
-            nameEl.textContent = pick.Nama;
-            subEl.textContent = `Mengacak kandidat (${pick.ID})...`;
-            const progress = step / totalSteps;
-            const delay = 45 + Math.pow(progress, 2.4) * 260;
-            setTimeout(tick, delay);
-          } else {
-            winBox.classList.remove("rolling");
-            winBox.classList.add("winner");
-            nameEl.textContent = `🎉 ${winnerObj.Nama}`;
-            subEl.textContent = `Pemenang terpilih (${winnerObj.ID})`;
-            resolve();
-          }
-        }
-
-        tick();
-      });
+    function gasUrlWithParams(params) {
+      const u = new URL(APP_CONFIG.GAS_URL);
+      Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, String(v)));
+      u.searchParams.set("_ts", Date.now());
+      return u.toString();
     }
 
-    $("btnKocokSekarang").addEventListener("click", async () => {
-      if (!state.isAdmin || !state.arisanSessionOpen || state.isRolling) return;
-
-      const candidates = getRaffleCandidates();
-      if (!candidates.length) {
-        showToast("Belum ada anggota aktif untuk dikocok.");
-        return;
+    async function sendToGas(action, sheet, payload = {}) {
+      try {
+        const res = await fetch(APP_CONFIG.GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, sheet, ...payload })
+        });
+        const data = await res.json();
+        setOnlineStatus(true);
+        return Boolean(data && data.ok !== false);
+      } catch (err) {
+        setOnlineStatus(false);
+        return false;
       }
+    }
+
+    async function syncFromGas(showFeedback = false) {
+      try {
+        const res = await fetch(gasUrlWithParams({ action: "readAll" }), { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const sheets = data.sheets || {};
+          if (Array.isArray(sheets.ANGGOTA)) state.anggota = sheets.ANGGOTA;
+          if (Array.isArray(sheets.KAS)) state.kas = sheets.KAS;
+          if (Array.isArray(sheets.ARISAN)) state.arisan = sheets.ARISAN;
+          if (Array.isArray(sheets.AGENDA)) state.agenda = sheets.AGENDA;
+          if (Array.isArray(sheets.PRESENSI)) state.presensi = sheets.PRESENSI;
+          if (Array.isArray(sheets.INFO)) state.info = sheets.INFO;
+
+          if (Array.isArray(sheets.CONFIG) && sheets.CONFIG.length) {
+            const cfgMap = {};
+            sheets.CONFIG.forEach((row) => {
+              if (row.Key) cfgMap[String(row.Key).trim()] = row.Value;
+            });
+            if (cfgMap.APP_TITLE) state.appTitle = String(cfgMap.APP_TITLE);
+            if (cfgMap.APP_SUBTITLE) state.appSubtitle = String(cfgMap.APP_SUBTITLE);
+            if (cfgMap.APP_LOGO) state.appLogo = String(cfgMap.APP_LOGO);
+            if (typeof cfgMap.ARISAN_SESSION_OPEN !== "undefined") {
+              state.arisanSessionOpen = String(cfgMap.ARISAN_SESSION_OPEN).toLowerCase() === "true";
+            }
+            if (typeof cfgMap.ARISAN_PERIODE !== "undefined") {
+              state.arisanPeriodeActive = String(cfgMap.ARISAN_PERIODE || "");
+            }
+            applyBranding();
+          }
+
+          setOnlineStatus(true);
+          renderAll();
+          if (showFeedback) showToast("Data tersinkron dengan Google Sheets.");
+          return;
+        }
+        setOnlineStatus(false);
+      } catch (err) {
+        setOnlineStatus(false);
+        if (showFeedback) showToast("Mode Offline: menampilkan data tersimpan.");
+      }
+    }
+
+    function animateWinnerName(winnerName, periodeLabel) {
+      const candidates = getRaffleCandidates();
+      const reelWindow = $("reelWindow");
+      const reelName = $("reelName");
+      const reelSub = $("reelSub");
 
       state.isRolling = true;
       updateRaffleStageUI();
+      reelWindow.classList.remove("winner");
+      reelWindow.classList.add("rolling");
+      reelSub.textContent = periodeLabel ? `Mengundi ${periodeLabel}...` : "Sedang mengocok nama...";
 
-      const winner = candidates[Math.floor(Math.random() * candidates.length)];
-      const periode = ($("kocokPeriode").value || "").trim() || `Putaran ${state.arisan.length + 1}`;
+      let tick = 0;
+      const interval = setInterval(() => {
+        tick++;
+        const pool = candidates.length ? candidates : [{ Nama: winnerName }];
+        reelName.textContent = pool[tick % pool.length].Nama;
+        if (tick >= 24) {
+          clearInterval(interval);
+          state.isRolling = false;
+          reelWindow.classList.remove("rolling");
+          reelWindow.classList.add("winner");
+          reelName.textContent = `🏆 ${winnerName}`;
+          reelSub.textContent = periodeLabel ? `Pemenang ${periodeLabel}` : "Pemenang Kocokan Arisan";
+          updateRaffleStageUI();
+        }
+      }, 75);
+    }
+
+    async function pollLiveArisan() {
+      if (state.isRolling) return;
+      try {
+        const res = await fetch(gasUrlWithParams({ action: "getArisanState" }), { cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        setOnlineStatus(true);
+        const sessionOpen = Boolean(data.sessionOpen);
+        const periode = String(data.periode || "");
+        const draw = data.latestDraw || null;
+
+        let changed = false;
+        if (sessionOpen !== state.arisanSessionOpen) {
+          state.arisanSessionOpen = sessionOpen;
+          changed = true;
+        }
+        if (periode && periode !== state.arisanPeriodeActive) {
+          state.arisanPeriodeActive = periode;
+          if ($("kocokPeriode") && !state.isAdmin) $("kocokPeriode").value = periode;
+          changed = true;
+        }
+
+        if (draw && draw.Draw_ID && draw.Draw_ID !== state.lastSeenDrawId) {
+          state.lastSeenDrawId = draw.Draw_ID;
+          const exists = state.arisan.some((r) => String(r.ID) === String(draw.Draw_ID));
+          if (!exists && draw.Pemenang) {
+            state.arisan.unshift({
+              ID: draw.Draw_ID,
+              Periode: draw.Periode || periode || "-",
+              Tanggal: draw.Tanggal || todayDate(),
+              Anggota_ID: "",
+              Nama_Anggota: draw.Pemenang,
+              Status_Bayar: "",
+              Pemenang: draw.Pemenang,
+              Diperbarui: nowISO()
+            });
+          }
+          animateWinnerName(draw.Pemenang, draw.Periode || periode);
+          changed = true;
+        }
+
+        if (changed) {
+          renderAll();
+        } else {
+          updateRaffleStageUI();
+        }
+      } catch (err) {
+        setOnlineStatus(false);
+      }
+    }
+
+    $("btnToggleSession").addEventListener("click", async () => {
+      if (!state.isAdmin) return;
+      const nextOpen = !state.arisanSessionOpen;
+      const periodeVal = ($("kocokPeriode").value || state.arisanPeriodeActive || `Putaran ${state.arisan.length + 1}`).trim();
+
+      state.arisanSessionOpen = nextOpen;
+      state.arisanPeriodeActive = periodeVal;
+      $("reelWindow").classList.remove("winner");
+      updateRaffleStageUI();
+      saveLocal();
+
+      const ok = await sendToGas("setArisanSession", APP_CONFIG.SHEETS.ARISAN, {
+        sessionOpen: nextOpen,
+        periode: periodeVal
+      });
+      showToast(
+        nextOpen
+          ? (ok ? "Sesi kocok DIBUKA dan tersinkron." : "Sesi kocok DIBUKA (lokal).")
+          : (ok ? "Sesi kocok DITUTUP." : "Sesi kocok DITUTUP (lokal).")
+      );
+    });
+
+    $("btnKocokSekarang").addEventListener("click", async () => {
+      if (!state.isAdmin || !state.arisanSessionOpen || state.isRolling) return;
+      const candidates = getRaffleCandidates();
+      if (!candidates.length) {
+        showToast("Tidak ada anggota berstatus Aktif untuk dikocok.");
+        return;
+      }
+
+      const winnerObj = candidates[Math.floor(Math.random() * candidates.length)];
+      const periodeVal = ($("kocokPeriode").value || state.arisanPeriodeActive || `Putaran ${state.arisan.length + 1}`).trim();
+      const tanggalVal = todayDate();
       const drawId = makeId("ARI");
+
+      state.arisanPeriodeActive = periodeVal;
+      state.lastSeenDrawId = drawId;
 
       const row = {
         ID: drawId,
-        Periode: periode,
-        Tanggal: todayDate(),
-        Anggota_ID: winner.ID,
-        Nama_Anggota: winner.Nama,
-        Status_Bayar: "Lunas",
-        Pemenang: winner.Nama,
+        Periode: periodeVal,
+        Tanggal: tanggalVal,
+        Anggota_ID: winnerObj.ID || "",
+        Nama_Anggota: winnerObj.Nama,
+        Status_Bayar: "",
+        Pemenang: winnerObj.Nama,
         Diperbarui: nowISO()
       };
 
-      state.lastSeenDrawId = drawId;
-      saveLocal();
-
-      // Kirim sinyal undian live lebih dulu agar HP anggota lain ikut berputar bersamaan
-      const sendPromise = sendToGas("live_draw", APP_CONFIG.SHEETS.ARISAN, { data: row });
-      await runNameRoller(candidates, winner);
-      const ok = await sendPromise;
-
       state.arisan.unshift(row);
-      state.isRolling = false;
+      animateWinnerName(winnerObj.Nama, periodeVal);
       renderAll();
 
-      showToast(ok ? `Pemenang ${winner.Nama} disiarkan & tersimpan.` : `Terpilih ${winner.Nama} (Offline).`);
+      await sendToGas("publishDraw", APP_CONFIG.SHEETS.ARISAN, {
+        drawId,
+        periode: periodeVal,
+        tanggal: tanggalVal,
+        pemenang: winnerObj.Nama,
+        row
+      });
     });
 
-    // Edit Arisan
     window.startEditArisan = function (id) {
       if (!state.isAdmin) return;
       const item = state.arisan.find((r) => r.ID === id);
@@ -1734,8 +1917,6 @@
       state.editingArisanId = id;
       $("ariPeriode").value = item.Periode || "";
       $("ariTanggal").value = item.Tanggal || todayDate();
-      if (item.Anggota_ID) $("ariAnggota").value = item.Anggota_ID;
-      $("ariStatusBayar").value = item.Status_Bayar || "Lunas";
       $("ariPemenang").value = item.Pemenang || "";
       $("btnSubmitArisan").textContent = "Simpan Perubahan Arisan";
       $("btnCancelEditArisan").style.display = "inline-flex";
@@ -1745,7 +1926,7 @@
     $("btnCancelEditArisan").addEventListener("click", () => {
       state.editingArisanId = null;
       $("formArisan").reset();
-      setDefaultDates();
+      $("ariTanggal").value = todayDate();
       $("btnSubmitArisan").textContent = "Simpan Data Arisan";
       $("btnCancelEditArisan").style.display = "none";
     });
@@ -1754,19 +1935,18 @@
       e.preventDefault();
       if (!state.isAdmin) return;
 
-      const angId = $("ariAnggota").value;
-      const angObj = state.anggota.find((a) => a.ID === angId);
-      const pemenangVal = $("ariPemenang").value.trim() || (angObj ? angObj.Nama : "-");
+      const pemenangVal = $("ariPemenang").value.trim() || "-";
 
       if (state.editingArisanId) {
         const targetId = state.editingArisanId;
+        const existingItem = state.arisan.find((r) => r.ID === targetId) || {};
         const updatedRow = {
           ID: targetId,
           Periode: $("ariPeriode").value.trim(),
           Tanggal: $("ariTanggal").value,
-          Anggota_ID: angId,
-          Nama_Anggota: angObj ? angObj.Nama : "-",
-          Status_Bayar: $("ariStatusBayar").value,
+          Anggota_ID: existingItem.Anggota_ID || "",
+          Nama_Anggota: pemenangVal,
+          Status_Bayar: existingItem.Status_Bayar || "",
           Pemenang: pemenangVal,
           Diperbarui: nowISO()
         };
@@ -1783,9 +1963,9 @@
         ID: makeId("ARI"),
         Periode: $("ariPeriode").value.trim(),
         Tanggal: $("ariTanggal").value,
-        Anggota_ID: angId,
-        Nama_Anggota: angObj ? angObj.Nama : "-",
-        Status_Bayar: $("ariStatusBayar").value,
+        Anggota_ID: "",
+        Nama_Anggota: pemenangVal,
+        Status_Bayar: "",
         Pemenang: pemenangVal,
         Diperbarui: nowISO()
       };
@@ -1797,152 +1977,11 @@
       showToast(ok ? "Data arisan tersimpan." : "Tersimpan lokal (Offline).");
     });
 
-    // Presensi Checklist
-    $("prAgenda").addEventListener("change", renderPresensiChecklist);
-
-    $("btnCheckAllHadir").addEventListener("click", () => {
-      document.querySelectorAll('#tbodyPresensiChecklist input[value="Hadir"]').forEach((el) => {
-        el.checked = true;
-        onTogglePresensiRow(el.name.replace("presensi_", ""));
-      });
-    });
-
-    $("btnCheckAllAbsen").addEventListener("click", () => {
-      document.querySelectorAll('#tbodyPresensiChecklist input[value="Tidak Hadir"]').forEach((el) => {
-        el.checked = true;
-        onTogglePresensiRow(el.name.replace("presensi_", ""));
-      });
-    });
-
-    $("btnSimpanPresensiBatch").addEventListener("click", async () => {
-      if (!state.isAdmin) return;
-      const agendaId = $("prAgenda").value;
-      if (!agendaId) {
-        showToast("Tambahkan dan pilih agenda terlebih dahulu.");
-        return;
-      }
-
-      const selectedAgenda = state.agenda.find((g) => String(g.ID) === String(agendaId));
-      const susunanAcara = selectedAgenda ? (selectedAgenda.Susunan_Acara || "") : "";
-
-      const rows = Array.from(document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]"));
-      if (!rows.length) return;
-
-      const timestamp = nowISO();
-      const records = rows.map((tr, idx) => {
-        const anggotaId = tr.dataset.anggotaId;
-        const anggotaNama = tr.dataset.anggotaNama;
-        const checked = tr.querySelector(`input[name="presensi_${anggotaId}"]:checked`);
-        const statusHadir = checked ? checked.value : "Hadir";
-
-        const existing = state.presensi.find(
-          (p) => String(p.Agenda_ID) === String(agendaId) && String(p.Anggota_ID) === String(anggotaId)
-        );
-
-        return {
-          ID: existing && existing.ID ? existing.ID : `${makeId("PRS")}-${idx + 1}`,
-          Agenda_ID: agendaId,
-          Susunan_Acara: susunanAcara,
-          Anggota_ID: anggotaId,
-          Nama_Anggota: anggotaNama,
-          Status_Hadir: statusHadir,
-          Waktu: existing && existing.Waktu ? existing.Waktu : timestamp,
-          Diperbarui: timestamp
-        };
-      });
-
-      records.forEach((rec) => {
-        const idxExisting = state.presensi.findIndex(
-          (p) => String(p.Agenda_ID) === String(rec.Agenda_ID) && String(p.Anggota_ID) === String(rec.Anggota_ID)
-        );
-        if (idxExisting !== -1) {
-          state.presensi[idxExisting] = rec;
-        } else {
-          state.presensi.unshift(rec);
-        }
-      });
-
-      renderAll();
-      const ok = await sendToGas("bulk_presensi", APP_CONFIG.SHEETS.PRESENSI, { records });
-      showToast(ok ? "Presensi agenda tersimpan." : "Tersimpan lokal (Offline).");
-    });
-
-    // Pengaturan Admin
-    $("cfgLogoFile").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 192;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.clearRect(0, 0, size, size);
-          ctx.drawImage(img, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL("image/png", 0.9);
-          state.pendingLogoDataUrl = dataUrl;
-          $("cfgLogoPreview").src = dataUrl;
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    $("btnResetLogoDefault").addEventListener("click", () => {
-      state.pendingLogoDataUrl = APP_CONFIG.DEFAULT_LOGO;
-      $("cfgLogoPreview").src = APP_CONFIG.DEFAULT_LOGO;
-      $("cfgLogoFile").value = "";
-      showToast("Preview dikembalikan ke logo default FOKSA.");
-    });
-
-    $("formPengaturan").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!state.isAdmin) return;
-
-      const newTitle = $("cfgTitle").value.trim() || APP_CONFIG.DEFAULT_TITLE;
-      const newSubtitle = $("cfgSubtitle").value.trim() || APP_CONFIG.DEFAULT_SUBTITLE;
-      const newLogo = state.pendingLogoDataUrl || state.appLogo || APP_CONFIG.DEFAULT_LOGO;
-
-      state.appTitle = newTitle;
-      state.appSubtitle = newSubtitle;
-      state.appLogo = newLogo;
-      state.pendingLogoDataUrl = "";
-
-      applyBranding();
-      saveLocal();
-
-      const ok = await sendToGas("save_config", APP_CONFIG.SHEETS.CONFIG, {
-        items: [
-          { Kunci: "APP_TITLE", Nilai: newTitle, Keterangan: "Nama utama aplikasi" },
-          { Kunci: "APP_SUBTITLE", Nilai: newSubtitle, Keterangan: "Subjudul / keterangan organisasi" },
-          { Kunci: "APP_LOGO", Nilai: newLogo, Keterangan: "Logo aplikasi" }
-        ]
-      });
-
-      showToast(ok ? "Pengaturan nama & logo tersimpan." : "Tersimpan lokal (Offline).");
-    });
-
-    // Navigasi & Modul Lain
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.view;
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        btn.classList.add("active");
-        $("view-" + target).classList.add("active");
-        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        if (target === "arisan") pollLiveArisan();
-      });
-    });
-
     $("formAnggota").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.isAdmin) return;
       const row = {
-        ID: makeId("ANG"),
+        ID: makeId("AGT"),
         Nama: $("angNama").value.trim(),
         No_HP: $("angHp").value.trim(),
         Alamat: $("angAlamat").value.trim(),
@@ -1964,8 +2003,8 @@
         Tanggal: $("kasTanggal").value,
         Jenis: $("kasJenis").value,
         Kategori: $("kasKategori").value.trim(),
-        Keterangan: $("kasKet").value.trim(),
         Nominal: Number($("kasNominal").value || 0),
+        Keterangan: $("kasKet").value.trim(),
         Diperbarui: nowISO()
       };
       state.kas.unshift(row);
@@ -1996,6 +2035,74 @@
       showToast(ok ? "Agenda & susunan acara tersimpan." : "Tersimpan lokal (Offline).");
     });
 
+    $("prAgenda").addEventListener("change", renderPresensiChecklist);
+
+    $("btnCheckAllHadir").addEventListener("click", () => {
+      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Hadir"]').forEach((r) => {
+        r.checked = true;
+        const id = r.name.replace("presensi_", "");
+        onTogglePresensiRow(id);
+      });
+    });
+
+    $("btnCheckAllAbsen").addEventListener("click", () => {
+      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Tidak Hadir"]').forEach((r) => {
+        r.checked = true;
+        const id = r.name.replace("presensi_", "");
+        onTogglePresensiRow(id);
+      });
+    });
+
+    $("btnSimpanPresensiBatch").addEventListener("click", async () => {
+      if (!state.isAdmin) return;
+      const agendaId = $("prAgenda").value;
+      if (!agendaId) {
+        showToast("Pilih agenda terlebih dahulu.");
+        return;
+      }
+
+      const rows = Array.from(document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]"));
+      if (!rows.length) return;
+
+      const waktuStr = nowISO();
+      const batchRows = [];
+
+      rows.forEach((tr) => {
+        const angId = tr.dataset.anggotaId;
+        const angNama = tr.dataset.anggotaNama;
+        const checked = document.querySelector(`input[name="presensi_${angId}"]:checked`);
+        const statusHadir = checked ? checked.value : "Hadir";
+
+        const existingIdx = state.presensi.findIndex(
+          (p) => String(p.Agenda_ID) === String(agendaId) && String(p.Anggota_ID) === String(angId)
+        );
+
+        const item = {
+          ID: existingIdx >= 0 ? state.presensi[existingIdx].ID : makeId("PRS"),
+          Agenda_ID: agendaId,
+          Anggota_ID: angId,
+          Nama_Anggota: angNama,
+          Status_Hadir: statusHadir,
+          Waktu: waktuStr,
+          Diperbarui: waktuStr
+        };
+
+        if (existingIdx >= 0) {
+          state.presensi[existingIdx] = item;
+        } else {
+          state.presensi.unshift(item);
+        }
+        batchRows.push(item);
+      });
+
+      renderAll();
+      const ok = await sendToGas("savePresensiBatch", APP_CONFIG.SHEETS.PRESENSI, {
+        agendaId,
+        rows: batchRows
+      });
+      showToast(ok ? "Presensi agenda tersimpan ke spreadsheet." : "Presensi tersimpan lokal (Offline).");
+    });
+
     $("formInfo").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.isAdmin) return;
@@ -2014,41 +2121,83 @@
       showToast(ok ? "Info tersimpan." : "Tersimpan lokal (Offline).");
     });
 
-    $("searchAnggota").addEventListener("input", renderAll);
-    $("filterKasJenis").addEventListener("change", renderAll);
-    $("btnSync").addEventListener("click", () => syncFromGas(false));
-
-    // PWA Instalasi / Pintasan di Android
-    let deferredInstallPrompt = null;
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    const isAndroid = /Android/i.test(navigator.userAgent);
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (!isStandalone) {
-        $("installBanner").style.display = "flex";
-      }
+    $("cfgLogoFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.pendingLogoDataUrl = String(reader.result || "");
+        $("cfgLogoPreview").src = state.pendingLogoDataUrl;
+      };
+      reader.readAsDataURL(file);
     });
 
-    if (isAndroid && !isStandalone) {
+    $("btnResetLogoDefault").addEventListener("click", () => {
+      state.pendingLogoDataUrl = "";
+      state.appLogo = APP_CONFIG.DEFAULT_LOGO;
+      $("cfgLogoFile").value = "";
+      applyBranding();
+      saveLocal();
+      showToast("Logo dikembalikan ke logo default FOKSA.");
+    });
+
+    $("formPengaturan").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      state.appTitle = $("cfgTitle").value.trim() || APP_CONFIG.DEFAULT_TITLE;
+      state.appSubtitle = $("cfgSubtitle").value.trim() || APP_CONFIG.DEFAULT_SUBTITLE;
+      if (state.pendingLogoDataUrl) {
+        state.appLogo = state.pendingLogoDataUrl;
+        state.pendingLogoDataUrl = "";
+      }
+      applyBranding();
+      saveLocal();
+      const ok = await sendToGas("saveConfig", APP_CONFIG.SHEETS.CONFIG, {
+        config: {
+          APP_TITLE: state.appTitle,
+          APP_SUBTITLE: state.appSubtitle,
+          APP_LOGO: state.appLogo
+        }
+      });
+      showToast(ok ? "Pengaturan aplikasi tersimpan." : "Pengaturan tersimpan di perangkat ini.");
+    });
+
+    window.deleteRow = async function (sheetName, id) {
+      if (!state.isAdmin) return;
+      const mapKey = {
+        ANGGOTA: "anggota",
+        KAS: "kas",
+        ARISAN: "arisan",
+        AGENDA: "agenda",
+        PRESENSI: "presensi",
+        INFO: "info"
+      }[sheetName];
+      if (!mapKey) return;
+      state[mapKey] = state[mapKey].filter((item) => String(item.ID) !== String(id));
+      renderAll();
+      const ok = await sendToGas("delete", sheetName, { id });
+      showToast(ok ? "Data dihapus." : "Dihapus lokal (Offline).");
+    };
+
+    $("searchAnggota").addEventListener("input", renderAll);
+    $("filterKasJenis").addEventListener("change", renderAll);
+    $("btnSync").addEventListener("click", () => syncFromGas(true));
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
       $("installBanner").style.display = "flex";
-    }
+    });
 
     $("btnInstallApp").addEventListener("click", async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          $("installBanner").style.display = "none";
-        }
-        deferredInstallPrompt = null;
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        $("installBanner").style.display = "none";
       } else {
-        alert("Untuk memasang pintasan dengan logo FOKSA di Android:\n1. Tekan ikon titik tiga (⋮) di pojok kanan atas Chrome.\n2. Pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.");
+        showToast("Buka menu browser (⋮) lalu pilih 'Tambahkan ke Layar Utama'.");
       }
     });
 
@@ -2056,11 +2205,21 @@
       $("installBanner").style.display = "none";
     });
 
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
     loadLocal();
     applyBranding();
     setDefaultDates();
+    applyAdminUI();
     renderAll();
-    syncFromGas(true);
+    syncFromGas(false);
+    setInterval(pollLiveArisan, 2500);
   </script>
 </body>
 </html>
