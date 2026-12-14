@@ -436,6 +436,101 @@
     .kas-stat-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .kas-stat-val { font-size: 1.4rem; font-weight: 800; color: var(--maroon-deep); margin-top: 4px; }
 
+    /* KARTU SUSUNAN ACARA (HEADER JUDUL, TANGGAL, LOKASI + TABEL NO, WAKTU, ACARA, PEJABAT) */
+    .agenda-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .agenda-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .agenda-card-head {
+      background: #fdf2f4;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .agenda-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px 20px;
+      flex: 1;
+    }
+    @media (min-width: 640px) {
+      .agenda-meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .agenda-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .agenda-meta-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .agenda-card-body {
+      padding: 14px 18px 16px;
+    }
+    .agenda-subtable-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .agenda-subtable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .agenda-subtable th {
+      background: #faf7f8;
+      color: var(--maroon-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .agenda-subtable td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: normal;
+      vertical-align: top;
+    }
+    .agenda-subtable tr:last-child td { border-bottom: none; }
+    .agenda-note-row {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .agenda-admin-foot {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     /* RUNDOWN BUILDER */
     .rundown-box {
       background: #fdf8f8;
@@ -718,7 +813,7 @@
       <button class="nav-item active" data-view="beranda" data-label="Dashboard">📊 <span>Dashboard</span></button>
       <button class="nav-item" data-view="anggota" data-label="Data Anggota">👥 <span>Data Anggota</span></button>
       <button class="nav-item" data-view="kas" data-label="Kas & Keuangan">💰 <span>Kas & Keuangan</span></button>
-      <button class="nav-item" data-view="arisan" data-label="Arisan Foksa">🎲 <span>Arisan Foksa</span></button>
+      <button class="nav-item" data-view="arisan" data-label="Arisan Foksa">🎟️ <span>Arisan Foksa</span></button>
       <button class="nav-item" data-view="agenda" data-label="Susunan Acara">📅 <span>Susunan Acara</span></button>
       <button class="nav-item" data-view="presensi" data-label="Presensi Kehadiran">✅ <span>Presensi Kehadiran</span></button>
       <button class="nav-item" data-view="info" data-label="Info & Pengumuman">📢 <span>Info & Pengumuman</span></button>
@@ -782,7 +877,7 @@
             <span class="quick-text">Catatan Kas</span>
           </button>
           <button class="quick-tile" type="button" onclick="navigateTo('arisan')">
-            <span class="quick-icon">🎲</span>
+            <span class="quick-icon">🎟️</span>
             <span class="quick-text">Arisan Foksa</span>
           </button>
           <button class="quick-tile" type="button" onclick="navigateTo('presensi')">
@@ -1032,11 +1127,11 @@
 
       <form class="panel-box form-grid cols-3 admin-only" id="formAgenda">
         <div class="field">
-          <label for="agJudul">Judul Pertemuan / Acara</label>
-          <input id="agJudul" required placeholder="Contoh: Pertemuan Rutin Bulanan" />
+          <label for="agJudul">Judul Acara</label>
+          <input id="agJudul" required placeholder="Contoh: Pertemuan Rutin 3 Bulanan" />
         </div>
         <div class="field">
-          <label for="agTanggal">Tanggal Pertemuan</label>
+          <label for="agTanggal">Tanggal</label>
           <input type="date" id="agTanggal" required />
         </div>
         <div class="field">
@@ -1044,25 +1139,25 @@
           <input id="agLokasi" placeholder="Sekretariat / Rumah Anggota" />
         </div>
 
-        <!-- BUILDER RUNDOWN DENGAN WAKTU ACARA & PENANGGUNG JAWAB -->
+        <!-- BUILDER RUNDOWN DENGAN WAKTU ACARA & PEJABAT / PJ -->
         <div class="field" style="grid-column: 1 / -1;">
           <div class="rundown-box">
             <div class="rundown-head">
-              <span class="rundown-title">Daftar Susunan Acara (Waktu & Penanggung Jawab)</span>
+              <span class="rundown-title">Daftar Susunan Acara (Waktu, Acara & Pejabat)</span>
             </div>
 
             <div class="rundown-add-grid">
               <div class="field" style="margin-bottom:0;">
-                <label for="rdWaktu">Waktu Acara</label>
+                <label for="rdWaktu">Waktu</label>
                 <input id="rdWaktu" placeholder="08:00 - 08:15" />
               </div>
               <div class="field" style="margin-bottom:0;">
-                <label for="rdNama">Nama / Uraian Acara</label>
+                <label for="rdNama">Acara</label>
                 <input id="rdNama" placeholder="Contoh: Pembukaan & Sambutan" />
               </div>
               <div class="field" style="margin-bottom:0;">
-                <label for="rdPj">Penanggung Jawab</label>
-                <input id="rdPj" placeholder="Contoh: Sie Acara / Ketua" />
+                <label for="rdPj">Pejabat</label>
+                <input id="rdPj" placeholder="Contoh: Sekretaris / Ketua" />
               </div>
               <button class="btn btn-gold" type="button" id="btnTambahRundownItem">+ Tambah Acara</button>
             </div>
@@ -1082,23 +1177,7 @@
         </div>
       </form>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Judul Acara</th>
-              <th>Tanggal</th>
-              <th>Lokasi</th>
-              <th>Susunan Acara (Waktu & PJ)</th>
-              <th>Keterangan</th>
-              <th class="admin-only">ID</th>
-              <th class="admin-only">Diperbarui</th>
-              <th class="admin-only">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyAgenda"></tbody>
-        </table>
-      </div>
+      <div class="agenda-card-list" id="agendaCardsContainer"></div>
     </section>
 
     <!-- HALAMAN TERPISAH 2: PRESENSI KEHADIRAN -->
@@ -1314,7 +1393,7 @@
   <script>
     const APP_CONFIG = {
       GAS_URL: "https://script.google.com/macros/s/AKfycbyRM7rNWNNWM9vNLIa4DhIeWd6lJo1RgIzFZAyw_p9uD2a7trlMIzQxgQryvT-EyE2mdQ/exec",
-      ADMIN_PIN: "1234",
+      ADMIN_PIN: "foksa123",
       DEFAULT_TITLE: "FOKSA 92-II PURABLINGA",
       DEFAULT_SUBTITLE: "Forum Komunikasi & Silaturahmi",
       DEFAULT_LOGO: "./logo-foksa.png",
@@ -1329,7 +1408,7 @@
       }
     };
 
-    const LOCAL_KEY = "foksa92_ii_dash_v9";
+    const LOCAL_KEY = "foksa92_ii_dash_v11";
 
     const state = {
       isAdmin: false,
@@ -1649,7 +1728,9 @@
     function parseRundownText(text) {
       const lines = String(text || "").split("\n").map((l) => l.trim()).filter(Boolean);
       return lines.map((line) => {
-        const cleaned = line.replace(/^\d+\.\s*/, "");
+        let cleaned = line.replace(/^\d+\.\s*/, "").trim();
+        cleaned = cleaned.replace(/^\d+\.\s*/, "").trim();
+
         let waktu = "";
         let pj = "";
         let nama = cleaned;
@@ -1675,7 +1756,7 @@
       if (!listEl) return;
 
       if (!state.rundownDraft.length) {
-        listEl.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 2px;">Belum ada item susunan acara. Isi waktu, nama acara, dan penanggung jawab lalu klik <strong>+ Tambah Acara</strong>.</div>`;
+        listEl.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 2px;">Belum ada item susunan acara. Isi waktu, acara, dan pejabat lalu klik <strong>+ Tambah Acara</strong>.</div>`;
         return;
       }
 
@@ -1685,7 +1766,7 @@
             <strong>${idx + 1}.</strong>
             ${item.waktu ? `<span class="rundown-time">🕒 ${esc(item.waktu)}</span>` : ""}
             <span><strong>${esc(item.nama)}</strong></span>
-            ${item.pj ? `<span class="rundown-pj">• PJ: ${esc(item.pj)}</span>` : ""}
+            ${item.pj ? `<span class="rundown-pj">• Pejabat: ${esc(item.pj)}</span>` : ""}
           </div>
           <button class="btn btn-sm btn-danger" type="button" onclick="removeRundownItem(${idx})">Hapus</button>
         </div>
@@ -1703,7 +1784,7 @@
       const pj = $("rdPj").value.trim();
 
       if (!nama) {
-        showToast("Isi nama / uraian acara terlebih dahulu.");
+        showToast("Isi nama acara terlebih dahulu.");
         $("rdNama").focus();
         return;
       }
@@ -1715,6 +1796,77 @@
       $("rdWaktu").focus();
       renderRundownDraft();
     });
+
+    function renderAgendaCards() {
+      const container = $("agendaCardsContainer");
+      if (!container) return;
+
+      if (!state.agenda.length) {
+        container.innerHTML = `<div class="panel-box empty">Belum ada susunan acara.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.agenda.map((g) => {
+        const items = parseRundownText(g.Susunan_Acara || "");
+        const rowsHtml = items.length
+          ? items.map((it, idx) => `
+              <tr>
+                <td style="width:54px;"><strong>${idx + 1}</strong></td>
+                <td style="width:130px;">${esc(it.waktu || "-")}</td>
+                <td><strong>${esc(it.nama || "-")}</strong></td>
+                <td style="width:180px;">${esc(it.pj || "-")}</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="4" class="empty">Belum ada rincian susunan acara.</td></tr>`;
+
+        return `
+          <div class="agenda-card">
+            <div class="agenda-card-head">
+              <div class="agenda-meta-grid">
+                <div>
+                  <div class="agenda-meta-label">Judul Acara</div>
+                  <div class="agenda-meta-val">${esc(g.Judul || "-")}</div>
+                </div>
+                <div>
+                  <div class="agenda-meta-label">Tanggal</div>
+                  <div class="agenda-meta-val">${esc(cleanDate(g.Tanggal) || "-")}</div>
+                </div>
+                <div>
+                  <div class="agenda-meta-label">Lokasi</div>
+                  <div class="agenda-meta-val">${esc(g.Lokasi || "-")}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="agenda-card-body">
+              <div class="agenda-subtable-wrap">
+                <table class="agenda-subtable">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Waktu</th>
+                      <th>Acara</th>
+                      <th>Pejabat</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+
+              ${g.Deskripsi ? `<div class="agenda-note-row"><strong>Keterangan:</strong> ${esc(g.Deskripsi)}</div>` : ""}
+
+              <div class="agenda-admin-foot admin-only">
+                <span>ID: <strong>${esc(g.ID)}</strong> • Diperbarui: ${esc(cleanDateTime(g.Diperbarui) || "-")}</span>
+                <div class="action-group">
+                  <button class="btn btn-sm btn-edit" type="button" onclick="startEditAgenda('${esc(g.ID)}')">Edit</button>
+                  <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('AGENDA', '${esc(g.ID)}')">Hapus</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     function syncTanggalFromSelectedAgenda() {
       const agendaId = $("prAgenda")?.value || "";
@@ -1928,24 +2080,7 @@
         : `<tr><td colspan="6" class="empty">Belum ada data arisan.</td></tr>`;
 
       // Susunan Acara
-      $("tbodyAgenda").innerHTML = state.agenda.length
-        ? state.agenda.map((g) => `
-          <tr>
-            <td><strong>${esc(g.Judul)}</strong></td>
-            <td>${esc(cleanDate(g.Tanggal))}</td>
-            <td>${esc(g.Lokasi || "-")}</td>
-            <td class="wrap-cell">${esc(g.Susunan_Acara || "-")}</td>
-            <td class="wrap-cell">${esc(g.Deskripsi || "-")}</td>
-            <td class="admin-only">${esc(g.ID)}</td>
-            <td class="admin-only">${esc(cleanDateTime(g.Diperbarui) || "-")}</td>
-            <td class="admin-only">
-              <div class="action-group">
-                <button class="btn btn-sm btn-edit" type="button" onclick="startEditAgenda('${esc(g.ID)}')">Edit</button>
-                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('AGENDA', '${esc(g.ID)}')">Hapus</button>
-              </div>
-            </td>
-          </tr>`).join("")
-        : `<tr><td colspan="8" class="empty">Belum ada susunan acara.</td></tr>`;
+      renderAgendaCards();
 
       // Presensi
       const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
