@@ -1914,7 +1914,6 @@
       const canRoll = state.arisanSessionOpen && !state.isRolling && candidates.length > 0;
       const hasDraft = Boolean(state.draftWinner && state.draftWinner.nama) && !state.isRolling;
 
-      // Opsi B: saat sesi dibuka, tombol Kocok & Ulang tampil juga di luar Mode Admin
       const showPublicControls = !state.isAdmin && state.arisanSessionOpen;
       $("rafflePublicControls").style.display = showPublicControls ? "flex" : "none";
       $("btnKocokUmum").disabled = !canRoll;
@@ -2290,7 +2289,6 @@
       $("statArisan").textContent = state.arisan.length;
       $("statAgenda").textContent = state.agenda.length;
 
-      // Anggota
       const qAng = ($("searchAnggota")?.value || "").toLowerCase().trim();
       const filteredAng = state.anggota.filter(
         (a) => !qAng || (a.Nama || "").toLowerCase().includes(qAng) || (a.No_HP || "").toLowerCase().includes(qAng)
@@ -2313,7 +2311,6 @@
           </tr>`).join("")
         : `<tr><td colspan="7" class="empty">Belum ada data anggota.</td></tr>`;
 
-      // Arisan Publik
       $("tbodyArisanPublic").innerHTML = state.arisan.length
         ? state.arisan.map((r) => `
           <tr>
@@ -2323,7 +2320,6 @@
           </tr>`).join("")
         : `<tr><td colspan="3" class="empty">Belum ada hasil kocokan arisan yang disimpan.</td></tr>`;
 
-      // Arisan Admin
       $("tbodyArisanAdmin").innerHTML = state.arisan.length
         ? state.arisan.map((r) => `
           <tr>
@@ -2341,12 +2337,10 @@
           </tr>`).join("")
         : `<tr><td colspan="6" class="empty">Belum ada data arisan.</td></tr>`;
 
-      // Susunan Acara, Notulen, Galeri
       renderAgendaCards();
       renderNotulenList();
       renderGalleryGrid();
 
-      // Presensi
       const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
       const blnPrs = $("filterBulanPresensi")?.value || "";
       const tglPrs = cleanDate($("filterTanggalPresensi")?.value || "");
@@ -2386,7 +2380,6 @@
             </tr>`).join("")
         : `<tr><td colspan="7" class="empty">Tidak ada data presensi yang cocok.</td></tr>`;
 
-      // Info
       $("tbodyInfo").innerHTML = state.info.length
         ? state.info.map((f) => `
           <tr>
@@ -2531,6 +2524,29 @@
       }
     }
 
+    function applyDraftToStage(draft, isRollingNow = false) {
+      const reelWindow = $("reelWindow");
+      const reelName = $("reelName");
+      const reelSub = $("reelSub");
+
+      if (!draft || !draft.nama) {
+        state.draftWinner = null;
+        updateRaffleStageUI();
+        return;
+      }
+
+      state.draftWinner = draft;
+      reelWindow.classList.remove("rolling", "winner");
+      reelWindow.classList.add("pending-save");
+      reelName.textContent = `🎟️ ${draft.nama}`;
+      reelSub.textContent = isRollingNow
+        ? `Mengocok ${draft.periode || ""}...`
+        : (state.isAdmin
+            ? "Belum tersimpan — klik Ulang atau Simpan"
+            : "Belum tersimpan — klik Ulang jika perlu, atau tunggu Admin klik Simpan");
+      updateRaffleStageUI();
+    }
+
     function runRollAnimation(candidates) {
       const reelWindow = $("reelWindow");
       const reelName = $("reelName");
@@ -2547,24 +2563,29 @@
       const picked = candidates[Math.floor(Math.random() * candidates.length)];
       let tick = 0;
 
-      const interval = setInterval(() => {
+      const interval = setInterval(async () => {
         tick++;
         reelName.textContent = candidates[tick % candidates.length].Nama;
         if (tick >= 22) {
           clearInterval(interval);
           state.isRolling = false;
-          state.draftWinner = {
+          reelWindow.classList.remove("rolling");
+
+          const finalDraft = {
             id: picked.ID || "",
             nama: picked.Nama,
-            periode: periodeLabel || `Putaran ${state.arisan.length + 1} - ${new Date().getFullYear()}`
+            periode: periodeLabel || `Putaran ${state.arisan.length + 1} - ${new Date().getFullYear()}`,
+            updatedAt: Date.now()
           };
-          reelWindow.classList.remove("rolling", "winner");
-          reelWindow.classList.add("pending-save");
-          reelName.textContent = `🎟️ ${picked.Nama}`;
-          reelSub.textContent = state.isAdmin
-            ? "Belum tersimpan — klik Ulang atau Simpan"
-            : "Belum tersimpan — klik Ulang jika perlu, atau tunggu Admin klik Simpan";
-          updateRaffleStageUI();
+
+          applyDraftToStage(finalDraft, false);
+          saveLocal();
+
+          await sendToGas("publishDraft", APP_CONFIG.SHEETS.ARISAN, {
+            sessionOpen: state.arisanSessionOpen,
+            periode: finalDraft.periode,
+            draftWinner: finalDraft
+          });
         }
       }, 75);
     }
@@ -2595,7 +2616,7 @@
     }
 
     async function pollLiveArisan() {
-      if (state.isRolling || state.draftWinner) return;
+      if (state.isRolling) return;
       try {
         const res = await fetch(gasUrlWithParams({ action: "getArisanState" }), { cache: "no-store" });
         const data = await res.json();
@@ -2605,10 +2626,12 @@
         const sessionOpen = Boolean(data.sessionOpen);
         const periode = String(data.periode || "");
         const draw = data.latestDraw || null;
+        const serverDraft = data.draftWinner && data.draftWinner.nama ? data.draftWinner : null;
 
         let changed = false;
         if (sessionOpen !== state.arisanSessionOpen) {
           state.arisanSessionOpen = sessionOpen;
+          if (!sessionOpen) state.draftWinner = null;
           changed = true;
         }
         if (periode && periode !== state.arisanPeriodeActive) {
@@ -2619,6 +2642,7 @@
 
         if (draw && draw.Draw_ID && draw.Draw_ID !== state.lastSeenDrawId && draw.Pemenang) {
           state.lastSeenDrawId = draw.Draw_ID;
+          state.draftWinner = null;
           const exists = state.arisan.some((r) => String(r.ID) === String(draw.Draw_ID));
           if (!exists) {
             state.arisan.unshift({
@@ -2636,6 +2660,9 @@
           $("reelWindow").classList.add("winner");
           $("reelName").textContent = `🏆 ${draw.Pemenang}`;
           $("reelSub").textContent = draw.Periode ? `Tersimpan • ${draw.Periode}` : "Tersimpan";
+          changed = true;
+        } else if (serverDraft && (!state.draftWinner || state.draftWinner.nama !== serverDraft.nama || state.draftWinner.periode !== serverDraft.periode)) {
+          applyDraftToStage(serverDraft, false);
           changed = true;
         }
 
