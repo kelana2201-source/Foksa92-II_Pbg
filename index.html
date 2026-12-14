@@ -1154,7 +1154,7 @@
           <div class="reel-sub" id="reelSub">Admin membuka sesi kocok untuk memulai undian</div>
         </div>
 
-        <!-- TOMBOL KOCOK & ULANG: MUNCUL UNTUK UMUM SAAT SESI DIBUKA (OPSI B) -->
+        <!-- TOMBOL KOCOK & ULANG: MUNCUL UNTUK UMUM SAAT SESI DIBUKA -->
         <div class="raffle-controls" id="rafflePublicControls" style="display: none;">
           <button class="btn btn-gold" id="btnKocokUmum" type="button">Kocok</button>
           <button class="btn" id="btnUlangUmum" type="button" disabled>Ulang</button>
@@ -1594,6 +1594,7 @@
       nextMeetingPlace: "",
       lastSeenDrawId: "",
       draftWinner: null,
+      savedWinnerDisplay: null,
       isRolling: false,
       editingAnggotaId: null,
       editingArisanId: null,
@@ -1928,28 +1929,39 @@
       $("btnUlangKocok").disabled = !(canRoll && hasDraft);
       $("btnSimpanPemenang").disabled = !(state.arisanSessionOpen && !state.isRolling && hasDraft);
 
-      if (!state.isRolling) {
-        if (state.draftWinner && state.draftWinner.nama) {
-          $("reelWindow").classList.remove("winner");
-          $("reelWindow").classList.add("pending-save");
-          $("reelName").textContent = `🎟️ ${state.draftWinner.nama}`;
-          $("reelSub").textContent = state.isAdmin
-            ? "Belum tersimpan — klik Ulang atau Simpan"
-            : "Belum tersimpan — klik Ulang jika perlu, atau tunggu Admin klik Simpan";
-        } else if (!$("reelWindow").classList.contains("winner")) {
-          $("reelWindow").classList.remove("pending-save");
-          if (!candidates.length) {
-            $("reelName").textContent = "Belum Ada Anggota Aktif";
-            $("reelSub").textContent = "Aktifkan anggota di menu Data Anggota untuk mengundi";
-          } else if (state.arisanSessionOpen) {
-            const per = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim();
-            $("reelName").textContent = "Sesi Kocok Dibuka";
-            $("reelSub").textContent = per ? `Periode: ${per} — Klik Kocok` : "Klik Kocok untuk memulai";
-          } else {
-            $("reelName").textContent = "Menunggu Sesi Kocok";
-            $("reelSub").textContent = "Admin membuka sesi kocok untuk memulai undian";
-          }
-        }
+      if (state.isRolling) return;
+
+      if (state.draftWinner && state.draftWinner.nama) {
+        $("reelWindow").classList.remove("rolling", "winner");
+        $("reelWindow").classList.add("pending-save");
+        $("reelName").textContent = `🎟️ ${state.draftWinner.nama}`;
+        $("reelSub").textContent = state.isAdmin
+          ? "Belum tersimpan — klik Ulang atau Simpan"
+          : "Belum tersimpan — klik Ulang jika perlu, atau tunggu Admin klik Simpan";
+        return;
+      }
+
+      if (state.savedWinnerDisplay && state.savedWinnerDisplay.nama) {
+        $("reelWindow").classList.remove("rolling", "pending-save");
+        $("reelWindow").classList.add("winner");
+        $("reelName").textContent = `🏆 ${state.savedWinnerDisplay.nama}`;
+        $("reelSub").textContent = state.savedWinnerDisplay.periode
+          ? `Tersimpan • ${state.savedWinnerDisplay.periode}`
+          : "Tersimpan";
+        return;
+      }
+
+      $("reelWindow").classList.remove("rolling", "pending-save", "winner");
+      if (!candidates.length) {
+        $("reelName").textContent = "Belum Ada Anggota Aktif";
+        $("reelSub").textContent = "Aktifkan anggota di menu Data Anggota untuk mengundi";
+      } else if (state.arisanSessionOpen) {
+        const per = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim();
+        $("reelName").textContent = "Sesi Kocok Dibuka";
+        $("reelSub").textContent = per ? `Periode: ${per} — Klik Kocok` : "Klik Kocok untuk memulai";
+      } else {
+        $("reelName").textContent = "Menunggu Sesi Kocok";
+        $("reelSub").textContent = "Admin membuka sesi kocok untuk memulai undian";
       }
     }
 
@@ -2536,6 +2548,7 @@
       }
 
       state.draftWinner = draft;
+      state.savedWinnerDisplay = null;
       reelWindow.classList.remove("rolling", "winner");
       reelWindow.classList.add("pending-save");
       reelName.textContent = `🎟️ ${draft.nama}`;
@@ -2553,9 +2566,16 @@
       const reelSub = $("reelSub");
       const periodeLabel = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim();
 
+      if (!Array.isArray(candidates) || candidates.length === 0) {
+        showToast("Tidak ada anggota berstatus Aktif untuk dikocok.");
+        return;
+      }
+
       state.isRolling = true;
       state.draftWinner = null;
+      state.savedWinnerDisplay = null;
       updateRaffleStageUI();
+
       reelWindow.classList.remove("winner", "pending-save");
       reelWindow.classList.add("rolling");
       reelSub.textContent = periodeLabel ? `Mengocok ${periodeLabel}...` : "Sedang mengocok nama...";
@@ -2563,9 +2583,11 @@
       const picked = candidates[Math.floor(Math.random() * candidates.length)];
       let tick = 0;
 
-      const interval = setInterval(async () => {
-        tick++;
-        reelName.textContent = candidates[tick % candidates.length].Nama;
+      const interval = setInterval(() => {
+        tick += 1;
+        const currentCand = candidates[tick % candidates.length];
+        reelName.textContent = currentCand ? currentCand.Nama : "...";
+
         if (tick >= 22) {
           clearInterval(interval);
           state.isRolling = false;
@@ -2581,11 +2603,11 @@
           applyDraftToStage(finalDraft, false);
           saveLocal();
 
-          await sendToGas("publishDraft", APP_CONFIG.SHEETS.ARISAN, {
+          sendToGas("publishDraft", APP_CONFIG.SHEETS.ARISAN, {
             sessionOpen: state.arisanSessionOpen,
             periode: finalDraft.periode,
             draftWinner: finalDraft
-          });
+          }).catch(() => {});
         }
       }, 75);
     }
@@ -2616,7 +2638,7 @@
     }
 
     async function pollLiveArisan() {
-      if (state.isRolling) return;
+      if (state.isRolling || state.isAdmin) return;
       try {
         const res = await fetch(gasUrlWithParams({ action: "getArisanState" }), { cache: "no-store" });
         const data = await res.json();
@@ -2631,7 +2653,10 @@
         let changed = false;
         if (sessionOpen !== state.arisanSessionOpen) {
           state.arisanSessionOpen = sessionOpen;
-          if (!sessionOpen) state.draftWinner = null;
+          if (!sessionOpen) {
+            state.draftWinner = null;
+            state.savedWinnerDisplay = null;
+          }
           changed = true;
         }
         if (periode && periode !== state.arisanPeriodeActive) {
@@ -2643,6 +2668,10 @@
         if (draw && draw.Draw_ID && draw.Draw_ID !== state.lastSeenDrawId && draw.Pemenang) {
           state.lastSeenDrawId = draw.Draw_ID;
           state.draftWinner = null;
+          state.savedWinnerDisplay = {
+            nama: draw.Pemenang,
+            periode: draw.Periode || periode || ""
+          };
           const exists = state.arisan.some((r) => String(r.ID) === String(draw.Draw_ID));
           if (!exists) {
             state.arisan.unshift({
@@ -2656,13 +2685,13 @@
               Diperbarui: nowISO()
             });
           }
-          $("reelWindow").classList.remove("rolling", "pending-save");
-          $("reelWindow").classList.add("winner");
-          $("reelName").textContent = `🏆 ${draw.Pemenang}`;
-          $("reelSub").textContent = draw.Periode ? `Tersimpan • ${draw.Periode}` : "Tersimpan";
           changed = true;
-        } else if (serverDraft && (!state.draftWinner || state.draftWinner.nama !== serverDraft.nama || state.draftWinner.periode !== serverDraft.periode)) {
-          applyDraftToStage(serverDraft, false);
+        } else if (
+          serverDraft &&
+          (!state.draftWinner || state.draftWinner.nama !== serverDraft.nama || state.draftWinner.periode !== serverDraft.periode)
+        ) {
+          state.draftWinner = serverDraft;
+          state.savedWinnerDisplay = null;
           changed = true;
         }
 
@@ -2716,8 +2745,10 @@
 
       state.arisanSessionOpen = nextOpen;
       state.arisanPeriodeActive = periodeVal;
-      if (!nextOpen) state.draftWinner = null;
-      $("reelWindow").classList.remove("winner", "pending-save");
+      if (!nextOpen) {
+        state.draftWinner = null;
+        state.savedWinnerDisplay = null;
+      }
       updateRaffleStageUI();
       saveLocal();
 
@@ -2749,6 +2780,7 @@
       state.arisanPeriodeActive = periodeVal;
       state.lastSeenDrawId = drawId;
       state.draftWinner = null;
+      state.savedWinnerDisplay = { nama: winnerName, periode: periodeVal };
 
       const row = {
         ID: drawId,
@@ -2762,10 +2794,6 @@
       };
 
       state.arisan.unshift(row);
-      $("reelWindow").classList.remove("rolling", "pending-save");
-      $("reelWindow").classList.add("winner");
-      $("reelName").textContent = `🏆 ${winnerName}`;
-      $("reelSub").textContent = `Tersimpan • ${periodeVal}`;
       renderAll();
 
       const ok = await sendToGas("publishDraw", APP_CONFIG.SHEETS.ARISAN, {
