@@ -680,3 +680,1902 @@
       </div>
       <div style="display: flex; gap: 6px;">
         <button class="btn btn-primary btn-sm" id="btnInstallApp" type="button">Instal / Pintasan</button>
+        <button class="btn btn-sm" id="btnDismissInstall" type="button">Nanti</button>
+      </div>
+    </div>
+
+    <!-- BERANDA / DASHBOARD -->
+    <section id="view-beranda" class="view active">
+      <div class="kpi-grid">
+        <div class="kpi-card c-maroon">
+          <div class="kpi-label">Total Anggota</div>
+          <div class="kpi-num" id="statAnggota">0</div>
+          <div class="kpi-watermark">👥</div>
+        </div>
+        <div class="kpi-card c-navy">
+          <div class="kpi-label">Posisi Kas Sekarang</div>
+          <div class="kpi-num" id="statSaldo">Rp 0</div>
+          <div class="kpi-watermark">💰</div>
+        </div>
+        <div class="kpi-card c-gold">
+          <div class="kpi-label">Hasil Arisan</div>
+          <div class="kpi-num" id="statArisan">0</div>
+          <div class="kpi-watermark">🏆</div>
+        </div>
+        <div class="kpi-card c-purple">
+          <div class="kpi-label">Agenda Terdaftar</div>
+          <div class="kpi-num" id="statAgenda">0</div>
+          <div class="kpi-watermark">📅</div>
+        </div>
+      </div>
+
+      <!-- QUICK MENU -->
+      <div class="panel-box">
+        <div class="panel-heading">
+          <div class="panel-title">⚡ Quick Menu</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-tile" type="button" onclick="navigateTo('anggota')">
+            <span class="quick-icon">👥</span>
+            <span class="quick-text">Data Anggota</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('kas')">
+            <span class="quick-icon">💰</span>
+            <span class="quick-text">Catatan Kas</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('arisan')">
+            <span class="quick-icon">🎲</span>
+            <span class="quick-text">Kocok Arisan</span>
+          </button>
+          <button class="quick-tile" type="button" onclick="navigateTo('agenda')">
+            <span class="quick-icon">✅</span>
+            <span class="quick-text">Presensi</span>
+          </button>
+          <button class="quick-tile" type="button" id="quickAdminBtn">
+            <span class="quick-icon">🛡️</span>
+            <span class="quick-text" id="quickAdminLabel">Mode Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- REKAP DATA -->
+      <div class="panel-box">
+        <div class="panel-heading">
+          <div class="panel-title">📊 Rekap Data</div>
+          <div class="seg-tabs" id="rekapTabs">
+            <button class="seg-btn active" data-rekap="anggota" type="button">Anggota</button>
+            <button class="seg-btn" data-rekap="kas" type="button">Kas</button>
+            <button class="seg-btn" data-rekap="presensi" type="button">Presensi</button>
+          </div>
+        </div>
+        <div id="rekapBarsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ANGGOTA -->
+    <section id="view-anggota" class="view">
+      <div class="section-header">
+        <h2>Data Anggota</h2>
+        <div class="toolbar">
+          <input type="search" id="searchAnggota" placeholder="Cari nama / HP..." />
+        </div>
+      </div>
+
+      <form class="panel-box form-grid admin-only" id="formAnggota">
+        <div class="field">
+          <label for="angNama">Nama Lengkap</label>
+          <input id="angNama" required placeholder="Contoh: Budi Santoso" />
+        </div>
+        <div class="field">
+          <label for="angHp">No. HP / WA</label>
+          <input id="angHp" placeholder="08xxxxxxxxxx" />
+        </div>
+        <div class="field">
+          <label for="angAlamat">Alamat</label>
+          <input id="angAlamat" placeholder="Desa / Kecamatan" />
+        </div>
+        <div class="field">
+          <label for="angStatus">Status</label>
+          <select id="angStatus">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnSubmitAnggota">Simpan Anggota</button>
+          <button class="btn" type="button" id="btnCancelEditAnggota" style="display: none;">Batal Edit</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>No. HP</th>
+              <th>Alamat</th>
+              <th>Status</th>
+              <th class="admin-only">Diperbarui</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAnggota"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KAS -->
+    <section id="view-kas" class="view">
+      <div class="section-header">
+        <h2>Laporan & Catatan Kas</h2>
+        <div class="toolbar">
+          <select id="filterKasJenis">
+            <option value="">Semua Jenis</option>
+            <option value="MASUK">Masuk</option>
+            <option value="KELUAR">Keluar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kas-3-grid">
+        <div class="kas-stat">
+          <div class="kas-stat-title">Saldo Kas Sebelumnya</div>
+          <div class="kas-stat-val" id="kasSaldoSebelumnya">Rp 0</div>
+        </div>
+        <div class="kas-stat">
+          <div class="kas-stat-title">Posisi Sekarang</div>
+          <div class="kas-stat-val" id="kasPosisiSekarang">Rp 0</div>
+        </div>
+        <div class="kas-stat">
+          <div class="kas-stat-title">Total Kas Masuk</div>
+          <div class="kas-stat-val" id="kasTotalMasuk">Rp 0</div>
+        </div>
+      </div>
+
+      <form class="panel-box form-grid admin-only" id="formKas">
+        <div class="field">
+          <label for="kasTanggal">Tanggal</label>
+          <input type="date" id="kasTanggal" required />
+        </div>
+        <div class="field">
+          <label for="kasJenis">Jenis</label>
+          <select id="kasJenis">
+            <option value="MASUK">MASUK</option>
+            <option value="KELUAR">KELUAR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="kasKategori">Kategori</label>
+          <input id="kasKategori" placeholder="Iuran / Konsumsi / Operasional" />
+        </div>
+        <div class="field">
+          <label for="kasNominal">Nominal (Rp)</label>
+          <input type="number" id="kasNominal" min="0" required placeholder="50000" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="kasKet">Keterangan</label>
+          <input id="kasKet" placeholder="Catatan transaksi..." />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnSubmitKas">Simpan Transaksi Kas</button>
+          <button class="btn" type="button" id="btnCancelEditKas" style="display: none;">Batal Edit</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Kategori</th>
+              <th>Keterangan</th>
+              <th>Nominal</th>
+              <th class="admin-only">ID</th>
+              <th class="admin-only">Diperbarui</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyKas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ARISAN -->
+    <section id="view-arisan" class="view">
+      <div class="section-header">
+        <h2>Arisan & Panggung Undian</h2>
+        <div class="toolbar">
+          <span class="badge badge-warn" id="sessionStatusBadge">Sesi Kocok: DITUTUP</span>
+          <button class="btn btn-sm admin-only" id="btnToggleSession" type="button">Buka Sesi Kocok</button>
+        </div>
+      </div>
+
+      <div class="raffle-stage">
+        <div class="raffle-top">
+          <span class="raffle-label">Panggung Kocok Arisan (Khusus Anggota Aktif)</span>
+          <span class="live-pill" id="liveSyncInfo">Live • 0 aktif</span>
+        </div>
+
+        <div class="reel-window" id="reelWindow">
+          <div class="reel-name" id="reelName">Menunggu Sesi Kocok</div>
+          <div class="reel-sub" id="reelSub">Admin membuka sesi kocok untuk memulai undian</div>
+        </div>
+
+        <div class="raffle-controls admin-only">
+          <input id="kocokPeriode" placeholder="Periode (cth: Putaran 1 - 2026)" />
+          <button class="btn btn-gold" id="btnKocokSekarang" type="button" disabled>Mulai Kocok Arisan</button>
+        </div>
+      </div>
+
+      <div class="section-sub">Daftar Pemenang Arisan</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Periode</th>
+              <th>Tanggal</th>
+              <th>Pemenang</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyArisanPublic"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-only" style="margin-top: 24px;">
+        <div class="section-header">
+          <h3 style="font-size: 1rem; color: var(--maroon-deep);">Riwayat & Kelola Arisan (Mode Admin)</h3>
+        </div>
+
+        <form class="panel-box form-grid cols-3" id="formArisan">
+          <div class="field">
+            <label for="ariPeriode">Periode</label>
+            <input id="ariPeriode" required placeholder="Contoh: Putaran 1 - 2026" />
+          </div>
+          <div class="field">
+            <label for="ariTanggal">Tanggal</label>
+            <input type="date" id="ariTanggal" required />
+          </div>
+          <div class="field">
+            <label for="ariPemenang">Pemenang Kocokan</label>
+            <input id="ariPemenang" required placeholder="Nama pemenang" />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="btnSubmitArisan">Simpan Data Arisan</button>
+            <button class="btn" type="button" id="btnCancelEditArisan" style="display: none;">Batal Edit</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Periode</th>
+                <th>Tanggal</th>
+                <th>Pemenang</th>
+                <th>Diperbarui</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyArisanAdmin"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA & PRESENSI -->
+    <section id="view-agenda" class="view">
+      <div class="section-header">
+        <h2>Agenda & Susunan Acara</h2>
+      </div>
+
+      <form class="panel-box form-grid cols-3 admin-only" id="formAgenda">
+        <div class="field">
+          <label for="agJudul">Judul Agenda</label>
+          <input id="agJudul" required placeholder="Contoh: Pertemuan Rutin" />
+        </div>
+        <div class="field">
+          <label for="agTanggal">Tanggal</label>
+          <input type="date" id="agTanggal" required />
+        </div>
+        <div class="field">
+          <label for="agLokasi">Lokasi</label>
+          <input id="agLokasi" placeholder="Sekretariat / Rumah Anggota" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="agSusunan">Susunan Acara</label>
+          <textarea id="agSusunan" rows="3" placeholder="1. Pembukaan&#10;2. Sambutan&#10;3. Kocok Arisan&#10;4. Penutup"></textarea>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="agDeskripsi">Deskripsi / Keterangan Tambahan</label>
+          <textarea id="agDeskripsi" rows="2" placeholder="Catatan tambahan agenda..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnSubmitAgenda">Simpan Agenda</button>
+          <button class="btn" type="button" id="btnCancelEditAgenda" style="display: none;">Batal Edit</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th>
+              <th>Tanggal</th>
+              <th>Lokasi</th>
+              <th>Susunan Acara</th>
+              <th>Deskripsi</th>
+              <th class="admin-only">ID</th>
+              <th class="admin-only">Diperbarui</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyAgenda"></tbody>
+        </table>
+      </div>
+
+      <div class="section-sub">Presensi Kehadiran</div>
+      <div class="panel-box admin-only" style="margin-bottom: 16px;">
+        <div class="form-grid" style="margin-bottom: 10px;">
+          <div class="field">
+            <label for="prAgenda">Pilih Agenda</label>
+            <select id="prAgenda"></select>
+          </div>
+          <div class="field" style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-sm" type="button" id="btnCheckAllHadir">Semua Hadir</button>
+            <button class="btn btn-sm" type="button" id="btnCheckAllAbsen">Semua Tidak Hadir</button>
+          </div>
+        </div>
+
+        <div class="agenda-note-box" id="prSusunanPreview" style="display: none;"></div>
+
+        <div class="table-wrap" style="margin-bottom: 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Anggota</th>
+                <th>Status</th>
+                <th style="text-align: center;">Hadir</th>
+                <th style="text-align: center;">Tidak Hadir</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPresensiChecklist"></tbody>
+          </table>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="button" id="btnSimpanPresensiBatch">Simpan Presensi Agenda</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Agenda ID</th>
+              <th>Nama Anggota</th>
+              <th>Status Hadir</th>
+              <th>Waktu</th>
+              <th class="admin-only">Diperbarui</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPresensi"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <section id="view-info" class="view">
+      <div class="section-header">
+        <h2>Papan Info & Pengumuman</h2>
+      </div>
+
+      <form class="panel-box form-grid admin-only" id="formInfo">
+        <div class="field">
+          <label for="infoJudul">Judul Info</label>
+          <input id="infoJudul" required placeholder="Judul pengumuman" />
+        </div>
+        <div class="field">
+          <label for="infoTanggal">Tanggal</label>
+          <input type="date" id="infoTanggal" required />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="infoIsi">Isi Pengumuman</label>
+          <textarea id="infoIsi" rows="3" required placeholder="Tulis informasi penting..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="btnSubmitInfo">Simpan Info</button>
+          <button class="btn" type="button" id="btnCancelEditInfo" style="display: none;">Batal Edit</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th>
+              <th>Tanggal</th>
+              <th>Isi</th>
+              <th class="admin-only">Diperbarui</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyInfo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PENGATURAN ADMIN -->
+    <section id="view-pengaturan" class="view">
+      <div class="section-header">
+        <h2>Pengaturan Aplikasi (Admin)</h2>
+      </div>
+
+      <form class="panel-box form-grid" id="formPengaturan">
+        <div class="field">
+          <label for="cfgTitle">Nama Aplikasi / Organisasi</label>
+          <input id="cfgTitle" required placeholder="FOKSA 92-II PURABLINGA" />
+        </div>
+        <div class="field">
+          <label for="cfgSubtitle">Subjudul / Keterangan</label>
+          <input id="cfgSubtitle" placeholder="Forum Komunikasi & Silaturahmi" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="cfgLogoFile">Ganti Logo Aplikasi (PNG / JPG)</label>
+          <input type="file" id="cfgLogoFile" accept="image/*" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <div class="logo-preview-box">
+            <img id="cfgLogoPreview" src="./logo-foksa.png" alt="Preview Logo" />
+            <div style="font-size: 0.84rem; color: var(--muted);">
+              <strong style="color: var(--text); display: block; margin-bottom: 2px;">Preview Logo Aktif</strong>
+              Digunakan pada sidebar navigasi serta ikon pintasan saat dipasang di HP Android.
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
+          <button class="btn" type="button" id="btnResetLogoDefault">Kembalikan Logo Default FOKSA</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- MODAL PIN ADMIN -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--maroon-deep);">Masuk Mode Admin</h3>
+      <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+        Masukkan PIN admin untuk mengelola, mengubah, atau menghapus data.
+      </p>
+      <form id="formPinAdmin">
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="inputPin">PIN Admin</label>
+          <input type="password" id="inputPin" required placeholder="Masukkan PIN..." />
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button class="btn" type="button" id="btnCloseModal">Batal</button>
+          <button class="btn btn-primary" type="submit">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT PRESENSI SATUAN -->
+  <div class="modal-backdrop" id="editPresensiModal">
+    <div class="modal-card">
+      <h3 style="font-size: 1rem; margin-bottom: 6px; color: var(--maroon-deep);">Ubah Data Presensi</h3>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;" id="editPresensiInfo">Anggota</p>
+      <form id="formEditPresensi">
+        <input type="hidden" id="editPresensiId" />
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="editPresensiStatus">Status Kehadiran</label>
+          <select id="editPresensiStatus">
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="editPresensiWaktu">Waktu Catat</label>
+          <input id="editPresensiWaktu" required />
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button class="btn" type="button" id="btnClosePresensiModal">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const APP_CONFIG = {
+      GAS_URL: "https://script.google.com/macros/s/AKfycbyRM7rNWNNWM9vNLIa4DhIeWd6lJo1RgIzFZAyw_p9uD2a7trlMIzQxgQryvT-EyE2mdQ/exec",
+      ADMIN_PIN: "1234",
+      DEFAULT_TITLE: "FOKSA 92-II PURABLINGA",
+      DEFAULT_SUBTITLE: "Forum Komunikasi & Silaturahmi",
+      DEFAULT_LOGO: "./logo-foksa.png",
+      SHEETS: {
+        CONFIG: "CONFIG",
+        ANGGOTA: "ANGGOTA",
+        KAS: "KAS",
+        ARISAN: "ARISAN",
+        AGENDA: "AGENDA",
+        PRESENSI: "PRESENSI",
+        INFO: "INFO"
+      }
+    };
+
+    const LOCAL_KEY = "foksa92_ii_dash_v6";
+
+    const state = {
+      isAdmin: false,
+      rekapTab: "anggota",
+      arisanSessionOpen: false,
+      arisanPeriodeActive: "",
+      lastSeenDrawId: "",
+      isRolling: false,
+      editingAnggotaId: null,
+      editingKasId: null,
+      editingArisanId: null,
+      editingAgendaId: null,
+      editingInfoId: null,
+      appTitle: APP_CONFIG.DEFAULT_TITLE,
+      appSubtitle: APP_CONFIG.DEFAULT_SUBTITLE,
+      appLogo: APP_CONFIG.DEFAULT_LOGO,
+      pendingLogoDataUrl: "",
+      anggota: [],
+      kas: [],
+      arisan: [],
+      agenda: [],
+      presensi: [],
+      info: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function cleanDate(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+      return s;
+    }
+
+    function cleanDateTime(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+        return s.slice(0, 19).replace("T", " ");
+      }
+      return s;
+    }
+
+    // Normalisasi baris PRESENSI agar tahan terhadap susunan kolom lama maupun baru
+    function normalizePresensiRow(raw) {
+      const r = { ...raw };
+      const statusStr = String(r.Status_Hadir || "").trim();
+      const waktuStr = String(r.Waktu || "").trim();
+
+      if (
+        (waktuStr === "Hadir" || waktuStr === "Tidak Hadir") &&
+        statusStr &&
+        statusStr !== "Hadir" &&
+        statusStr !== "Tidak Hadir"
+      ) {
+        r.Nama_Anggota = statusStr;
+        r.Status_Hadir = waktuStr;
+        r.Waktu = cleanDateTime(r.Diperbarui) || "-";
+      } else {
+        r.Waktu = cleanDateTime(r.Waktu);
+      }
+
+      if (!r.Nama_Anggota || /^ANG-/i.test(String(r.Nama_Anggota).trim())) {
+        const found = state.anggota.find((a) => String(a.ID) === String(r.Anggota_ID || r.Nama_Anggota));
+        if (found) r.Nama_Anggota = found.Nama;
+      }
+
+      r.Diperbarui = cleanDateTime(r.Diperbarui);
+      return r;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()];
+      const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"][now.getMonth()];
+      const jam = String(now.getHours()).padStart(2, "0");
+      const menit = String(now.getMinutes()).padStart(2, "0");
+      if ($("liveClock")) {
+        $("liveClock").textContent = `🕒 ${hari}, ${now.getDate()} ${bulan} ${now.getFullYear()} ${jam}.${menit}`;
+      }
+    }
+
+    function setOnlineStatus(isOnline) {
+      const dot = $("statusDot");
+      const txt = $("statusText");
+      const pill = $("btnSync");
+      dot.className = "dot " + (isOnline ? "online" : "offline");
+      txt.textContent = isOnline ? "Online" : "Offline";
+      pill.classList.toggle("is-offline", !isOnline);
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function nowISO() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function todayDate() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function makeId(prefix) {
+      return `${prefix}-${Date.now().toString().slice(-6)}`;
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function applyBranding() {
+      const title = state.appTitle || APP_CONFIG.DEFAULT_TITLE;
+      const subtitle = state.appSubtitle || APP_CONFIG.DEFAULT_SUBTITLE;
+      const logo = state.appLogo || APP_CONFIG.DEFAULT_LOGO;
+
+      $("appTitle").textContent = title;
+      $("appSubtitle").textContent = subtitle;
+      document.title = title;
+
+      $("sidebarLogo").src = logo;
+      $("installLogo").src = logo;
+      $("cfgLogoPreview").src = logo;
+      $("appFavicon").href = logo;
+      $("appTouchIcon").href = logo;
+
+      if ($("cfgTitle")) $("cfgTitle").value = title;
+      if ($("cfgSubtitle")) $("cfgSubtitle").value = subtitle;
+
+      updateDynamicManifest(title, subtitle, logo);
+    }
+
+    function updateDynamicManifest(title, subtitle, logo) {
+      try {
+        const absoluteLogo = new URL(logo, window.location.href).href;
+        const manifestObj = {
+          name: title,
+          short_name: title.slice(0, 18),
+          description: subtitle,
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#faf6f6",
+          theme_color: "#6b1628",
+          icons: [
+            { src: absoluteLogo, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: absoluteLogo, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        $("appManifest").href = URL.createObjectURL(blob);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({
+        arisanSessionOpen: state.arisanSessionOpen,
+        arisanPeriodeActive: state.arisanPeriodeActive,
+        lastSeenDrawId: state.lastSeenDrawId,
+        appTitle: state.appTitle,
+        appSubtitle: state.appSubtitle,
+        appLogo: state.appLogo,
+        anggota: state.anggota,
+        kas: state.kas,
+        arisan: state.arisan,
+        agenda: state.agenda,
+        presensi: state.presensi,
+        info: state.info
+      }));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.arisanSessionOpen === "boolean") state.arisanSessionOpen = parsed.arisanSessionOpen;
+        if (parsed.arisanPeriodeActive) state.arisanPeriodeActive = parsed.arisanPeriodeActive;
+        if (parsed.lastSeenDrawId) state.lastSeenDrawId = parsed.lastSeenDrawId;
+        if (parsed.appTitle) state.appTitle = parsed.appTitle;
+        if (parsed.appSubtitle) state.appSubtitle = parsed.appSubtitle;
+        if (parsed.appLogo) state.appLogo = parsed.appLogo;
+        ["anggota", "kas", "arisan", "agenda", "presensi", "info"].forEach((k) => {
+          if (Array.isArray(parsed[k])) state[k] = parsed[k];
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function setDefaultDates() {
+      ["kasTanggal", "ariTanggal", "agTanggal", "infoTanggal"].forEach((id) => {
+        if ($(id) && !$(id).value) $(id).value = todayDate();
+      });
+      if ($("kocokPeriode") && !$("kocokPeriode").value) {
+        $("kocokPeriode").value = state.arisanPeriodeActive || `Putaran ${state.arisan.length + 1} - ${new Date().getFullYear()}`;
+      }
+    }
+
+    function openDrawer() {
+      $("sidebarMenu").classList.add("open");
+      $("drawerBackdrop").classList.add("show");
+    }
+
+    function closeDrawer() {
+      $("sidebarMenu").classList.remove("open");
+      $("drawerBackdrop").classList.remove("show");
+    }
+
+    window.navigateTo = function (viewName) {
+      const targetBtn = document.querySelector(`.nav-item[data-view="${viewName}"]`);
+      if (!targetBtn) return;
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      targetBtn.classList.add("active");
+      $("view-" + viewName).classList.add("active");
+      $("topbarPageTitle").textContent = targetBtn.dataset.label || "Dashboard";
+      closeDrawer();
+      if (viewName === "arisan") pollLiveArisan();
+    };
+
+    $("btnMenuToggle").addEventListener("click", openDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.view));
+    });
+
+    function getRaffleCandidates() {
+      const pool = state.anggota.filter((a) => String(a.Status || "").trim().toLowerCase() === "aktif");
+      if (!pool.length) return [];
+
+      const periode = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim().toLowerCase();
+      const sudahMenang = new Set(
+        state.arisan
+          .filter((r) => !periode || String(r.Periode || "").toLowerCase() === periode)
+          .map((r) => String(r.Pemenang || "").trim().toLowerCase())
+      );
+
+      const belumMenang = pool.filter((a) => !sudahMenang.has(String(a.Nama || "").trim().toLowerCase()));
+      return belumMenang.length ? belumMenang : pool;
+    }
+
+    function updateRaffleStageUI() {
+      const candidates = getRaffleCandidates();
+      $("liveSyncInfo").textContent = `Live • ${candidates.length} aktif`;
+      $("sessionStatusBadge").textContent = state.arisanSessionOpen ? "Sesi Kocok: DIBUKA" : "Sesi Kocok: DITUTUP";
+      $("sessionStatusBadge").className = "badge " + (state.arisanSessionOpen ? "badge-ok" : "badge-warn");
+      $("btnToggleSession").textContent = state.arisanSessionOpen ? "Tutup Sesi Kocok" : "Buka Sesi Kocok";
+      $("btnKocokSekarang").disabled = !state.arisanSessionOpen || state.isRolling || !candidates.length;
+
+      if (!state.isRolling && !$("reelWindow").classList.contains("winner")) {
+        if (!candidates.length) {
+          $("reelName").textContent = "Belum Ada Anggota Aktif";
+          $("reelSub").textContent = "Aktifkan anggota di menu Data Anggota untuk mengundi";
+        } else if (state.arisanSessionOpen) {
+          const per = ($("kocokPeriode")?.value || state.arisanPeriodeActive || "").trim();
+          $("reelName").textContent = "Sesi Kocok Dibuka";
+          $("reelSub").textContent = per ? `Periode aktif: ${per} — Siap dikocok` : "Siap dikocok";
+        } else {
+          $("reelName").textContent = "Menunggu Sesi Kocok";
+          $("reelSub").textContent = "Admin membuka sesi kocok untuk memulai undian";
+        }
+      }
+    }
+
+    function applyAdminUI() {
+      document.body.classList.toggle("is-admin", state.isAdmin);
+      $("adminDrawerText").textContent = state.isAdmin ? "Keluar Admin" : "Masuk Admin";
+      $("quickAdminLabel").textContent = state.isAdmin ? "Admin Aktif" : "Mode Admin";
+
+      if (!state.isAdmin && $("view-pengaturan")?.classList.contains("active")) {
+        navigateTo("beranda");
+      }
+      updateRaffleStageUI();
+    }
+
+    function populateSelects() {
+      const prevAgenda = $("prAgenda").value;
+      $("prAgenda").innerHTML = state.agenda.length
+        ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(cleanDate(g.Tanggal))})</option>`).join("")
+        : `<option value="">Belum ada agenda</option>`;
+      if (prevAgenda && state.agenda.some((g) => String(g.ID) === String(prevAgenda))) {
+        $("prAgenda").value = prevAgenda;
+      }
+      renderPresensiChecklist();
+    }
+
+    function renderPresensiChecklist() {
+      const tbody = $("tbodyPresensiChecklist");
+      const previewBox = $("prSusunanPreview");
+      if (!tbody) return;
+
+      const agendaId = $("prAgenda")?.value || "";
+      const selectedAgenda = state.agenda.find((g) => String(g.ID) === String(agendaId));
+
+      if (previewBox) {
+        if (selectedAgenda && selectedAgenda.Susunan_Acara) {
+          previewBox.style.display = "block";
+          previewBox.innerHTML = `<strong>Susunan Acara (${esc(selectedAgenda.Judul)}):</strong>\n${esc(selectedAgenda.Susunan_Acara)}`;
+        } else {
+          previewBox.style.display = "none";
+          previewBox.textContent = "";
+        }
+      }
+
+      if (!state.anggota.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada data anggota.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.anggota.map((a) => {
+        const existing = state.presensi.find(
+          (p) => String(p.Agenda_ID) === String(agendaId) && (String(p.Anggota_ID) === String(a.ID) || String(p.Nama_Anggota) === String(a.Nama))
+        );
+        const isHadir = existing ? existing.Status_Hadir !== "Tidak Hadir" : true;
+
+        return `
+          <tr data-anggota-id="${esc(a.ID)}" data-anggota-nama="${esc(a.Nama)}">
+            <td><strong>${esc(a.Nama)}</strong> <span style="color:var(--muted);font-size:0.78rem;">(${esc(a.ID)})</span></td>
+            <td><span class="badge ${isHadir ? "badge-ok" : "badge-warn"}" id="lblStatus-${esc(a.ID)}">${isHadir ? "Hadir" : "Tidak Hadir"}</span></td>
+            <td style="text-align:center;">
+              <input type="radio" name="presensi_${esc(a.ID)}" value="Hadir" ${isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}')" style="width:18px;height:18px;cursor:pointer;" />
+            </td>
+            <td style="text-align:center;">
+              <input type="radio" name="presensi_${esc(a.ID)}" value="Tidak Hadir" ${!isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}')" style="width:18px;height:18px;cursor:pointer;" />
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.onTogglePresensiRow = function (anggotaId) {
+      const checked = document.querySelector(`input[name="presensi_${anggotaId}"]:checked`);
+      const badge = $("lblStatus-" + anggotaId);
+      if (!checked || !badge) return;
+      const isHadir = checked.value === "Hadir";
+      badge.textContent = isHadir ? "Hadir" : "Tidak Hadir";
+      badge.className = "badge " + (isHadir ? "badge-ok" : "badge-warn");
+    };
+
+    function renderRekapBars() {
+      const container = $("rekapBarsContainer");
+      if (!container) return;
+
+      let items = [];
+      if (state.rekapTab === "anggota") {
+        const aktif = state.anggota.filter((a) => String(a.Status || "").toLowerCase() === "aktif").length;
+        const nonaktif = state.anggota.length - aktif;
+        items = [
+          { label: "Aktif", val: aktif },
+          { label: "Nonaktif", val: nonaktif }
+        ];
+      } else if (state.rekapTab === "kas") {
+        const masuk = state.kas.filter((k) => k.Jenis === "MASUK").reduce((s, k) => s + Number(k.Nominal || 0), 0);
+        const keluar = state.kas.filter((k) => k.Jenis === "KELUAR").reduce((s, k) => s + Number(k.Nominal || 0), 0);
+        items = [
+          { label: "Kas Masuk", val: masuk, display: formatRupiah(masuk) },
+          { label: "Kas Keluar", val: keluar, display: formatRupiah(keluar) }
+        ];
+      } else {
+        const hadir = state.presensi.filter((p) => p.Status_Hadir === "Hadir").length;
+        const absen = state.presensi.filter((p) => p.Status_Hadir === "Tidak Hadir").length;
+        items = [
+          { label: "Hadir", val: hadir },
+          { label: "Tidak Hadir", val: absen }
+        ];
+      }
+
+      const maxVal = Math.max(1, ...items.map((i) => Number(i.val || 0)));
+      container.innerHTML = items.map((it) => {
+        const pct = Math.min(100, Math.round((Number(it.val || 0) / maxVal) * 100));
+        return `
+          <div class="rekap-row">
+            <div class="rekap-label">${esc(it.label)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <div class="rekap-val">${esc(it.display || it.val)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#rekapTabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rekapTabs .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.rekapTab = btn.dataset.rekap;
+        renderRekapBars();
+      });
+    });
+
+    function renderAll() {
+      const totalMasuk = state.kas
+        .filter((k) => k.Jenis === "MASUK")
+        .reduce((acc, k) => acc + Number(k.Nominal || 0), 0);
+
+      const totalKeluar = state.kas
+        .filter((k) => k.Jenis === "KELUAR")
+        .reduce((acc, k) => acc + Number(k.Nominal || 0), 0);
+
+      const posisiSekarang = totalMasuk - totalKeluar;
+      const latestKas = state.kas[0];
+      let saldoSebelumnya = posisiSekarang;
+      if (latestKas) {
+        const nomLatest = Number(latestKas.Nominal || 0);
+        saldoSebelumnya = latestKas.Jenis === "KELUAR"
+          ? posisiSekarang + nomLatest
+          : posisiSekarang - nomLatest;
+      }
+
+      $("statAnggota").textContent = state.anggota.length;
+      $("statSaldo").textContent = formatRupiah(posisiSekarang);
+      $("statArisan").textContent = state.arisan.length;
+      $("statAgenda").textContent = state.agenda.length;
+
+      $("kasSaldoSebelumnya").textContent = formatRupiah(saldoSebelumnya);
+      $("kasPosisiSekarang").textContent = formatRupiah(posisiSekarang);
+      $("kasTotalMasuk").textContent = formatRupiah(totalMasuk);
+
+      // 1. Anggota (dengan Edit & Hapus di Mode Admin)
+      const qAng = ($("searchAnggota")?.value || "").toLowerCase().trim();
+      const filteredAng = state.anggota.filter(
+        (a) => !qAng || (a.Nama || "").toLowerCase().includes(qAng) || (a.No_HP || "").toLowerCase().includes(qAng)
+      );
+      $("tbodyAnggota").innerHTML = filteredAng.length
+        ? filteredAng.map((a) => `
+          <tr>
+            <td>${esc(a.ID)}</td>
+            <td><strong>${esc(a.Nama)}</strong></td>
+            <td>${esc(a.No_HP || "-")}</td>
+            <td>${esc(a.Alamat || "-")}</td>
+            <td><span class="badge ${a.Status === "Aktif" ? "badge-ok" : ""}">${esc(a.Status)}</span></td>
+            <td class="admin-only">${esc(cleanDateTime(a.Diperbarui) || "-")}</td>
+            <td class="admin-only">
+              <div class="action-group">
+                <button class="btn btn-sm btn-edit" type="button" onclick="startEditAnggota('${esc(a.ID)}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('ANGGOTA', '${esc(a.ID)}')">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" class="empty">Belum ada data anggota.</td></tr>`;
+
+      // 2. Kas (dengan Edit & Hapus di Mode Admin)
+      const jenisFilter = $("filterKasJenis")?.value || "";
+      const filteredKas = state.kas.filter((k) => !jenisFilter || k.Jenis === jenisFilter);
+      $("tbodyKas").innerHTML = filteredKas.length
+        ? filteredKas.map((k) => `
+          <tr>
+            <td>${esc(cleanDate(k.Tanggal))}</td>
+            <td><span class="badge ${k.Jenis === "MASUK" ? "badge-ok" : "badge-warn"}">${esc(k.Jenis)}</span></td>
+            <td>${esc(k.Kategori || "-")}</td>
+            <td>${esc(k.Keterangan || "-")}</td>
+            <td><strong>${formatRupiah(k.Nominal)}</strong></td>
+            <td class="admin-only">${esc(k.ID)}</td>
+            <td class="admin-only">${esc(cleanDateTime(k.Diperbarui) || "-")}</td>
+            <td class="admin-only">
+              <div class="action-group">
+                <button class="btn btn-sm btn-edit" type="button" onclick="startEditKas('${esc(k.ID)}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('KAS', '${esc(k.ID)}')">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="8" class="empty">Belum ada catatan kas.</td></tr>`;
+
+      // 3. Arisan Publik
+      $("tbodyArisanPublic").innerHTML = state.arisan.length
+        ? state.arisan.map((r) => `
+          <tr>
+            <td>${esc(r.Periode)}</td>
+            <td>${esc(cleanDate(r.Tanggal))}</td>
+            <td><strong>${esc(r.Pemenang || "-")}</strong></td>
+          </tr>`).join("")
+        : `<tr><td colspan="3" class="empty">Belum ada hasil kocokan arisan.</td></tr>`;
+
+      // 4. Arisan Admin (Edit & Hapus)
+      $("tbodyArisanAdmin").innerHTML = state.arisan.length
+        ? state.arisan.map((r) => `
+          <tr>
+            <td>${esc(r.ID)}</td>
+            <td>${esc(r.Periode)}</td>
+            <td>${esc(cleanDate(r.Tanggal))}</td>
+            <td><strong>${esc(r.Pemenang || "-")}</strong></td>
+            <td>${esc(cleanDateTime(r.Diperbarui) || "-")}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-sm btn-edit" type="button" onclick="startEditArisan('${esc(r.ID)}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('ARISAN', '${esc(r.ID)}')">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" class="empty">Belum ada data arisan.</td></tr>`;
+
+      // 5. Agenda (dengan Edit & Hapus di Mode Admin)
+      $("tbodyAgenda").innerHTML = state.agenda.length
+        ? state.agenda.map((g) => `
+          <tr>
+            <td><strong>${esc(g.Judul)}</strong></td>
+            <td>${esc(cleanDate(g.Tanggal))}</td>
+            <td>${esc(g.Lokasi || "-")}</td>
+            <td class="wrap-cell">${esc(g.Susunan_Acara || "-")}</td>
+            <td class="wrap-cell">${esc(g.Deskripsi || "-")}</td>
+            <td class="admin-only">${esc(g.ID)}</td>
+            <td class="admin-only">${esc(cleanDateTime(g.Diperbarui) || "-")}</td>
+            <td class="admin-only">
+              <div class="action-group">
+                <button class="btn btn-sm btn-edit" type="button" onclick="startEditAgenda('${esc(g.ID)}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('AGENDA', '${esc(g.ID)}')">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="8" class="empty">Belum ada agenda.</td></tr>`;
+
+      // 6. Presensi (kolom sudah lurus + Edit & Hapus di Mode Admin)
+      $("tbodyPresensi").innerHTML = state.presensi.length
+        ? state.presensi.map((raw) => {
+          const p = normalizePresensiRow(raw);
+          return `
+            <tr>
+              <td>${esc(p.Agenda_ID)}</td>
+              <td><strong>${esc(p.Nama_Anggota || "-")}</strong></td>
+              <td><span class="badge ${p.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${esc(p.Status_Hadir || "-")}</span></td>
+              <td>${esc(p.Waktu || "-")}</td>
+              <td class="admin-only">${esc(p.Diperbarui || "-")}</td>
+              <td class="admin-only">
+                <div class="action-group">
+                  <button class="btn btn-sm btn-edit" type="button" onclick="openEditPresensiModal('${esc(p.ID)}')">Edit</button>
+                  <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('PRESENSI', '${esc(p.ID)}')">Hapus</button>
+                </div>
+              </td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="6" class="empty">Belum ada data presensi.</td></tr>`;
+
+      // 7. Info (dengan Edit & Hapus di Mode Admin)
+      $("tbodyInfo").innerHTML = state.info.length
+        ? state.info.map((f) => `
+          <tr>
+            <td><strong>${esc(f.Judul)}</strong></td>
+            <td>${esc(cleanDate(f.Tanggal))}</td>
+            <td class="wrap-cell">${esc(f.Isi)}</td>
+            <td class="admin-only">${esc(cleanDateTime(f.Diperbarui) || "-")}</td>
+            <td class="admin-only">
+              <div class="action-group">
+                <button class="btn btn-sm btn-edit" type="button" onclick="startEditInfo('${esc(f.ID)}')">Edit</button>
+                <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('INFO', '${esc(f.ID)}')">Hapus</button>
+              </div>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" class="empty">Belum ada pengumuman.</td></tr>`;
+
+      populateSelects();
+      renderRekapBars();
+      updateRaffleStageUI();
+      saveLocal();
+    }
+
+    function openAdminModal() {
+      $("inputPin").value = "";
+      $("adminModal").classList.add("show");
+      $("inputPin").focus();
+    }
+
+    function closeAdminModal() {
+      $("adminModal").classList.remove("show");
+    }
+
+    function toggleAdminAction() {
+      if (state.isAdmin) {
+        state.isAdmin = false;
+        applyAdminUI();
+        renderAll();
+        showToast("Mode Admin dinonaktifkan.");
+      } else {
+        openAdminModal();
+      }
+    }
+
+    $("btnAdminDrawer").addEventListener("click", () => {
+      closeDrawer();
+      toggleAdminAction();
+    });
+    $("quickAdminBtn").addEventListener("click", toggleAdminAction);
+    $("btnCloseModal").addEventListener("click", closeAdminModal);
+    $("adminModal").addEventListener("click", (e) => {
+      if (e.target === $("adminModal")) closeAdminModal();
+    });
+
+    $("formPinAdmin").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("inputPin").value.trim() === APP_CONFIG.ADMIN_PIN) {
+        state.isAdmin = true;
+        closeAdminModal();
+        applyAdminUI();
+        renderAll();
+        showToast("Mode Admin aktif.");
+      } else {
+        showToast("PIN admin salah.");
+      }
+    });
+
+    function gasUrlWithParams(params) {
+      const u = new URL(APP_CONFIG.GAS_URL);
+      Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, String(v)));
+      u.searchParams.set("_ts", Date.now());
+      return u.toString();
+    }
+
+    async function sendToGas(action, sheet, payload = {}) {
+      try {
+        const res = await fetch(APP_CONFIG.GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, sheet, ...payload })
+        });
+        const data = await res.json();
+        setOnlineStatus(true);
+        return Boolean(data && data.ok !== false);
+      } catch (err) {
+        setOnlineStatus(false);
+        return false;
+      }
+    }
+
+    async function syncFromGas(showFeedback = false) {
+      try {
+        const res = await fetch(gasUrlWithParams({ action: "readAll" }), {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          const sheets = data.sheets || {};
+          if (Array.isArray(sheets.ANGGOTA)) state.anggota = sheets.ANGGOTA;
+          if (Array.isArray(sheets.KAS)) state.kas = sheets.KAS;
+          if (Array.isArray(sheets.ARISAN)) state.arisan = sheets.ARISAN;
+          if (Array.isArray(sheets.AGENDA)) state.agenda = sheets.AGENDA;
+          if (Array.isArray(sheets.PRESENSI)) state.presensi = sheets.PRESENSI;
+          if (Array.isArray(sheets.INFO)) state.info = sheets.INFO;
+
+          if (Array.isArray(sheets.CONFIG) && sheets.CONFIG.length) {
+            const cfgMap = {};
+            sheets.CONFIG.forEach((row) => {
+              if (row.Key) cfgMap[String(row.Key).trim()] = row.Value;
+            });
+            if (cfgMap.APP_TITLE) state.appTitle = String(cfgMap.APP_TITLE);
+            if (cfgMap.APP_SUBTITLE) state.appSubtitle = String(cfgMap.APP_SUBTITLE);
+            if (cfgMap.APP_LOGO) state.appLogo = String(cfgMap.APP_LOGO);
+            if (typeof cfgMap.ARISAN_SESSION_OPEN !== "undefined") {
+              state.arisanSessionOpen = String(cfgMap.ARISAN_SESSION_OPEN).toLowerCase() === "true";
+            }
+            if (typeof cfgMap.ARISAN_PERIODE !== "undefined") {
+              state.arisanPeriodeActive = String(cfgMap.ARISAN_PERIODE || "");
+            }
+            applyBranding();
+          }
+
+          setOnlineStatus(true);
+          renderAll();
+          if (showFeedback) showToast("Online: Data tersinkron dengan Google Sheets.");
+          return;
+        }
+        setOnlineStatus(false);
+      } catch (err) {
+        setOnlineStatus(false);
+        if (showFeedback) showToast("Mode Offline: menampilkan data tersimpan.");
+      }
+    }
+
+    function animateWinnerName(winnerName, periodeLabel) {
+      const candidates = getRaffleCandidates();
+      const reelWindow = $("reelWindow");
+      const reelName = $("reelName");
+      const reelSub = $("reelSub");
+
+      state.isRolling = true;
+      updateRaffleStageUI();
+      reelWindow.classList.remove("winner");
+      reelWindow.classList.add("rolling");
+      reelSub.textContent = periodeLabel ? `Mengundi ${periodeLabel}...` : "Sedang mengocok nama...";
+
+      let tick = 0;
+      const interval = setInterval(() => {
+        tick++;
+        const pool = candidates.length ? candidates : [{ Nama: winnerName }];
+        reelName.textContent = pool[tick % pool.length].Nama;
+        if (tick >= 24) {
+          clearInterval(interval);
+          state.isRolling = false;
+          reelWindow.classList.remove("rolling");
+          reelWindow.classList.add("winner");
+          reelName.textContent = `🏆 ${winnerName}`;
+          reelSub.textContent = periodeLabel ? `Pemenang ${periodeLabel}` : "Pemenang Kocokan Arisan";
+          updateRaffleStageUI();
+        }
+      }, 75);
+    }
+
+    async function pollLiveArisan() {
+      if (state.isRolling) return;
+      try {
+        const res = await fetch(gasUrlWithParams({ action: "getArisanState" }), { cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        setOnlineStatus(true);
+        const sessionOpen = Boolean(data.sessionOpen);
+        const periode = String(data.periode || "");
+        const draw = data.latestDraw || null;
+
+        let changed = false;
+        if (sessionOpen !== state.arisanSessionOpen) {
+          state.arisanSessionOpen = sessionOpen;
+          changed = true;
+        }
+        if (periode && periode !== state.arisanPeriodeActive) {
+          state.arisanPeriodeActive = periode;
+          if ($("kocokPeriode") && !state.isAdmin) $("kocokPeriode").value = periode;
+          changed = true;
+        }
+
+        if (draw && draw.Draw_ID && draw.Draw_ID !== state.lastSeenDrawId) {
+          state.lastSeenDrawId = draw.Draw_ID;
+          const exists = state.arisan.some((r) => String(r.ID) === String(draw.Draw_ID));
+          if (!exists && draw.Pemenang) {
+            state.arisan.unshift({
+              ID: draw.Draw_ID,
+              Periode: draw.Periode || periode || "-",
+              Tanggal: draw.Tanggal || todayDate(),
+              Anggota_ID: "",
+              Nama_Anggota: draw.Pemenang,
+              Status_Bayar: "",
+              Pemenang: draw.Pemenang,
+              Diperbarui: nowISO()
+            });
+          }
+          animateWinnerName(draw.Pemenang, draw.Periode || periode);
+          changed = true;
+        }
+
+        if (changed) {
+          renderAll();
+        } else {
+          updateRaffleStageUI();
+        }
+      } catch (err) {
+        setOnlineStatus(false);
+      }
+    }
+
+    $("btnToggleSession").addEventListener("click", async () => {
+      if (!state.isAdmin) return;
+      const nextOpen = !state.arisanSessionOpen;
+      const periodeVal = ($("kocokPeriode").value || state.arisanPeriodeActive || `Putaran ${state.arisan.length + 1}`).trim();
+
+      state.arisanSessionOpen = nextOpen;
+      state.arisanPeriodeActive = periodeVal;
+      $("reelWindow").classList.remove("winner");
+      updateRaffleStageUI();
+      saveLocal();
+
+      const ok = await sendToGas("setArisanSession", APP_CONFIG.SHEETS.ARISAN, {
+        sessionOpen: nextOpen,
+        periode: periodeVal
+      });
+      showToast(
+        nextOpen
+          ? (ok ? "Sesi kocok DIBUKA dan tersinkron." : "Sesi kocok DIBUKA (lokal).")
+          : (ok ? "Sesi kocok DITUTUP." : "Sesi kocok DITUTUP (lokal).")
+      );
+    });
+
+    $("btnKocokSekarang").addEventListener("click", async () => {
+      if (!state.isAdmin || !state.arisanSessionOpen || state.isRolling) return;
+      const candidates = getRaffleCandidates();
+      if (!candidates.length) {
+        showToast("Tidak ada anggota berstatus Aktif untuk dikocok.");
+        return;
+      }
+
+      const winnerObj = candidates[Math.floor(Math.random() * candidates.length)];
+      const periodeVal = ($("kocokPeriode").value || state.arisanPeriodeActive || `Putaran ${state.arisan.length + 1}`).trim();
+      const tanggalVal = todayDate();
+      const drawId = makeId("ARI");
+
+      state.arisanPeriodeActive = periodeVal;
+      state.lastSeenDrawId = drawId;
+
+      const row = {
+        ID: drawId,
+        Periode: periodeVal,
+        Tanggal: tanggalVal,
+        Anggota_ID: winnerObj.ID || "",
+        Nama_Anggota: winnerObj.Nama,
+        Status_Bayar: "",
+        Pemenang: winnerObj.Nama,
+        Diperbarui: nowISO()
+      };
+
+      state.arisan.unshift(row);
+      animateWinnerName(winnerObj.Nama, periodeVal);
+      renderAll();
+
+      await sendToGas("publishDraw", APP_CONFIG.SHEETS.ARISAN, {
+        drawId,
+        periode: periodeVal,
+        tanggal: tanggalVal,
+        pemenang: winnerObj.Nama,
+        row
+      });
+    });
+
+    // --- EDIT & SIMPAN ANGGOTA ---
+    window.startEditAnggota = function (id) {
+      if (!state.isAdmin) return;
+      const item = state.anggota.find((a) => String(a.ID) === String(id));
+      if (!item) return;
+      state.editingAnggotaId = item.ID;
+      $("angNama").value = item.Nama || "";
+      $("angHp").value = item.No_HP || "";
+      $("angAlamat").value = item.Alamat || "";
+      $("angStatus").value = item.Status || "Aktif";
+      $("btnSubmitAnggota").textContent = "Simpan Perubahan Anggota";
+      $("btnCancelEditAnggota").style.display = "inline-flex";
+      $("formAnggota").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    $("btnCancelEditAnggota").addEventListener("click", () => {
+      state.editingAnggotaId = null;
+      $("formAnggota").reset();
+      $("btnSubmitAnggota").textContent = "Simpan Anggota";
+      $("btnCancelEditAnggota").style.display = "none";
+    });
+
+    $("formAnggota").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      if (state.editingAnggotaId) {
+        const targetId = state.editingAnggotaId;
+        const updatedRow = {
+          ID: targetId,
+          Nama: $("angNama").value.trim(),
+          No_HP: $("angHp").value.trim(),
+          Alamat: $("angAlamat").value.trim(),
+          Status: $("angStatus").value,
+          Diperbarui: nowISO()
+        };
+        state.anggota = state.anggota.map((a) => (String(a.ID) === String(targetId) ? updatedRow : a));
+        $("btnCancelEditAnggota").click();
+        renderAll();
+        const ok = await sendToGas("update", APP_CONFIG.SHEETS.ANGGOTA, { data: updatedRow });
+        showToast(ok ? "Perubahan anggota tersimpan." : "Tersimpan lokal (Offline).");
+        return;
+      }
+
+      const row = {
+        ID: makeId("AGT"),
+        Nama: $("angNama").value.trim(),
+        No_HP: $("angHp").value.trim(),
+        Alamat: $("angAlamat").value.trim(),
+        Status: $("angStatus").value,
+        Diperbarui: nowISO()
+      };
+      state.anggota.unshift(row);
+      renderAll();
+      e.target.reset();
+      const ok = await sendToGas("append", APP_CONFIG.SHEETS.ANGGOTA, { data: row });
+      showToast(ok ? "Anggota tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- EDIT & SIMPAN KAS ---
+    window.startEditKas = function (id) {
+      if (!state.isAdmin) return;
+      const item = state.kas.find((k) => String(k.ID) === String(id));
+      if (!item) return;
+      state.editingKasId = item.ID;
+      $("kasTanggal").value = cleanDate(item.Tanggal) || todayDate();
+      $("kasJenis").value = item.Jenis || "MASUK";
+      $("kasKategori").value = item.Kategori || "";
+      $("kasNominal").value = Number(item.Nominal || 0);
+      $("kasKet").value = item.Keterangan || "";
+      $("btnSubmitKas").textContent = "Simpan Perubahan Kas";
+      $("btnCancelEditKas").style.display = "inline-flex";
+      $("formKas").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    $("btnCancelEditKas").addEventListener("click", () => {
+      state.editingKasId = null;
+      $("formKas").reset();
+      setDefaultDates();
+      $("btnSubmitKas").textContent = "Simpan Transaksi Kas";
+      $("btnCancelEditKas").style.display = "none";
+    });
+
+    $("formKas").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      if (state.editingKasId) {
+        const targetId = state.editingKasId;
+        const updatedRow = {
+          ID: targetId,
+          Tanggal: $("kasTanggal").value,
+          Jenis: $("kasJenis").value,
+          Kategori: $("kasKategori").value.trim(),
+          Nominal: Number($("kasNominal").value || 0),
+          Keterangan: $("kasKet").value.trim(),
+          Diperbarui: nowISO()
+        };
+        state.kas = state.kas.map((k) => (String(k.ID) === String(targetId) ? updatedRow : k));
+        $("btnCancelEditKas").click();
+        renderAll();
+        const ok = await sendToGas("update", APP_CONFIG.SHEETS.KAS, { data: updatedRow });
+        showToast(ok ? "Perubahan kas tersimpan." : "Tersimpan lokal (Offline).");
+        return;
+      }
+
+      const row = {
+        ID: makeId("KAS"),
+        Tanggal: $("kasTanggal").value,
+        Jenis: $("kasJenis").value,
+        Kategori: $("kasKategori").value.trim(),
+        Nominal: Number($("kasNominal").value || 0),
+        Keterangan: $("kasKet").value.trim(),
+        Diperbarui: nowISO()
+      };
+      state.kas.unshift(row);
+      renderAll();
+      e.target.reset();
+      setDefaultDates();
+      const ok = await sendToGas("append", APP_CONFIG.SHEETS.KAS, { data: row });
+      showToast(ok ? "Transaksi kas tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- EDIT & SIMPAN ARISAN ---
+    window.startEditArisan = function (id) {
+      if (!state.isAdmin) return;
+      const item = state.arisan.find((r) => String(r.ID) === String(id));
+      if (!item) return;
+      state.editingArisanId = item.ID;
+      $("ariPeriode").value = item.Periode || "";
+      $("ariTanggal").value = cleanDate(item.Tanggal) || todayDate();
+      $("ariPemenang").value = item.Pemenang || "";
+      $("btnSubmitArisan").textContent = "Simpan Perubahan Arisan";
+      $("btnCancelEditArisan").style.display = "inline-flex";
+      $("formArisan").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    $("btnCancelEditArisan").addEventListener("click", () => {
+      state.editingArisanId = null;
+      $("formArisan").reset();
+      $("ariTanggal").value = todayDate();
+      $("btnSubmitArisan").textContent = "Simpan Data Arisan";
+      $("btnCancelEditArisan").style.display = "none";
+    });
+
+    $("formArisan").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const pemenangVal = $("ariPemenang").value.trim() || "-";
+
+      if (state.editingArisanId) {
+        const targetId = state.editingArisanId;
+        const existingItem = state.arisan.find((r) => String(r.ID) === String(targetId)) || {};
+        const updatedRow = {
+          ID: targetId,
+          Periode: $("ariPeriode").value.trim(),
+          Tanggal: $("ariTanggal").value,
+          Anggota_ID: existingItem.Anggota_ID || "",
+          Nama_Anggota: pemenangVal,
+          Status_Bayar: existingItem.Status_Bayar || "",
+          Pemenang: pemenangVal,
+          Diperbarui: nowISO()
+        };
+
+        state.arisan = state.arisan.map((r) => (String(r.ID) === String(targetId) ? updatedRow : r));
+        $("btnCancelEditArisan").click();
+        renderAll();
+        const ok = await sendToGas("update", APP_CONFIG.SHEETS.ARISAN, { data: updatedRow });
+        showToast(ok ? "Perubahan arisan tersimpan." : "Tersimpan lokal (Offline).");
+        return;
+      }
+
+      const row = {
+        ID: makeId("ARI"),
+        Periode: $("ariPeriode").value.trim(),
+        Tanggal: $("ariTanggal").value,
+        Anggota_ID: "",
+        Nama_Anggota: pemenangVal,
+        Status_Bayar: "",
+        Pemenang: pemenangVal,
+        Diperbarui: nowISO()
+      };
+      state.arisan.unshift(row);
+      renderAll();
+      e.target.reset();
+      setDefaultDates();
+      const ok = await sendToGas("append", APP_CONFIG.SHEETS.ARISAN, { data: row });
+      showToast(ok ? "Data arisan tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- EDIT & SIMPAN AGENDA ---
+    window.startEditAgenda = function (id) {
+      if (!state.isAdmin) return;
+      const item = state.agenda.find((g) => String(g.ID) === String(id));
+      if (!item) return;
+      state.editingAgendaId = item.ID;
+      $("agJudul").value = item.Judul || "";
+      $("agTanggal").value = cleanDate(item.Tanggal) || todayDate();
+      $("agLokasi").value = item.Lokasi || "";
+      $("agSusunan").value = item.Susunan_Acara || "";
+      $("agDeskripsi").value = item.Deskripsi || "";
+      $("btnSubmitAgenda").textContent = "Simpan Perubahan Agenda";
+      $("btnCancelEditAgenda").style.display = "inline-flex";
+      $("formAgenda").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    $("btnCancelEditAgenda").addEventListener("click", () => {
+      state.editingAgendaId = null;
+      $("formAgenda").reset();
+      setDefaultDates();
+      $("btnSubmitAgenda").textContent = "Simpan Agenda";
+      $("btnCancelEditAgenda").style.display = "none";
+    });
+
+    $("formAgenda").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      if (state.editingAgendaId) {
+        const targetId = state.editingAgendaId;
+        const updatedRow = {
+          ID: targetId,
+          Judul: $("agJudul").value.trim(),
+          Tanggal: $("agTanggal").value,
+          Lokasi: $("agLokasi").value.trim(),
+          Susunan_Acara: $("agSusunan").value.trim(),
+          Deskripsi: $("agDeskripsi").value.trim(),
+          Diperbarui: nowISO()
+        };
+        state.agenda = state.agenda.map((g) => (String(g.ID) === String(targetId) ? updatedRow : g));
+        $("btnCancelEditAgenda").click();
+        renderAll();
+        const ok = await sendToGas("update", APP_CONFIG.SHEETS.AGENDA, { data: updatedRow });
+        showToast(ok ? "Perubahan agenda tersimpan." : "Tersimpan lokal (Offline).");
+        return;
+      }
+
+      const row = {
+        ID: makeId("AGD"),
+        Judul: $("agJudul").value.trim(),
+        Tanggal: $("agTanggal").value,
+        Lokasi: $("agLokasi").value.trim(),
+        Susunan_Acara: $("agSusunan").value.trim(),
+        Deskripsi: $("agDeskripsi").value.trim(),
+        Diperbarui: nowISO()
+      };
+      state.agenda.unshift(row);
+      renderAll();
+      e.target.reset();
+      setDefaultDates();
+      const ok = await sendToGas("append", APP_CONFIG.SHEETS.AGENDA, { data: row });
+      showToast(ok ? "Agenda & susunan acara tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- PRESENSI BATCH & EDIT SATUAN ---
+    $("prAgenda").addEventListener("change", renderPresensiChecklist);
+
+    $("btnCheckAllHadir").addEventListener("click", () => {
+      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Hadir"]').forEach((r) => {
+        r.checked = true;
+        const id = r.name.replace("presensi_", "");
+        onTogglePresensiRow(id);
+      });
+    });
+
+    $("btnCheckAllAbsen").addEventListener("click", () => {
+      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Tidak Hadir"]').forEach((r) => {
+        r.checked = true;
+        const id = r.name.replace("presensi_", "");
+        onTogglePresensiRow(id);
+      });
+    });
+
+    $("btnSimpanPresensiBatch").addEventListener("click", async () => {
+      if (!state.isAdmin) return;
+      const agendaId = $("prAgenda").value;
+      if (!agendaId) {
+        showToast("Pilih agenda terlebih dahulu.");
+        return;
+      }
+
+      const rows = Array.from(document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]"));
+      if (!rows.length) return;
+
+      const waktuStr = nowISO();
+      const batchRows = [];
+
+      rows.forEach((tr) => {
+        const angId = tr.dataset.anggotaId;
+        const angNama = tr.dataset.anggotaNama;
+        const checked = document.querySelector(`input[name="presensi_${angId}"]:checked`);
+        const statusHadir = checked ? checked.value : "Hadir";
+
+        const existingIdx = state.presensi.findIndex(
+          (p) => String(p.Agenda_ID) === String(agendaId) && String(p.Anggota_ID) === String(angId)
+        );
+
+        const item = {
+          ID: existingIdx >= 0 ? state.presensi[existingIdx].ID : makeId("PRS"),
+          Agenda_ID: agendaId,
+          Anggota_ID: angId,
+          Nama_Anggota: angNama,
+          Status_Hadir: statusHadir,
+          Waktu: waktuStr,
+          Diperbarui: waktuStr
+        };
+
+        if (existingIdx >= 0) {
+          state.presensi[existingIdx] = item;
+        } else {
+          state.presensi.unshift(item);
+        }
+        batchRows.push(item);
+      });
+
+      renderAll();
+      const ok = await sendToGas("savePresensiBatch", APP_CONFIG.SHEETS.PRESENSI, {
+        agendaId,
+        rows: batchRows
+      });
+      showToast(ok ? "Presensi agenda tersimpan ke spreadsheet." : "Presensi tersimpan lokal (Offline).");
+    });
+
+    window.openEditPresensiModal = function (id) {
+      if (!state.isAdmin) return;
+      const raw = state.presensi.find((p) => String(p.ID) === String(id));
+      if (!raw) return;
+      const item = normalizePresensiRow(raw);
+      $("editPresensiId").value = item.ID;
+      $("editPresensiInfo").textContent = `${item.Agenda_ID} — ${item.Nama_Anggota}`;
+      $("editPresensiStatus").value = item.Status_Hadir === "Tidak Hadir" ? "Tidak Hadir" : "Hadir";
+      $("editPresensiWaktu").value = item.Waktu && item.Waktu !== "-" ? item.Waktu : nowISO();
+      $("editPresensiModal").classList.add("show");
+    };
+
+    $("btnClosePresensiModal").addEventListener("click", () => {
+      $("editPresensiModal").classList.remove("show");
+    });
+
+    $("editPresensiModal").addEventListener("click", (e) => {
+      if (e.target === $("editPresensiModal")) $("editPresensiModal").classList.remove("show");
+    });
+
+    $("formEditPresensi").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      const targetId = $("editPresensiId").value;
+      const raw = state.presensi.find((p) => String(p.ID) === String(targetId));
+      if (!raw) return;
+
+      const norm = normalizePresensiRow(raw);
+      const updatedRow = {
+        ID: norm.ID,
+        Agenda_ID: norm.Agenda_ID,
+        Anggota_ID: norm.Anggota_ID || "",
+        Nama_Anggota: norm.Nama_Anggota,
+        Status_Hadir: $("editPresensiStatus").value,
+        Waktu: $("editPresensiWaktu").value.trim() || nowISO(),
+        Diperbarui: nowISO()
+      };
+
+      state.presensi = state.presensi.map((p) => (String(p.ID) === String(targetId) ? updatedRow : p));
+      $("editPresensiModal").classList.remove("show");
+      renderAll();
+
+      const ok = await sendToGas("update", APP_CONFIG.SHEETS.PRESENSI, { data: updatedRow });
+      showToast(ok ? "Perubahan presensi tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- EDIT & SIMPAN INFO ---
+    window.startEditInfo = function (id) {
+      if (!state.isAdmin) return;
+      const item = state.info.find((f) => String(f.ID) === String(id));
+      if (!item) return;
+      state.editingInfoId = item.ID;
+      $("infoJudul").value = item.Judul || "";
+      $("infoTanggal").value = cleanDate(item.Tanggal) || todayDate();
+      $("infoIsi").value = item.Isi || "";
+      $("btnSubmitInfo").textContent = "Simpan Perubahan Info";
+      $("btnCancelEditInfo").style.display = "inline-flex";
+      $("formInfo").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    $("btnCancelEditInfo").addEventListener("click", () => {
+      state.editingInfoId = null;
+      $("formInfo").reset();
+      setDefaultDates();
+      $("btnSubmitInfo").textContent = "Simpan Info";
+      $("btnCancelEditInfo").style.display = "none";
+    });
+
+    $("formInfo").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      if (state.editingInfoId) {
+        const targetId = state.editingInfoId;
+        const updatedRow = {
+          ID: targetId,
+          Judul: $("infoJudul").value.trim(),
+          Tanggal: $("infoTanggal").value,
+          Isi: $("infoIsi").value.trim(),
+          Diperbarui: nowISO()
+        };
+        state.info = state.info.map((f) => (String(f.ID) === String(targetId) ? updatedRow : f));
+        $("btnCancelEditInfo").click();
+        renderAll();
+        const ok = await sendToGas("update", APP_CONFIG.SHEETS.INFO, { data: updatedRow });
+        showToast(ok ? "Perubahan info tersimpan." : "Tersimpan lokal (Offline).");
+        return;
+      }
+
+      const row = {
+        ID: makeId("INF"),
+        Judul: $("infoJudul").value.trim(),
+        Tanggal: $("infoTanggal").value,
+        Isi: $("infoIsi").value.trim(),
+        Diperbarui: nowISO()
+      };
+      state.info.unshift(row);
+      renderAll();
+      e.target.reset();
+      setDefaultDates();
+      const ok = await sendToGas("append", APP_CONFIG.SHEETS.INFO, { data: row });
+      showToast(ok ? "Info tersimpan." : "Tersimpan lokal (Offline).");
+    });
+
+    // --- PENGATURAN LOGO & NAMA ---
+    $("cfgLogoFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.pendingLogoDataUrl = String(reader.result || "");
+        $("cfgLogoPreview").src = state.pendingLogoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("btnResetLogoDefault").addEventListener("click", () => {
+      state.pendingLogoDataUrl = "";
+      state.appLogo = APP_CONFIG.DEFAULT_LOGO;
+      $("cfgLogoFile").value = "";
+      applyBranding();
+      saveLocal();
+      showToast("Logo dikembalikan ke logo default FOKSA.");
+    });
+
+    $("formPengaturan").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+      state.appTitle = $("cfgTitle").value.trim() || APP_CONFIG.DEFAULT_TITLE;
+      state.appSubtitle = $("cfgSubtitle").value.trim() || APP_CONFIG.DEFAULT_SUBTITLE;
+      if (state.pendingLogoDataUrl) {
+        state.appLogo = state.pendingLogoDataUrl;
+        state.pendingLogoDataUrl = "";
+      }
+      applyBranding();
+      saveLocal();
+      const ok = await sendToGas("saveConfig", APP_CONFIG.SHEETS.CONFIG, {
+        config: {
+          APP_TITLE: state.appTitle,
+          APP_SUBTITLE: state.appSubtitle,
+          APP_LOGO: state.appLogo
+        }
+      });
+      showToast(ok ? "Pengaturan aplikasi tersimpan." : "Pengaturan tersimpan di perangkat ini.");
+    });
+
+    // --- HAPUS BARIS SEMUA TABEL ---
+    window.deleteRow = async function (sheetName, id) {
+      if (!state.isAdmin) return;
+      if (!confirm(`Yakin ingin menghapus data (${id}) ini?`)) return;
+
+      const mapKey = {
+        ANGGOTA: "anggota",
+        KAS: "kas",
+        ARISAN: "arisan",
+        AGENDA: "agenda",
+        PRESENSI: "presensi",
+        INFO: "info"
+      }[sheetName];
+      if (!mapKey) return;
+
+      state[mapKey] = state[mapKey].filter((item) => String(item.ID) !== String(id));
+      renderAll();
+      const ok = await sendToGas("delete", sheetName, { id });
+      showToast(ok ? "Data berhasil dihapus." : "Dihapus lokal (Offline).");
+    };
+
+    $("searchAnggota").addEventListener("input", renderAll);
+    $("filterKasJenis").addEventListener("change", renderAll);
+    $("btnSync").addEventListener("click", () => syncFromGas(true));
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      $("installBanner").style.display = "flex";
+    });
+
+    $("btnInstallApp").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        $("installBanner").style.display = "none";
+      } else {
+        showToast("Buka menu browser (⋮) lalu pilih 'Tambahkan ke Layar Utama'.");
+      }
+    });
+
+    $("btnDismissInstall").addEventListener("click", () => {
+      $("installBanner").style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    loadLocal();
+    applyBranding();
+    setDefaultDates();
+    applyAdminUI();
+    renderAll();
+    syncFromGas(false);
+    setInterval(pollLiveArisan, 2500);
+  </script>
+</body>
+</html>
