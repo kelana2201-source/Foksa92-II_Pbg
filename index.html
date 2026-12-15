@@ -352,44 +352,75 @@
     }
     .install-info img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #fff; }
 
-    /* 4 KARTU STATISTIK BERWARNA */
+    /* 4 KARTU STATISTIK BERWARNA (2 KOLOM DI HP AGAR RINGKAS) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
     @media (min-width: 640px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
     }
 
     .kpi-card {
       position: relative;
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
       color: #ffffff;
       overflow: hidden;
-      min-height: 114px;
+      min-height: 82px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) {
+      .kpi-card {
+        border-radius: var(--radius-lg);
+        padding: 20px 22px;
+        min-height: 114px;
+      }
     }
     .kpi-card.c-maroon { background: linear-gradient(135deg, #7f1d1d, #991b1b); }
     .kpi-card.c-navy { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
     .kpi-card.c-gold { background: linear-gradient(135deg, #b45309, #d97706); }
     .kpi-card.c-purple { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
 
-    .kpi-label { font-size: 0.86rem; font-weight: 600; opacity: 0.92; }
-    .kpi-num { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 8px; }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0.92;
+      line-height: 1.25;
+      padding-right: 24px;
+    }
+    @media (min-width: 640px) {
+      .kpi-label { font-size: 0.86rem; padding-right: 0; }
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+    @media (min-width: 640px) {
+      .kpi-num { font-size: 1.9rem; margin-top: 8px; }
+    }
+
     .kpi-watermark {
       position: absolute;
-      right: 16px;
-      bottom: 10px;
-      font-size: 3rem;
+      right: 10px;
+      bottom: 6px;
+      font-size: 1.85rem;
       opacity: 0.16;
       pointer-events: none;
       user-select: none;
+      line-height: 1;
+    }
+    @media (min-width: 640px) {
+      .kpi-watermark { right: 16px; bottom: 10px; font-size: 3rem; }
     }
 
     /* PANEL BOX */
@@ -2625,31 +2656,44 @@
     }
 
     function populateSelects(skipChecklist = false) {
+      const activeEl = document.activeElement;
       const agendaOptionsHtml = state.agenda.length
         ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`).join("")
         : `<option value="">Belum ada agenda</option>`;
 
-      const prevAgenda = $("prAgenda").value;
-      $("prAgenda").innerHTML = agendaOptionsHtml;
-      if (prevAgenda && state.agenda.some((g) => String(g.ID) === String(prevAgenda))) {
-        $("prAgenda").value = prevAgenda;
+      const prAgendaEl = $("prAgenda");
+      if (prAgendaEl && activeEl !== prAgendaEl) {
+        const prevAgenda = prAgendaEl.value;
+        prAgendaEl.innerHTML = agendaOptionsHtml;
+        if (prevAgenda && state.agenda.some((g) => String(g.ID) === String(prevAgenda))) {
+          prAgendaEl.value = prevAgenda;
+        }
       }
 
-      const prevSelfAgenda = $("selfAgendaSelect").value;
-      $("selfAgendaSelect").innerHTML = agendaOptionsHtml;
-      if (prevSelfAgenda && state.agenda.some((g) => String(g.ID) === String(prevSelfAgenda))) {
-        $("selfAgendaSelect").value = prevSelfAgenda;
+      const selfAgendaEl = $("selfAgendaSelect");
+      if (selfAgendaEl && activeEl !== selfAgendaEl) {
+        const prevSelfAgenda = selfAgendaEl.value;
+        selfAgendaEl.innerHTML = agendaOptionsHtml;
+        if (prevSelfAgenda && state.agenda.some((g) => String(g.ID) === String(prevSelfAgenda))) {
+          selfAgendaEl.value = prevSelfAgenda;
+        }
       }
 
-      const prevSelfAnggota = $("selfAnggotaSelect").value;
-      $("selfAnggotaSelect").innerHTML = `<option value="">-- Pilih Nama Anggota --</option>` +
-        state.anggota.map((a) => `<option value="${esc(a.ID)}">${esc(a.Nama)} (${esc(a.Status || "Aktif")})</option>`).join("");
-      if (prevSelfAnggota && state.anggota.some((a) => String(a.ID) === String(prevSelfAnggota))) {
-        $("selfAnggotaSelect").value = prevSelfAnggota;
+      const selfAnggotaEl = $("selfAnggotaSelect");
+      if (selfAnggotaEl && activeEl !== selfAnggotaEl) {
+        const prevSelfAnggota = selfAnggotaEl.value;
+        const sortedAng = [...state.anggota].sort((a, b) =>
+          String(a.Nama || "").localeCompare(String(b.Nama || ""), "id", { sensitivity: "base" })
+        );
+        selfAnggotaEl.innerHTML = `<option value="">-- Pilih Nama Anggota --</option>` +
+          sortedAng.map((a) => `<option value="${esc(a.ID)}">${esc(a.Nama)} (${esc(a.Status || "Aktif")})</option>`).join("");
+        if (prevSelfAnggota && state.anggota.some((a) => String(a.ID) === String(prevSelfAnggota))) {
+          selfAnggotaEl.value = prevSelfAnggota;
+        }
       }
 
       const agendaFilterSelect = $("filterAgendaPresensi");
-      if (agendaFilterSelect) {
+      if (agendaFilterSelect && activeEl !== agendaFilterSelect) {
         const prevAgdFilter = agendaFilterSelect.value;
         agendaFilterSelect.innerHTML = `<option value="">Semua Agenda</option>` +
           state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)}</option>`).join("");
