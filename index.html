@@ -766,68 +766,62 @@
       padding: 12px;
     }
 
-    /* GALERI DOKUMENTASI */
+    /* GALERI DOKUMENTASI ALA GALERI HP */
     .gallery-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
     }
-    @media (min-width: 600px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; }
     }
     @media (min-width: 960px) {
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 8px; }
     }
-    .gallery-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    .gallery-img-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #f1f5f9;
+    .gallery-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #0f172a;
       overflow: hidden;
       cursor: pointer;
+      border-radius: 6px;
     }
-    .gallery-img-wrap img {
+    .gallery-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.2s ease;
     }
-    .gallery-img-wrap:hover img {
-      transform: scale(1.03);
+    .gallery-tile:hover img {
+      transform: scale(1.04);
     }
-    .gallery-card-body {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-    .gallery-caption {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--maroon-deep);
-    }
-    .gallery-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .gallery-foot {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
+    .gallery-del-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(185, 28, 28, 0.9);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    body.is-admin .gallery-del-btn {
+      display: inline-flex !important;
     }
 
     /* FORM & BUTTONS */
@@ -842,7 +836,7 @@
     .section-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--maroon-deep); }
     .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--maroon-dark); margin: 22px 0 10px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .toolbar input, .toolbar select { width: auto; min-width: 145px; }
+    .toolbar input, .toolbar select { width: auto; min-width: 140px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -954,6 +948,7 @@
     .table-wrap { overflow-x: auto; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
     table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
     th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    tbody tr:hover { background: var(--surface-2); }
     td.wrap-cell { white-space: pre-line; min-width: 210px; max-width: 360px; }
     th { background: #fdf2f4; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--maroon-dark); }
     tr:last-child td { border-bottom: none; }
@@ -984,8 +979,8 @@
       border-radius: var(--radius-md);
     }
     .photo-preview-box img {
-      width: 96px;
-      height: 72px;
+      width: 84px;
+      height: 84px;
       border-radius: 8px;
       object-fit: cover;
       background: #e2e8f0;
@@ -1301,13 +1296,11 @@
           <div class="reel-sub" id="reelSub">Admin membuka sesi kocok untuk memulai undian</div>
         </div>
 
-        <!-- TOMBOL KOCOK & ULANG: MUNCUL UNTUK UMUM SAAT SESI DIBUKA -->
         <div class="raffle-controls" id="rafflePublicControls" style="display: none;">
           <button class="btn btn-gold" id="btnKocokUmum" type="button">Kocok</button>
           <button class="btn" id="btnUlangUmum" type="button" disabled>Ulang</button>
         </div>
 
-        <!-- KONTROL ADMIN: PERIODE, KOCOK, ULANG, DAN SIMPAN -->
         <div class="raffle-controls admin-only" style="margin-top: 8px;">
           <input id="kocokPeriode" placeholder="Periode (cth: Putaran 1 - 2026)" />
           <button class="btn btn-gold" id="btnKocokSekarang" type="button" disabled>Kocok</button>
@@ -1437,24 +1430,6 @@
       <div class="section-header">
         <h2>Presensi & Daftar Hadir</h2>
         <div class="toolbar">
-          <input type="search" id="searchPresensi" placeholder="Cari pertemuan ke-1 / nama..." />
-          <select id="filterBulanPresensi" title="Filter bulan pertemuan">
-            <option value="">Semua Bulan</option>
-            <option value="01">Januari</option>
-            <option value="02">Februari</option>
-            <option value="03">Maret</option>
-            <option value="04">April</option>
-            <option value="05">Mei</option>
-            <option value="06">Juni</option>
-            <option value="07">Juli</option>
-            <option value="08">Agustus</option>
-            <option value="09">September</option>
-            <option value="10">Oktober</option>
-            <option value="11">November</option>
-            <option value="12">Desember</option>
-          </select>
-          <input type="date" id="filterTanggalPresensi" title="Filter tanggal pertemuan" />
-          <button class="btn btn-sm" type="button" id="btnResetFilterPresensi">Reset</button>
           <button class="btn btn-sm btn-danger admin-only" type="button" id="btnHapusSemuaPresensi">Hapus Semua Presensi</button>
         </div>
       </div>
@@ -1558,15 +1533,55 @@
         </div>
       </div>
 
-      <div class="section-sub">Daftar Hadir Resmi (Terverifikasi)</div>
+      <!-- DAFTAR HADIR RESMI RAPI & MODERN DENGAN FILTER + URUTAN -->
+      <div class="section-header" style="margin-top: 22px;">
+        <div>
+          <h3 style="font-size: 1rem; color: var(--maroon-deep);">Daftar Hadir Resmi (Terverifikasi)</h3>
+          <div id="presensiSummaryChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="searchPresensi" placeholder="Cari nama / agenda..." />
+          <select id="filterAgendaPresensi" title="Filter agenda pertemuan">
+            <option value="">Semua Agenda</option>
+          </select>
+          <select id="filterStatusPresensi" title="Filter status hadir">
+            <option value="">Semua Status</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <select id="filterBulanPresensi" title="Filter bulan pertemuan">
+            <option value="">Semua Bulan</option>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+          <input type="date" id="filterTanggalPresensi" title="Filter tanggal pertemuan" />
+          <select id="sortPresensi" title="Urutkan daftar hadir">
+            <option value="nama_asc">Urut: Nama (A–Z)</option>
+            <option value="nama_desc">Urut: Nama (Z–A)</option>
+            <option value="waktu_desc">Urut: Waktu Terbaru</option>
+            <option value="waktu_asc">Urut: Waktu Terlama</option>
+          </select>
+          <button class="btn btn-sm" type="button" id="btnResetFilterPresensi">Reset</button>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Tanggal Pertemuan</th>
-              <th>Agenda / Pertemuan</th>
               <th>Nama Anggota</th>
               <th>Status Hadir</th>
+              <th>Agenda & Tanggal</th>
               <th>Waktu Catat</th>
               <th class="admin-only">Diperbarui</th>
               <th class="admin-only">Aksi</th>
@@ -1617,8 +1632,8 @@
 
       <form class="panel-box form-grid admin-only" id="formGaleri">
         <div class="field">
-          <label for="galJudul">Judul / Keterangan Foto</label>
-          <input id="galJudul" required placeholder="Contoh: Dokumentasi Pertemuan Ke-1" />
+          <label for="galJudul">Judul / Keterangan Foto (Opsional)</label>
+          <input id="galJudul" placeholder="Kosongkan jika tidak perlu judul" />
         </div>
         <div class="field">
           <label for="galTanggal">Tanggal Kegiatan</label>
@@ -1633,7 +1648,7 @@
             <img id="galPreviewImg" src="./logo-foksa.png" alt="Preview Dokumentasi" />
             <div style="font-size: 0.82rem; color: var(--muted);">
               <strong style="color: var(--text); display: block; margin-bottom: 2px;">Preview Foto Dokumentasi</strong>
-              Pilih file gambar dari HP/PC; ukuran gambar akan disesuaikan otomatis agar ringan.
+              Pilih foto dari HP/PC; judul bersifat opsional dan ukuran foto dikompres otomatis.
             </div>
           </div>
         </div>
@@ -1899,6 +1914,25 @@
       return s;
     }
 
+    function formatTanggalIndo(isoDate) {
+      const clean = cleanDate(isoDate);
+      const m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return clean || "-";
+      const bln = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+      const idx = Math.max(0, Math.min(11, Number(m[2]) - 1));
+      return `${Number(m[3])} ${bln[idx]} ${m[1]}`;
+    }
+
+    function formatJamSingkat(dtStr) {
+      const clean = cleanDateTime(dtStr);
+      if (!clean || clean === "-") return "-";
+      const parts = clean.split(" ");
+      if (parts.length < 2) return clean;
+      const tgl = formatTanggalIndo(parts[0]).replace(/ \d{4}$/, "");
+      const jam = parts[1].slice(0, 5);
+      return `${tgl}, ${jam}`;
+    }
+
     function normalizePresensiRow(raw) {
       const r = { ...raw };
       const statusStr = String(r.Status_Hadir || "").trim();
@@ -2094,7 +2128,6 @@
       }
     }
 
-    // --- LAYAR KUNCI PIN BUKA APLIKASI ---
     $("formAppLock").addEventListener("submit", (e) => {
       e.preventDefault();
       const entered = ($("inputAppLockPin").value || "").trim();
@@ -2144,6 +2177,7 @@
       $("topbarPageTitle").textContent = targetBtn.dataset.label || "Dashboard";
       closeDrawer();
       if (viewName === "arisan") pollLiveArisan();
+      if (viewName === "presensi") syncFromGas(false);
     };
 
     $("btnMenuToggle").addEventListener("click", openDrawer);
@@ -2170,7 +2204,7 @@
 
     function updateNextMeetingUI() {
       $("nextMeetingDateDisplay").textContent = state.nextMeetingDate
-        ? cleanDate(state.nextMeetingDate)
+        ? formatTanggalIndo(state.nextMeetingDate)
         : "Belum dijadwalkan";
       $("nextMeetingPlaceDisplay").textContent = state.nextMeetingPlace
         ? state.nextMeetingPlace
@@ -2359,7 +2393,7 @@
                 </div>
                 <div>
                   <div class="agenda-meta-label">Tanggal</div>
-                  <div class="agenda-meta-val">${esc(cleanDate(g.Tanggal) || "-")}</div>
+                  <div class="agenda-meta-val">${esc(formatTanggalIndo(g.Tanggal) || "-")}</div>
                 </div>
                 <div>
                   <div class="agenda-meta-label">Lokasi</div>
@@ -2413,7 +2447,7 @@
             <div>
               <div class="notulen-title">${esc(n.Judul || "-")}</div>
               <div class="notulen-sub">
-                Tanggal: <strong>${esc(cleanDate(n.Tanggal) || "-")}</strong>
+                Tanggal: <strong>${esc(formatTanggalIndo(n.Tanggal) || "-")}</strong>
                 ${n.Pencatat ? ` • Notulis/Pimpinan: <strong>${esc(n.Pencatat)}</strong>` : ""}
               </div>
             </div>
@@ -2430,9 +2464,11 @@
     window.openLightbox = function (id) {
       const item = state.galeri.find((g) => String(g.ID) === String(id));
       if (!item) return;
+      const tglStr = cleanDate(item.Tanggal) || "-";
+      const judulStr = String(item.Judul || "").trim() || "Dokumentasi";
       $("lightboxImg").src = item.Foto || state.appLogo || APP_CONFIG.DEFAULT_LOGO;
-      $("lightboxTitle").textContent = item.Judul || "Dokumentasi";
-      $("lightboxDate").textContent = "Tanggal: " + (cleanDate(item.Tanggal) || "-");
+      $("lightboxTitle").textContent = judulStr;
+      $("lightboxDate").textContent = tglStr !== "-" ? "Tanggal: " + formatTanggalIndo(tglStr) : "";
       $("lightboxModal").classList.add("show");
     };
 
@@ -2448,25 +2484,26 @@
       if (!container) return;
 
       if (!state.galeri.length) {
-        container.innerHTML = `<div class="panel-box empty" style="grid-column: 1 / -1;">Belum ada foto dokumentasi di galeri.</div>`;
+        container.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">Belum ada foto di galeri.</div>`;
         return;
       }
 
-      container.innerHTML = state.galeri.map((item) => `
-        <div class="gallery-card">
-          <div class="gallery-img-wrap" onclick="openLightbox('${esc(item.ID)}')" title="Klik untuk memperbesar foto">
-            <img src="${esc(item.Foto || state.appLogo || APP_CONFIG.DEFAULT_LOGO)}" alt="${esc(item.Judul || "Dokumentasi")}" />
+      container.innerHTML = state.galeri.map((item) => {
+        const judulStr = String(item.Judul || "").trim() || "Dokumentasi";
+        const fotoSrc = esc(item.Foto || state.appLogo || APP_CONFIG.DEFAULT_LOGO);
+
+        return `
+          <div class="gallery-tile" onclick="openLightbox('${esc(item.ID)}')" title="${esc(judulStr)}">
+            <button
+              class="gallery-del-btn"
+              type="button"
+              title="Hapus foto"
+              onclick="event.stopPropagation(); deleteRow('GALERI', '${esc(item.ID)}')"
+            >✕</button>
+            <img src="${fotoSrc}" alt="${esc(judulStr)}" loading="lazy" />
           </div>
-          <div class="gallery-card-body">
-            <div class="gallery-caption">${esc(item.Judul || "-")}</div>
-            <div class="gallery-meta">Tanggal: ${esc(cleanDate(item.Tanggal) || "-")}</div>
-            <div class="gallery-foot">
-              <button class="btn btn-sm" type="button" onclick="openLightbox('${esc(item.ID)}')">Perbesar</button>
-              <button class="btn btn-sm btn-danger admin-only" type="button" onclick="deleteRow('GALERI', '${esc(item.ID)}')">Hapus</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function syncTanggalFromSelectedAgenda() {
@@ -2479,7 +2516,7 @@
 
     function populateSelects() {
       const agendaOptionsHtml = state.agenda.length
-        ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(cleanDate(g.Tanggal))})</option>`).join("")
+        ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`).join("")
         : `<option value="">Belum ada agenda</option>`;
 
       const prevAgenda = $("prAgenda").value;
@@ -2501,8 +2538,27 @@
         $("selfAnggotaSelect").value = prevSelfAnggota;
       }
 
+      const agendaFilterSelect = $("filterAgendaPresensi");
+      if (agendaFilterSelect) {
+        const prevAgdFilter = agendaFilterSelect.value;
+        agendaFilterSelect.innerHTML = `<option value="">Semua Agenda</option>` +
+          state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)}</option>`).join("");
+        if (prevAgdFilter && state.agenda.some((g) => String(g.ID) === String(prevAgdFilter))) {
+          agendaFilterSelect.value = prevAgdFilter;
+        }
+      }
+
       syncTanggalFromSelectedAgenda();
       renderPresensiChecklist();
+    }
+
+    function getPendingKonfirmasiList() {
+      const rawList = Array.isArray(state.konfirmasiHadir) ? state.konfirmasiHadir : [];
+      return rawList.filter((item) => {
+        if (!item || (!item.Nama_Anggota && !item.Anggota_ID)) return false;
+        const v = String(item.Verified ?? "Belum").trim().toLowerCase();
+        return v !== "ya" && v !== "verified" && v !== "true" && v !== "sudah";
+      });
     }
 
     function renderPresensiChecklist() {
@@ -2510,13 +2566,14 @@
       if (!tbody) return;
 
       const agendaId = $("prAgenda")?.value || "";
+      const pendingList = getPendingKonfirmasiList();
       if (!state.anggota.length) {
         tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada data anggota.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = state.anggota.map((a) => {
-        const pendingSelf = state.konfirmasiHadir.find(
+        const pendingSelf = pendingList.find(
           (k) => String(k.Agenda_ID) === String(agendaId) && (String(k.Anggota_ID) === String(a.ID) || String(k.Nama_Anggota) === String(a.Nama))
         );
         const existing = state.presensi.find(
@@ -2553,7 +2610,6 @@
       badge.className = "badge " + (isHadir ? "badge-ok" : "badge-warn");
     };
 
-    // --- KONFIRMASI KEHADIRAN MANDIRI & VERIFIKASI ADMIN ---
     async function submitSelfKonfirmasi(statusPilihan) {
       const agendaId = $("selfAgendaSelect").value;
       const anggotaId = $("selfAnggotaSelect").value;
@@ -2657,12 +2713,15 @@
     };
 
     $("btnVerifikasiSimpanSemua").addEventListener("click", async () => {
-      if (!state.isAdmin || !state.konfirmasiHadir.length) return;
+      if (!state.isAdmin) return;
+      const pendingList = getPendingKonfirmasiList();
+      if (!pendingList.length) return;
+
       const waktuStr = nowISO();
       const presensiToSave = [];
       const konfIds = [];
 
-      state.konfirmasiHadir.forEach((item) => {
+      pendingList.forEach((item) => {
         const existingIdx = state.presensi.findIndex(
           (p) => String(p.Agenda_ID) === String(item.Agenda_ID) && String(p.Anggota_ID) === String(item.Anggota_ID)
         );
@@ -2682,10 +2741,11 @@
           state.presensi.unshift(presRow);
         }
         presensiToSave.push(presRow);
-        konfIds.push(item.ID);
+        if (item.ID) konfIds.push(item.ID);
       });
 
-      state.konfirmasiHadir = [];
+      const konfIdSet = new Set(konfIds.map(String));
+      state.konfirmasiHadir = state.konfirmasiHadir.filter((k) => !konfIdSet.has(String(k.ID)));
       renderAll();
 
       const ok = await sendToGas("verifyKonfirmasiBatch", APP_CONFIG.SHEETS.PRESENSI, {
@@ -2696,7 +2756,7 @@
     });
 
     function renderKonfirmasiMandiriSection() {
-      const list = state.konfirmasiHadir || [];
+      const list = getPendingKonfirmasiList();
       $("badgeKonfirmasiCount").textContent = `${list.length} menunggu verifikasi`;
 
       const selectedAgendaId = $("selfAgendaSelect")?.value || "";
@@ -2725,11 +2785,11 @@
         const judulAgd = agd ? agd.Judul : (k.Agenda_ID || "-");
         return `
           <tr>
-            <td><strong>${esc(cleanDate(k.Tanggal_Pertemuan) || "-")}</strong></td>
+            <td><strong>${esc(formatTanggalIndo(k.Tanggal_Pertemuan) || "-")}</strong></td>
             <td>${esc(judulAgd)}</td>
             <td><strong>${esc(k.Nama_Anggota || "-")}</strong></td>
             <td><span class="badge ${k.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${esc(k.Status_Hadir)}</span></td>
-            <td>${esc(cleanDateTime(k.Waktu_Konfirmasi) || "-")}</td>
+            <td>${esc(formatJamSingkat(k.Waktu_Konfirmasi) || "-")}</td>
             <td class="admin-only">
               <div class="action-group">
                 <button class="btn btn-sm btn-success" type="button" onclick="verifikasiSatuKonfirmasi('${esc(k.ID)}')">Verifikasi & Simpan</button>
@@ -2825,7 +2885,7 @@
         ? state.arisan.map((r) => `
           <tr>
             <td>${esc(r.Periode)}</td>
-            <td>${esc(cleanDate(r.Tanggal))}</td>
+            <td>${esc(formatTanggalIndo(r.Tanggal))}</td>
             <td><strong>${esc(r.Pemenang || "-")}</strong></td>
           </tr>`).join("")
         : `<tr><td colspan="3" class="empty">Belum ada hasil kocokan arisan yang disimpan.</td></tr>`;
@@ -2835,7 +2895,7 @@
           <tr>
             <td>${esc(r.ID)}</td>
             <td>${esc(r.Periode)}</td>
-            <td>${esc(cleanDate(r.Tanggal))}</td>
+            <td>${esc(formatTanggalIndo(r.Tanggal))}</td>
             <td><strong>${esc(r.Pemenang || "-")}</strong></td>
             <td>${esc(cleanDateTime(r.Diperbarui) || "-")}</td>
             <td>
@@ -2851,15 +2911,22 @@
       renderNotulenList();
       renderGalleryGrid();
 
+      populateSelects();
+
       const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
       const blnPrs = $("filterBulanPresensi")?.value || "";
       const tglPrs = cleanDate($("filterTanggalPresensi")?.value || "");
+      const agdFilterVal = $("filterAgendaPresensi")?.value || "";
+      const statusFilterVal = $("filterStatusPresensi")?.value || "";
+      const sortVal = $("sortPresensi")?.value || "nama_asc";
 
       const filteredPresensi = state.presensi
         .map((raw) => normalizePresensiRow(raw))
         .filter((p) => {
           const matchDate = !tglPrs || cleanDate(p.Tanggal_Pertemuan) === tglPrs;
           const matchMonth = !blnPrs || extractMonthMM(p.Tanggal_Pertemuan) === blnPrs;
+          const matchAgenda = !agdFilterVal || String(p.Agenda_ID) === String(agdFilterVal);
+          const matchStatus = !statusFilterVal || p.Status_Hadir === statusFilterVal;
           const hay = [
             p.Tanggal_Pertemuan,
             p.Judul_Agenda,
@@ -2869,32 +2936,56 @@
             p.Waktu
           ].join(" ").toLowerCase();
           const matchQuery = !qPrs || hay.includes(qPrs);
-          return matchDate && matchMonth && matchQuery;
+          return matchDate && matchMonth && matchAgenda && matchStatus && matchQuery;
+        })
+        .sort((a, b) => {
+          if (sortVal === "nama_asc") {
+            return String(a.Nama_Anggota || "").localeCompare(String(b.Nama_Anggota || ""), "id", { sensitivity: "base" });
+          }
+          if (sortVal === "nama_desc") {
+            return String(b.Nama_Anggota || "").localeCompare(String(a.Nama_Anggota || ""), "id", { sensitivity: "base" });
+          }
+          const ta = String(a.Waktu || a.Tanggal_Pertemuan || "");
+          const tb = String(b.Waktu || b.Tanggal_Pertemuan || "");
+          return sortVal === "waktu_asc" ? ta.localeCompare(tb) : tb.localeCompare(ta);
         });
 
+      const hadirCount = filteredPresensi.filter((x) => x.Status_Hadir === "Hadir").length;
+      const absenCount = filteredPresensi.filter((x) => x.Status_Hadir === "Tidak Hadir").length;
+      if ($("presensiSummaryChips")) {
+        $("presensiSummaryChips").innerHTML = `
+          <span class="badge">Total: ${filteredPresensi.length}</span>
+          <span class="badge badge-ok">Hadir: ${hadirCount}</span>
+          <span class="badge badge-warn">Tidak Hadir: ${absenCount}</span>
+        `;
+      }
+
       $("tbodyPresensi").innerHTML = filteredPresensi.length
-        ? filteredPresensi.map((p) => `
+        ? filteredPresensi.map((p) => {
+            const tglIndo = formatTanggalIndo(p.Tanggal_Pertemuan);
+            const agdInfo = tglIndo !== "-" ? `${p.Judul_Agenda} • ${tglIndo}` : p.Judul_Agenda;
+            return `
             <tr>
-              <td><strong>${esc(p.Tanggal_Pertemuan)}</strong></td>
-              <td>${esc(p.Judul_Agenda)}</td>
               <td><strong>${esc(p.Nama_Anggota || "-")}</strong></td>
               <td><span class="badge ${p.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${esc(p.Status_Hadir || "-")}</span></td>
-              <td>${esc(p.Waktu || "-")}</td>
-              <td class="admin-only">${esc(p.Diperbarui || "-")}</td>
+              <td>${esc(agdInfo)}</td>
+              <td title="${esc(p.Waktu || "-")}">${esc(formatJamSingkat(p.Waktu))}</td>
+              <td class="admin-only" title="${esc(p.Diperbarui || "-")}">${esc(formatJamSingkat(p.Diperbarui))}</td>
               <td class="admin-only">
                 <div class="action-group">
                   <button class="btn btn-sm btn-edit" type="button" onclick="openEditPresensiModal('${esc(p.ID)}')">Edit</button>
                   <button class="btn btn-sm btn-danger" type="button" onclick="deleteRow('PRESENSI', '${esc(p.ID)}')">Hapus</button>
                 </div>
               </td>
-            </tr>`).join("")
-        : `<tr><td colspan="7" class="empty">Tidak ada data presensi yang cocok.</td></tr>`;
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="6" class="empty">Tidak ada data presensi yang cocok.</td></tr>`;
 
       $("tbodyInfo").innerHTML = state.info.length
         ? state.info.map((f) => `
           <tr>
             <td><strong>${esc(f.Judul)}</strong></td>
-            <td>${esc(cleanDate(f.Tanggal))}</td>
+            <td>${esc(formatTanggalIndo(f.Tanggal))}</td>
             <td class="wrap-cell">${esc(f.Isi)}</td>
             <td class="admin-only">${esc(cleanDateTime(f.Diperbarui) || "-")}</td>
             <td class="admin-only">
@@ -2907,7 +2998,6 @@
         : `<tr><td colspan="5" class="empty">Belum ada pengumuman.</td></tr>`;
 
       renderRundownDraft();
-      populateSelects();
       renderKonfirmasiMandiriSection();
       renderRekapBars();
       updateNextMeetingUI();
@@ -2953,6 +3043,7 @@
         closeAdminModal();
         applyAdminUI();
         renderAll();
+        syncFromGas(false);
         pollLiveArisan();
         showToast("Mode Admin aktif.");
       } else {
@@ -2997,7 +3088,10 @@
           if (Array.isArray(sheets.ARISAN)) state.arisan = sheets.ARISAN;
           if (Array.isArray(sheets.AGENDA)) state.agenda = sheets.AGENDA;
           if (Array.isArray(sheets.PRESENSI)) state.presensi = sheets.PRESENSI;
-          if (Array.isArray(sheets.KONFIRMASI_HADIR)) state.konfirmasiHadir = sheets.KONFIRMASI_HADIR;
+
+          const konfRaw = sheets.KONFIRMASI_HADIR || sheets.konfirmasi_hadir || sheets.konfirmasiHadir;
+          if (Array.isArray(konfRaw)) state.konfirmasiHadir = konfRaw;
+
           if (Array.isArray(sheets.NOTULEN)) state.notulen = sheets.NOTULEN;
           if (Array.isArray(sheets.GALERI)) state.galeri = sheets.GALERI;
           if (Array.isArray(sheets.INFO)) state.info = sheets.INFO;
@@ -3746,10 +3840,14 @@
         return;
       }
 
+      const tglVal = $("galTanggal").value || todayDate();
+      const judulInput = $("galJudul").value.trim();
+      const judulFinal = judulInput || "Dokumentasi";
+
       const row = {
         ID: makeId("GLR"),
-        Judul: $("galJudul").value.trim(),
-        Tanggal: $("galTanggal").value || todayDate(),
+        Judul: judulFinal,
+        Tanggal: tglVal,
         Foto: state.pendingGalleryDataUrl,
         Diperbarui: nowISO()
       };
@@ -3896,12 +3994,17 @@
 
     $("searchAnggota").addEventListener("input", renderAll);
     $("searchPresensi").addEventListener("input", renderAll);
-    $("filterBulanPresensi").addEventListener("change", renderAll);
+    ["filterAgendaPresensi", "filterStatusPresensi", "filterBulanPresensi", "sortPresensi"].forEach((id) => {
+      $(id)?.addEventListener("change", renderAll);
+    });
     $("filterTanggalPresensi").addEventListener("change", renderAll);
     $("btnResetFilterPresensi").addEventListener("click", () => {
       $("searchPresensi").value = "";
+      if ($("filterAgendaPresensi")) $("filterAgendaPresensi").value = "";
+      if ($("filterStatusPresensi")) $("filterStatusPresensi").value = "";
       $("filterBulanPresensi").value = "";
       $("filterTanggalPresensi").value = "";
+      if ($("sortPresensi")) $("sortPresensi").value = "nama_asc";
       renderAll();
     });
     $("btnSync").addEventListener("click", () => syncFromGas(true));
@@ -3943,6 +4046,11 @@
     renderAll();
     syncFromGas(false);
     setInterval(pollLiveArisan, 2500);
+    setInterval(() => {
+      if (!state.isRolling) {
+        syncFromGas(false);
+      }
+    }, 10000);
   </script>
 </body>
 </html>
