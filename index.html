@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6b1628" />
-  <title>FOKSA 92-II PURABLINGA</title>
+  <title>FOKSA 92-II PURBALINGGA</title>
   <link id="appFavicon" rel="icon" type="image/png" href="./logo-foksa.png" />
   <link id="appTouchIcon" rel="apple-touch-icon" href="./logo-foksa.png" />
   <link id="appManifest" rel="manifest" href="./manifest.json" />
@@ -1051,7 +1051,7 @@
   <div class="app-lock-overlay" id="appLockOverlay">
     <div class="app-lock-card">
       <img class="app-lock-logo" id="lockLogo" src="./logo-foksa.png" alt="Logo FOKSA" />
-      <div class="app-lock-title" id="lockAppTitle">FOKSA 92-II PURABLINGA</div>
+      <div class="app-lock-title" id="lockAppTitle">FOKSA 92-II PURBALINGGA</div>
       <div class="app-lock-sub">Masukkan PIN Aplikasi untuk masuk</div>
       <form id="formAppLock">
         <div class="pin-eye-wrap" style="margin-bottom: 12px;">
@@ -1087,7 +1087,7 @@
     <div class="sidebar-head">
       <img class="sidebar-logo" id="sidebarLogo" src="./logo-foksa.png" alt="Logo FOKSA" />
       <div>
-        <div class="sidebar-brand-title" id="appTitle">FOKSA 92-II PURABLINGA</div>
+        <div class="sidebar-brand-title" id="appTitle">FOKSA 92-II PURBALINGGA</div>
         <div class="sidebar-brand-sub" id="appSubtitle">Forum Komunikasi & Silaturahmi</div>
       </div>
     </div>
@@ -1711,17 +1711,24 @@
       <form class="panel-box form-grid" id="formPengaturan">
         <div class="field">
           <label for="cfgTitle">Nama Aplikasi / Organisasi</label>
-          <input id="cfgTitle" required placeholder="FOKSA 92-II PURABLINGA" />
+          <input id="cfgTitle" required placeholder="FOKSA 92-II PURBALINGGA" />
         </div>
         <div class="field">
           <label for="cfgSubtitle">Subjudul / Keterangan</label>
           <input id="cfgSubtitle" placeholder="Forum Komunikasi & Silaturahmi" />
         </div>
-        <div class="field" style="grid-column: 1 / -1;">
+        <div class="field">
           <label for="cfgAppPin">PIN Buka Aplikasi (Untuk Anggota / Umum)</label>
           <div class="pin-eye-wrap">
             <input type="password" id="cfgAppPin" maxlength="16" placeholder="Default: 3920" />
             <button type="button" class="eye-toggle-btn" onclick="toggleEye('cfgAppPin', this)" aria-label="Lihat PIN">👁️</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfgAdminPin">Ganti PIN Admin (Opsional)</label>
+          <div class="pin-eye-wrap">
+            <input type="password" id="cfgAdminPin" maxlength="24" placeholder="Kosongkan jika tidak diganti" />
+            <button type="button" class="eye-toggle-btn" onclick="toggleEye('cfgAdminPin', this)" aria-label="Lihat PIN Admin">👁️</button>
           </div>
         </div>
         <div class="field" style="grid-column: 1 / -1;">
@@ -1735,6 +1742,12 @@
               <strong style="color: var(--text); display: block; margin-bottom: 2px;">Preview Logo Aktif</strong>
               Digunakan pada sidebar navigasi serta ikon pintasan saat dipasang di HP Android.
             </div>
+          </div>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label>Status Konfigurasi</label>
+          <div id="cfgLastSavedInfo" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);font-size:0.84rem;color:var(--muted);">
+            Tersimpan di perangkat & siap sinkron ke Google Sheets
           </div>
         </div>
         <div class="form-actions">
@@ -1817,7 +1830,7 @@
       GAS_URL: "https://script.google.com/macros/s/AKfycbyRM7rNWNNWM9vNLIa4DhIeWd6lJo1RgIzFZAyw_p9uD2a7trlMIzQxgQryvT-EyE2mdQ/exec",
       DEFAULT_APP_PIN: "3920",
       ADMIN_PIN: "foksa123",
-      DEFAULT_TITLE: "FOKSA 92-II PURABLINGA",
+      DEFAULT_TITLE: "FOKSA 92-II PURBALINGGA",
       DEFAULT_SUBTITLE: "Forum Komunikasi & Silaturahmi",
       DEFAULT_LOGO: "./logo-foksa.png",
       SHEETS: {
@@ -1838,6 +1851,8 @@
     const state = {
       isAppUnlocked: false,
       appPin: APP_CONFIG.DEFAULT_APP_PIN,
+      adminPin: APP_CONFIG.ADMIN_PIN,
+      configUpdatedAt: "",
       isAdmin: false,
       rekapTab: "anggota",
       arisanSessionOpen: false,
@@ -2053,6 +2068,11 @@
       if ($("cfgTitle")) $("cfgTitle").value = title;
       if ($("cfgSubtitle")) $("cfgSubtitle").value = subtitle;
       if ($("cfgAppPin")) $("cfgAppPin").value = state.appPin || APP_CONFIG.DEFAULT_APP_PIN;
+      if ($("cfgLastSavedInfo")) {
+        $("cfgLastSavedInfo").textContent = state.configUpdatedAt
+          ? `Terakhir disimpan: ${state.configUpdatedAt}`
+          : "Tersimpan di perangkat & siap sinkron ke Google Sheets";
+      }
 
       updateDynamicManifest(title, subtitle, logo);
     }
@@ -2084,6 +2104,8 @@
       try {
         localStorage.setItem(LOCAL_KEY, JSON.stringify({
           appPin: state.appPin,
+          adminPin: state.adminPin,
+          configUpdatedAt: state.configUpdatedAt,
           arisanSessionOpen: state.arisanSessionOpen,
           arisanPeriodeActive: state.arisanPeriodeActive,
           nextMeetingDate: state.nextMeetingDate,
@@ -2112,6 +2134,8 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed.appPin) state.appPin = String(parsed.appPin);
+        if (parsed.adminPin) state.adminPin = String(parsed.adminPin);
+        if (parsed.configUpdatedAt) state.configUpdatedAt = String(parsed.configUpdatedAt);
         if (typeof parsed.arisanSessionOpen === "boolean") state.arisanSessionOpen = parsed.arisanSessionOpen;
         if (parsed.arisanPeriodeActive) state.arisanPeriodeActive = parsed.arisanPeriodeActive;
         if (parsed.nextMeetingDate) state.nextMeetingDate = parsed.nextMeetingDate;
@@ -3038,7 +3062,8 @@
 
     $("formPinAdmin").addEventListener("submit", (e) => {
       e.preventDefault();
-      if ($("inputPin").value.trim() === APP_CONFIG.ADMIN_PIN) {
+      const expectedAdminPin = String(state.adminPin || APP_CONFIG.ADMIN_PIN).trim();
+      if ($("inputPin").value.trim() === expectedAdminPin) {
         state.isAdmin = true;
         closeAdminModal();
         applyAdminUI();
@@ -3102,6 +3127,8 @@
               if (row.Key) cfgMap[String(row.Key).trim()] = row.Value;
             });
             if (cfgMap.APP_PIN) state.appPin = String(cfgMap.APP_PIN).trim();
+            if (cfgMap.ADMIN_PIN) state.adminPin = String(cfgMap.ADMIN_PIN).trim();
+            if (cfgMap.CONFIG_UPDATED_AT) state.configUpdatedAt = String(cfgMap.CONFIG_UPDATED_AT).trim();
             if (cfgMap.APP_TITLE) state.appTitle = String(cfgMap.APP_TITLE);
             if (cfgMap.APP_SUBTITLE) state.appSubtitle = String(cfgMap.APP_SUBTITLE);
             if (cfgMap.APP_LOGO) state.appLogo = String(cfgMap.APP_LOGO);
@@ -3921,7 +3948,7 @@
       showToast(ok ? "Info tersimpan." : "Tersimpan lokal (Offline).");
     });
 
-    // --- PENGATURAN LOGO, NAMA & PIN BUKA APLIKASI ---
+    // --- PENGATURAN LOGO, NAMA & PIN ---
     $("cfgLogoFile").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -3948,22 +3975,35 @@
       if (!state.isAdmin) return;
       state.appTitle = $("cfgTitle").value.trim() || APP_CONFIG.DEFAULT_TITLE;
       state.appSubtitle = $("cfgSubtitle").value.trim() || APP_CONFIG.DEFAULT_SUBTITLE;
+
       const newPinVal = ($("cfgAppPin").value || "").trim();
       if (newPinVal) {
         state.appPin = newPinVal;
       }
+
+      const newAdminPinVal = ($("cfgAdminPin").value || "").trim();
+      if (newAdminPinVal) {
+        state.adminPin = newAdminPinVal;
+        $("cfgAdminPin").value = "";
+      }
+
       if (state.pendingLogoDataUrl) {
         state.appLogo = state.pendingLogoDataUrl;
         state.pendingLogoDataUrl = "";
       }
+
+      state.configUpdatedAt = nowISO();
       applyBranding();
       saveLocal();
+
       const ok = await sendToGas("saveConfig", APP_CONFIG.SHEETS.CONFIG, {
         config: {
           APP_TITLE: state.appTitle,
           APP_SUBTITLE: state.appSubtitle,
           APP_LOGO: state.appLogo,
-          APP_PIN: state.appPin
+          APP_PIN: state.appPin,
+          ADMIN_PIN: state.adminPin,
+          CONFIG_UPDATED_AT: state.configUpdatedAt
         }
       });
       showToast(ok ? "Pengaturan aplikasi & PIN tersimpan." : "Pengaturan tersimpan di perangkat ini.");
