@@ -549,15 +549,73 @@
       margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
+    .self-confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-absent-option {
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .btn-absent-option:hover:not(:disabled) {
+      background: #fef2f2;
+    }
     .self-confirm-stats {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      margin-top: 10px;
+      margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed #e2d1d5;
       font-size: 0.82rem;
+    }
+
+    /* PANEL ADMIN PRESENSI PROFESIONAL */
+    .admin-presensi-card {
+      background: var(--surface);
+      border: 1px solid #e2d1d5;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-presensi-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #f1e6e9;
+    }
+    .admin-presensi-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .presensi-radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #faf7f8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .presensi-radio-pill input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
     }
 
     /* KARTU SUSUNAN ACARA */
@@ -836,7 +894,7 @@
     .section-header h2 { font-size: 1.15rem; font-weight: 800; color: var(--maroon-deep); }
     .section-sub { font-size: 0.9rem; font-weight: 700; color: var(--maroon-dark); margin: 22px 0 10px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .toolbar input, .toolbar select { width: auto; min-width: 140px; }
+    .toolbar input, .toolbar select { width: auto; min-width: 136px; }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
     @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -1429,22 +1487,24 @@
     <section id="view-presensi" class="view">
       <div class="section-header">
         <h2>Presensi & Daftar Hadir</h2>
-        <div class="toolbar">
-          <button class="btn btn-sm btn-danger admin-only" type="button" id="btnHapusSemuaPresensi">Hapus Semua Presensi</button>
+        <div class="toolbar admin-only">
+          <button class="btn btn-sm" type="button" id="btnToggleAdminAbsenCard">📋 Panel Absen Admin</button>
+          <button class="btn btn-sm" type="button" id="btnToggleAntreanCard" style="display:none;">📥 Antrean Mandiri</button>
+          <button class="btn btn-sm btn-danger" type="button" id="btnHapusSemuaPresensi">Hapus Semua</button>
         </div>
       </div>
 
-      <!-- KONFIRMASI KEHADIRAN MANDIRI ANGGOTA (TANPA LOGIN ADMIN) -->
+      <!-- LANGSUNG TAMPIL: KONFIRMASI KEHADIRAN ANGGOTA -->
       <div class="self-confirm-box">
         <div class="panel-heading" style="margin-bottom: 10px;">
           <div class="panel-title">🙋 Konfirmasi Kehadiran Anggota</div>
           <span class="badge badge-warn" id="badgeKonfirmasiCount">0 menunggu verifikasi</span>
         </div>
         <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
-          Pilih pertemuan dan nama Anda, lalu klik <strong>Hadir</strong> atau <strong>Tidak Hadir</strong>. Data akan diverifikasi dan disimpan Admin ke Daftar Hadir resmi.
+          Pilih pertemuan dan nama Anda, lalu klik <strong>Hadir</strong> atau <strong>Tidak Hadir</strong>.
         </p>
 
-        <div class="form-grid" style="margin-bottom: 10px;">
+        <div class="form-grid" style="margin-bottom: 12px;">
           <div class="field">
             <label for="selfAgendaSelect">Pertemuan / Agenda</label>
             <select id="selfAgendaSelect"></select>
@@ -1455,24 +1515,24 @@
           </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <div class="self-confirm-actions">
           <button class="btn btn-success" type="button" id="btnSelfHadir" style="flex: 1; min-width: 140px;">✅ Hadir</button>
-          <button class="btn btn-danger" type="button" id="btnSelfTidakHadir" style="flex: 1; min-width: 140px;">❌ Tidak Hadir</button>
+          <button class="btn btn-absent-option" type="button" id="btnSelfTidakHadir" style="flex: 1; min-width: 140px;">❌ Tidak Hadir</button>
         </div>
 
         <div class="self-confirm-stats">
-          <span><strong>Rekap Kehadiran (Terverifikasi + Konfirmasi):</strong></span>
+          <span><strong>Rekap Pertemuan:</strong></span>
           <span class="badge badge-ok" id="rekapSelfHadir">0 Hadir</span>
           <span class="badge badge-warn" id="rekapSelfTidakHadir">0 Tidak Hadir</span>
         </div>
       </div>
 
-      <!-- ANTREAN KONFIRMASI MANDIRI (UNTUK DIVERIFIKASI & DISIMPAN ADMIN) -->
+      <!-- TAMPIL SAAT ADA ANTREAN / DIPANGGIL: VERIFIKASI KONFIRMASI MANDIRI -->
       <div id="konfirmasiQueueSection" style="margin-bottom: 18px; display: none;">
         <div class="section-header" style="margin-bottom: 10px;">
-          <h3 style="font-size: 0.96rem; color: var(--maroon-deep);">Daftar Konfirmasi Mandiri (Menunggu Verifikasi Admin)</h3>
+          <h3 style="font-size: 0.96rem; color: var(--maroon-deep);">Antrean Konfirmasi Mandiri</h3>
           <div class="toolbar admin-only">
-            <button class="btn btn-sm btn-success" type="button" id="btnVerifikasiSimpanSemua">Verifikasi & Simpan Semua ke Presensi</button>
+            <button class="btn btn-sm btn-success" type="button" id="btnVerifikasiSimpanSemua">Verifikasi & Simpan Semua</button>
           </div>
         </div>
 
@@ -1480,12 +1540,11 @@
           <table>
             <thead>
               <tr>
-                <th>Tanggal</th>
-                <th>Agenda / Pertemuan</th>
                 <th>Nama Anggota</th>
-                <th>Pilihan Anggota</th>
-                <th>Waktu Konfirmasi</th>
-                <th class="admin-only">Verifikasi Admin</th>
+                <th>Pilihan</th>
+                <th>Agenda & Tanggal</th>
+                <th>Waktu</th>
+                <th class="admin-only">Aksi Admin</th>
               </tr>
             </thead>
             <tbody id="tbodyKonfirmasiMandiri"></tbody>
@@ -1493,14 +1552,22 @@
         </div>
       </div>
 
-      <!-- INPUT PRESENSI MASSAL ADMIN -->
-      <div class="panel-box admin-only" style="margin-bottom: 18px;">
-        <div class="panel-heading" style="margin-bottom: 10px;">
-          <div class="panel-title">📋 Input & Verifikasi Presensi Pertemuan (Admin)</div>
+      <!-- MODE ADMIN: PANEL INPUT PRESENSI PERTEMUAN -->
+      <div class="admin-presensi-card admin-only" id="adminPresensiCard" style="margin-bottom: 20px;">
+        <div class="admin-presensi-top">
+          <div>
+            <div class="panel-title">📋 Input Presensi Pertemuan (Admin)</div>
+            <div class="admin-presensi-meta">Pilih status tiap anggota dan tanggal pertemuan, lalu klik <strong>Simpan Presensi Pertemuan</strong>.</div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-sm" type="button" id="btnCheckAllHadir">Semua Hadir</button>
+            <button class="btn btn-sm" type="button" id="btnCheckAllAbsen">Semua Tidak Hadir</button>
+          </div>
         </div>
-        <div class="form-grid" style="margin-bottom: 10px;">
+
+        <div class="form-grid" style="margin-bottom: 12px;">
           <div class="field">
-            <label for="prAgenda">Pilih Pertemuan / Agenda</label>
+            <label for="prAgenda">Pertemuan / Agenda</label>
             <select id="prAgenda"></select>
           </div>
           <div class="field">
@@ -1509,19 +1576,13 @@
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <button class="btn btn-sm" type="button" id="btnCheckAllHadir">Semua Hadir</button>
-          <button class="btn btn-sm" type="button" id="btnCheckAllAbsen">Semua Tidak Hadir</button>
-        </div>
-
         <div class="table-wrap" style="margin-bottom: 14px;">
           <table>
             <thead>
               <tr>
                 <th>Anggota</th>
-                <th>Status</th>
-                <th style="text-align: center;">Hadir</th>
-                <th style="text-align: center;">Tidak Hadir</th>
+                <th>Status Saat Ini</th>
+                <th>Pilihan Kehadiran</th>
               </tr>
             </thead>
             <tbody id="tbodyPresensiChecklist"></tbody>
@@ -1533,7 +1594,7 @@
         </div>
       </div>
 
-      <!-- DAFTAR HADIR RESMI RAPI & MODERN DENGAN FILTER + URUTAN -->
+      <!-- LANGSUNG TAMPIL: DAFTAR HADIR RESMI (URUT ABJAT A-Z DEFAULT + FILTER) -->
       <div class="section-header" style="margin-top: 22px;">
         <div>
           <h3 style="font-size: 1rem; color: var(--maroon-deep);">Daftar Hadir Resmi (Terverifikasi)</h3>
@@ -1854,6 +1915,10 @@
       adminPin: APP_CONFIG.ADMIN_PIN,
       configUpdatedAt: "",
       isAdmin: false,
+      isEditingPresensi: false,
+      isSavingPresensi: false,
+      presensiDraftMap: {},
+      showAntreanManual: false,
       rekapTab: "anggota",
       arisanSessionOpen: false,
       arisanPeriodeActive: "",
@@ -1886,6 +1951,10 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function safeDomKey(val) {
+      return String(val ?? "").replace(/[^a-zA-Z0-9_-]/g, "_");
+    }
+
     window.toggleEye = function (inputId, btnEl) {
       const inp = $(inputId);
       if (!inp) return;
@@ -1905,7 +1974,19 @@
     function cleanDate(val) {
       if (!val) return "";
       const s = String(val).trim();
-      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+        return s.slice(0, 10);
+      }
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) {
+        return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+      }
       return s;
     }
 
@@ -1966,13 +2047,14 @@
         r.Waktu = cleanDateTime(r.Waktu);
       }
 
-      if (!r.Nama_Anggota || /^ANG-/i.test(String(r.Nama_Anggota).trim())) {
+      if (!r.Nama_Anggota || /^ANG-|^AGT-/i.test(String(r.Nama_Anggota).trim())) {
         const found = state.anggota.find((a) => String(a.ID) === String(r.Anggota_ID || r.Nama_Anggota));
         if (found) r.Nama_Anggota = found.Nama;
       }
 
       const matchedAgenda = state.agenda.find((g) => String(g.ID) === String(r.Agenda_ID));
-      r.Tanggal_Pertemuan = cleanDate(r.Tanggal_Pertemuan || r.Tanggal || (matchedAgenda ? matchedAgenda.Tanggal : "")) || "-";
+      const rawTgl = r.Tanggal_Pertemuan || r.Tanggal || r["Tanggal Pertemuan"] || (matchedAgenda ? matchedAgenda.Tanggal : "");
+      r.Tanggal_Pertemuan = cleanDate(rawTgl) || "-";
       r.Judul_Agenda = matchedAgenda ? matchedAgenda.Judul : (r.Agenda_ID || "-");
       r.Diperbarui = cleanDateTime(r.Diperbarui);
       return r;
@@ -2295,11 +2377,15 @@
       $("adminDrawerText").textContent = state.isAdmin ? "Keluar Admin" : "Masuk Admin";
       $("quickAdminLabel").textContent = state.isAdmin ? "Admin Aktif" : "Mode Admin";
 
-      if (!state.isAdmin && $("view-pengaturan")?.classList.contains("active")) {
-        navigateTo("beranda");
-      }
-      if (!state.isAdmin && $("formNextMeeting")) {
-        $("formNextMeeting").style.display = "none";
+      if (!state.isAdmin) {
+        state.isEditingPresensi = false;
+        state.showAntreanManual = false;
+        if ($("view-pengaturan")?.classList.contains("active")) {
+          navigateTo("beranda");
+        }
+        if ($("formNextMeeting")) {
+          $("formNextMeeting").style.display = "none";
+        }
       }
       updateRaffleStageUI();
     }
@@ -2538,7 +2624,7 @@
       }
     }
 
-    function populateSelects() {
+    function populateSelects(skipChecklist = false) {
       const agendaOptionsHtml = state.agenda.length
         ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`).join("")
         : `<option value="">Belum ada agenda</option>`;
@@ -2572,8 +2658,10 @@
         }
       }
 
-      syncTanggalFromSelectedAgenda();
-      renderPresensiChecklist();
+      if (!skipChecklist) {
+        syncTanggalFromSelectedAgenda();
+        renderPresensiChecklist();
+      }
     }
 
     function getPendingKonfirmasiList() {
@@ -2592,47 +2680,81 @@
       const agendaId = $("prAgenda")?.value || "";
       const pendingList = getPendingKonfirmasiList();
       if (!state.anggota.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada data anggota.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="empty">Belum ada data anggota.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = state.anggota.map((a) => {
+      const sortedAnggota = [...state.anggota].sort((a, b) =>
+        String(a.Nama || "").localeCompare(String(b.Nama || ""), "id", { sensitivity: "base" })
+      );
+
+      tbody.innerHTML = sortedAnggota.map((a) => {
+        const keyDom = safeDomKey(a.ID);
+        const draftKey = `${agendaId}__${a.ID}`;
         const pendingSelf = pendingList.find(
           (k) => String(k.Agenda_ID) === String(agendaId) && (String(k.Anggota_ID) === String(a.ID) || String(k.Nama_Anggota) === String(a.Nama))
         );
         const existing = state.presensi.find(
           (p) => String(p.Agenda_ID) === String(agendaId) && (String(p.Anggota_ID) === String(a.ID) || String(p.Nama_Anggota) === String(a.Nama))
         );
-        const statusRef = pendingSelf ? pendingSelf.Status_Hadir : (existing ? existing.Status_Hadir : "Hadir");
+
+        const statusRef =
+          state.presensiDraftMap[draftKey] ||
+          (pendingSelf ? pendingSelf.Status_Hadir : (existing ? existing.Status_Hadir : "Hadir"));
         const isHadir = statusRef !== "Tidak Hadir";
 
         return `
-          <tr data-anggota-id="${esc(a.ID)}" data-anggota-nama="${esc(a.Nama)}">
+          <tr data-anggota-id="${esc(a.ID)}" data-anggota-nama="${esc(a.Nama)}" data-dom-key="${esc(keyDom)}">
             <td>
               <strong>${esc(a.Nama)}</strong>
-              <span style="color:var(--muted);font-size:0.78rem;">(${esc(a.ID)})</span>
-              ${pendingSelf ? `<span class="badge badge-warn" style="margin-left:4px;">Konfirmasi Mandiri</span>` : ""}
+              ${pendingSelf ? `<span class="badge badge-warn" style="margin-left:6px;">Konfirmasi Mandiri</span>` : ""}
             </td>
-            <td><span class="badge ${isHadir ? "badge-ok" : "badge-warn"}" id="lblStatus-${esc(a.ID)}">${isHadir ? "Hadir" : "Tidak Hadir"}</span></td>
-            <td style="text-align:center;">
-              <input type="radio" name="presensi_${esc(a.ID)}" value="Hadir" ${isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}')" style="width:18px;height:18px;cursor:pointer;" />
+            <td>
+              <span class="badge ${isHadir ? "badge-ok" : "badge-warn"}" id="lblStatus-${esc(keyDom)}">${isHadir ? "Hadir" : "Tidak Hadir"}</span>
             </td>
-            <td style="text-align:center;">
-              <input type="radio" name="presensi_${esc(a.ID)}" value="Tidak Hadir" ${!isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}')" style="width:18px;height:18px;cursor:pointer;" />
+            <td>
+              <div class="action-group">
+                <label class="presensi-radio-pill">
+                  <input type="radio" name="presensi_${esc(keyDom)}" value="Hadir" ${isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}', '${esc(keyDom)}')" />
+                  <span>Hadir</span>
+                </label>
+                <label class="presensi-radio-pill">
+                  <input type="radio" name="presensi_${esc(keyDom)}" value="Tidak Hadir" ${!isHadir ? "checked" : ""} onchange="onTogglePresensiRow('${esc(a.ID)}', '${esc(keyDom)}')" />
+                  <span>Tidak Hadir</span>
+                </label>
+              </div>
             </td>
           </tr>
         `;
       }).join("");
     }
 
-    window.onTogglePresensiRow = function (anggotaId) {
-      const checked = document.querySelector(`input[name="presensi_${anggotaId}"]:checked`);
-      const badge = $("lblStatus-" + anggotaId);
+    window.onTogglePresensiRow = function (anggotaId, domKeyParam) {
+      state.isEditingPresensi = true;
+      const keyDom = domKeyParam || safeDomKey(anggotaId);
+      const agendaId = $("prAgenda")?.value || "";
+      const checked = document.querySelector(`input[name="presensi_${keyDom}"]:checked`);
+      const badge = $("lblStatus-" + keyDom);
       if (!checked || !badge) return;
+
       const isHadir = checked.value === "Hadir";
+      state.presensiDraftMap[`${agendaId}__${anggotaId}`] = isHadir ? "Hadir" : "Tidak Hadir";
       badge.textContent = isHadir ? "Hadir" : "Tidak Hadir";
       badge.className = "badge " + (isHadir ? "badge-ok" : "badge-warn");
     };
+
+    $("btnToggleAdminAbsenCard")?.addEventListener("click", () => {
+      const card = $("adminPresensiCard");
+      if (!card) return;
+      const hidden = card.style.display === "none";
+      card.style.display = hidden ? "block" : "none";
+      if (hidden) renderPresensiChecklist();
+    });
+
+    $("btnToggleAntreanCard")?.addEventListener("click", () => {
+      state.showAntreanManual = !state.showAntreanManual;
+      renderKonfirmasiMandiriSection();
+    });
 
     async function submitSelfKonfirmasi(statusPilihan) {
       const agendaId = $("selfAgendaSelect").value;
@@ -2696,7 +2818,9 @@
       const item = state.konfirmasiHadir.find((k) => String(k.ID) === String(konfId));
       if (!item) return;
 
+      state.isSavingPresensi = true;
       const waktuStr = nowISO();
+      const tglPres = cleanDate(item.Tanggal_Pertemuan) || todayDate();
       const existingIdx = state.presensi.findIndex(
         (p) => String(p.Agenda_ID) === String(item.Agenda_ID) && String(p.Anggota_ID) === String(item.Anggota_ID)
       );
@@ -2704,7 +2828,8 @@
       const presRow = {
         ID: existingIdx >= 0 ? state.presensi[existingIdx].ID : makeId("PRS"),
         Agenda_ID: item.Agenda_ID,
-        Tanggal_Pertemuan: cleanDate(item.Tanggal_Pertemuan) || todayDate(),
+        Tanggal_Pertemuan: tglPres,
+        Tanggal: tglPres,
         Anggota_ID: item.Anggota_ID,
         Nama_Anggota: item.Nama_Anggota,
         Status_Hadir: item.Status_Hadir,
@@ -2725,6 +2850,7 @@
         presensiRows: [presRow],
         konfirmasiIds: [konfId]
       });
+      setTimeout(() => { state.isSavingPresensi = false; }, 3500);
       showToast(ok ? `Kehadiran ${item.Nama_Anggota} diverifikasi & disimpan.` : `Diverifikasi & disimpan lokal.`);
     };
 
@@ -2741,18 +2867,21 @@
       const pendingList = getPendingKonfirmasiList();
       if (!pendingList.length) return;
 
+      state.isSavingPresensi = true;
       const waktuStr = nowISO();
       const presensiToSave = [];
       const konfIds = [];
 
       pendingList.forEach((item) => {
+        const tglPres = cleanDate(item.Tanggal_Pertemuan) || todayDate();
         const existingIdx = state.presensi.findIndex(
           (p) => String(p.Agenda_ID) === String(item.Agenda_ID) && String(p.Anggota_ID) === String(item.Anggota_ID)
         );
         const presRow = {
           ID: existingIdx >= 0 ? state.presensi[existingIdx].ID : makeId("PRS"),
           Agenda_ID: item.Agenda_ID,
-          Tanggal_Pertemuan: cleanDate(item.Tanggal_Pertemuan) || todayDate(),
+          Tanggal_Pertemuan: tglPres,
+          Tanggal: tglPres,
           Anggota_ID: item.Anggota_ID,
           Nama_Anggota: item.Nama_Anggota,
           Status_Hadir: item.Status_Hadir,
@@ -2776,12 +2905,18 @@
         presensiRows: presensiToSave,
         konfirmasiIds: konfIds
       });
+      setTimeout(() => { state.isSavingPresensi = false; }, 3500);
       showToast(ok ? `${presensiToSave.length} konfirmasi diverifikasi & disimpan ke Daftar Hadir.` : "Diverifikasi & disimpan lokal.");
     });
 
     function renderKonfirmasiMandiriSection() {
       const list = getPendingKonfirmasiList();
       $("badgeKonfirmasiCount").textContent = `${list.length} menunggu verifikasi`;
+
+      const antreanBtn = $("btnToggleAntreanCard");
+      if (antreanBtn) {
+        antreanBtn.style.display = state.isAdmin && list.length > 0 ? "inline-flex" : "none";
+      }
 
       const selectedAgendaId = $("selfAgendaSelect")?.value || "";
       const verifiedFiltered = state.presensi.filter((p) => !selectedAgendaId || String(p.Agenda_ID) === String(selectedAgendaId));
@@ -2798,7 +2933,8 @@
       $("rekapSelfTidakHadir").textContent = `${totalTidakHadir} Tidak Hadir`;
 
       const sec = $("konfirmasiQueueSection");
-      if (!list.length) {
+      const shouldShowQueue = list.length > 0 && (!state.isAdmin || state.showAntreanManual || list.length > 0);
+      if (!shouldShowQueue) {
         sec.style.display = "none";
         return;
       }
@@ -2807,16 +2943,17 @@
       $("tbodyKonfirmasiMandiri").innerHTML = list.map((k) => {
         const agd = state.agenda.find((g) => String(g.ID) === String(k.Agenda_ID));
         const judulAgd = agd ? agd.Judul : (k.Agenda_ID || "-");
+        const tglIndo = formatTanggalIndo(k.Tanggal_Pertemuan);
+        const agdLabel = tglIndo !== "-" ? `${judulAgd} • ${tglIndo}` : judulAgd;
         return `
           <tr>
-            <td><strong>${esc(formatTanggalIndo(k.Tanggal_Pertemuan) || "-")}</strong></td>
-            <td>${esc(judulAgd)}</td>
             <td><strong>${esc(k.Nama_Anggota || "-")}</strong></td>
             <td><span class="badge ${k.Status_Hadir === "Hadir" ? "badge-ok" : "badge-warn"}">${esc(k.Status_Hadir)}</span></td>
+            <td>${esc(agdLabel)}</td>
             <td>${esc(formatJamSingkat(k.Waktu_Konfirmasi) || "-")}</td>
             <td class="admin-only">
               <div class="action-group">
-                <button class="btn btn-sm btn-success" type="button" onclick="verifikasiSatuKonfirmasi('${esc(k.ID)}')">Verifikasi & Simpan</button>
+                <button class="btn btn-sm btn-success" type="button" onclick="verifikasiSatuKonfirmasi('${esc(k.ID)}')">Verifikasi</button>
                 <button class="btn btn-sm btn-danger" type="button" onclick="hapusKonfirmasiMandiri('${esc(k.ID)}')">Tolak</button>
               </div>
             </td>
@@ -2875,7 +3012,8 @@
       });
     });
 
-    function renderAll() {
+    function renderAll(options = {}) {
+      const skipChecklist = Boolean(options.skipChecklist || state.isEditingPresensi);
       const totalAktif = state.anggota.filter((a) => String(a.Status || "").trim().toLowerCase() === "aktif").length;
 
       $("statAnggota").textContent = state.anggota.length;
@@ -2935,7 +3073,7 @@
       renderNotulenList();
       renderGalleryGrid();
 
-      populateSelects();
+      populateSelects(skipChecklist);
 
       const qPrs = ($("searchPresensi")?.value || "").toLowerCase().trim();
       const blnPrs = $("filterBulanPresensi")?.value || "";
@@ -3083,15 +3221,34 @@
       return u.toString();
     }
 
+    async function postGasRaw(payloadObj) {
+      const res = await fetch(APP_CONFIG.GAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payloadObj)
+      });
+      return res.json();
+    }
+
     async function sendToGas(action, sheet, payload = {}) {
       try {
-        const res = await fetch(APP_CONFIG.GAS_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, sheet, ...payload })
-        });
-        const data = await res.json();
+        const data = await postGasRaw({ action, sheet, ...payload });
         setOnlineStatus(true);
+        if (data && data.ok === false && action === "savePresensiBatch" && Array.isArray(payload.rows)) {
+          for (const r of payload.rows) {
+            await postGasRaw({ action: "upsert", sheet, data: r }).catch(() => postGasRaw({ action: "append", sheet, data: r }));
+          }
+          return true;
+        }
+        if (data && data.ok === false && action === "verifyKonfirmasiBatch") {
+          for (const r of (payload.presensiRows || [])) {
+            await postGasRaw({ action: "append", sheet: APP_CONFIG.SHEETS.PRESENSI, data: r });
+          }
+          for (const kid of (payload.konfirmasiIds || [])) {
+            await postGasRaw({ action: "delete", sheet: APP_CONFIG.SHEETS.KONFIRMASI, id: kid });
+          }
+          return true;
+        }
         return Boolean(data && data.ok !== false);
       } catch (err) {
         setOnlineStatus(false);
@@ -3100,6 +3257,7 @@
     }
 
     async function syncFromGas(showFeedback = false) {
+      if (state.isSavingPresensi && !showFeedback) return;
       try {
         const res = await fetch(gasUrlWithParams({ action: "readAll" }), {
           method: "GET",
@@ -3112,7 +3270,7 @@
           if (Array.isArray(sheets.ANGGOTA)) state.anggota = sheets.ANGGOTA;
           if (Array.isArray(sheets.ARISAN)) state.arisan = sheets.ARISAN;
           if (Array.isArray(sheets.AGENDA)) state.agenda = sheets.AGENDA;
-          if (Array.isArray(sheets.PRESENSI)) state.presensi = sheets.PRESENSI;
+          if (Array.isArray(sheets.PRESENSI) && !state.isSavingPresensi) state.presensi = sheets.PRESENSI;
 
           const konfRaw = sheets.KONFIRMASI_HADIR || sheets.konfirmasi_hadir || sheets.konfirmasiHadir;
           if (Array.isArray(konfRaw)) state.konfirmasiHadir = konfRaw;
@@ -3148,7 +3306,7 @@
           }
 
           setOnlineStatus(true);
-          renderAll();
+          renderAll({ skipChecklist: state.isEditingPresensi });
           if (showFeedback) showToast("Online: Data tersinkron dengan Google Sheets.");
           return;
         }
@@ -3322,7 +3480,7 @@
         }
 
         if (changed) {
-          renderAll();
+          renderAll({ skipChecklist: state.isEditingPresensi });
         } else {
           updateRaffleStageUI();
         }
@@ -3641,30 +3799,41 @@
 
     // --- PRESENSI KEHADIRAN ---
     $("prAgenda").addEventListener("change", () => {
+      state.isEditingPresensi = false;
       syncTanggalFromSelectedAgenda();
       renderPresensiChecklist();
     });
 
     $("btnCheckAllHadir").addEventListener("click", () => {
-      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Hadir"]').forEach((r) => {
-        r.checked = true;
-        const id = r.name.replace("presensi_", "");
-        onTogglePresensiRow(id);
+      state.isEditingPresensi = true;
+      const agendaId = $("prAgenda")?.value || "";
+      document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]").forEach((tr) => {
+        const angId = tr.dataset.anggotaId;
+        const keyDom = tr.dataset.domKey || safeDomKey(angId);
+        const radio = document.querySelector(`input[name="presensi_${keyDom}"][value="Hadir"]`);
+        if (radio) radio.checked = true;
+        state.presensiDraftMap[`${agendaId}__${angId}`] = "Hadir";
+        onTogglePresensiRow(angId, keyDom);
       });
     });
 
     $("btnCheckAllAbsen").addEventListener("click", () => {
-      document.querySelectorAll('#tbodyPresensiChecklist input[type="radio"][value="Tidak Hadir"]').forEach((r) => {
-        r.checked = true;
-        const id = r.name.replace("presensi_", "");
-        onTogglePresensiRow(id);
+      state.isEditingPresensi = true;
+      const agendaId = $("prAgenda")?.value || "";
+      document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]").forEach((tr) => {
+        const angId = tr.dataset.anggotaId;
+        const keyDom = tr.dataset.domKey || safeDomKey(angId);
+        const radio = document.querySelector(`input[name="presensi_${keyDom}"][value="Tidak Hadir"]`);
+        if (radio) radio.checked = true;
+        state.presensiDraftMap[`${agendaId}__${angId}`] = "Tidak Hadir";
+        onTogglePresensiRow(angId, keyDom);
       });
     });
 
     $("btnSimpanPresensiBatch").addEventListener("click", async () => {
       if (!state.isAdmin) return;
       const agendaId = $("prAgenda").value;
-      const tanggalPertemuan = $("prTanggalPertemuan").value || todayDate();
+      const tanggalPertemuan = cleanDate($("prTanggalPertemuan").value) || todayDate();
 
       if (!agendaId) {
         showToast("Pilih pertemuan / agenda terlebih dahulu.");
@@ -3674,23 +3843,38 @@
       const rows = Array.from(document.querySelectorAll("#tbodyPresensiChecklist tr[data-anggota-id]"));
       if (!rows.length) return;
 
+      state.isSavingPresensi = true;
+      const btnSave = $("btnSimpanPresensiBatch");
+      btnSave.disabled = true;
+      btnSave.textContent = "Menyimpan...";
+
       const waktuStr = nowISO();
       const batchRows = [];
 
       rows.forEach((tr) => {
-        const angId = tr.dataset.anggotaId;
-        const angNama = tr.dataset.anggotaNama;
-        const checked = document.querySelector(`input[name="presensi_${angId}"]:checked`);
-        const statusHadir = checked ? checked.value : "Hadir";
+        const angId = String(tr.dataset.anggotaId || "").trim();
+        const angNama = String(tr.dataset.anggotaNama || "").trim();
+        const keyDom = tr.dataset.domKey || safeDomKey(angId);
+        const checked = document.querySelector(`input[name="presensi_${keyDom}"]:checked`);
+        const statusHadir = checked
+          ? checked.value
+          : (state.presensiDraftMap[`${agendaId}__${angId}`] || "Hadir");
 
         const existingIdx = state.presensi.findIndex(
-          (p) => String(p.Agenda_ID) === String(agendaId) && String(p.Anggota_ID) === String(angId)
+          (p) =>
+            String(p.Agenda_ID) === String(agendaId) &&
+            (String(p.Anggota_ID) === angId || String(p.Nama_Anggota).toLowerCase() === angNama.toLowerCase())
         );
 
+        const deterministicId = existingIdx >= 0
+          ? state.presensi[existingIdx].ID
+          : `PRS-${safeDomKey(agendaId)}-${safeDomKey(angId || angNama)}`;
+
         const item = {
-          ID: existingIdx >= 0 ? state.presensi[existingIdx].ID : makeId("PRS"),
+          ID: deterministicId,
           Agenda_ID: agendaId,
           Tanggal_Pertemuan: tanggalPertemuan,
+          Tanggal: tanggalPertemuan,
           Anggota_ID: angId,
           Nama_Anggota: angNama,
           Status_Hadir: statusHadir,
@@ -3703,16 +3887,28 @@
         } else {
           state.presensi.unshift(item);
         }
+        delete state.presensiDraftMap[`${agendaId}__${angId}`];
         batchRows.push(item);
       });
 
-      renderAll();
+      renderAll({ skipChecklist: true });
+
       const ok = await sendToGas("savePresensiBatch", APP_CONFIG.SHEETS.PRESENSI, {
         agendaId,
         tanggalPertemuan,
         rows: batchRows
       });
-      showToast(ok ? "Presensi pertemuan tersimpan." : "Presensi tersimpan lokal (Offline).");
+
+      state.isEditingPresensi = false;
+      btnSave.disabled = false;
+      btnSave.textContent = "Simpan Presensi Pertemuan";
+      renderAll();
+
+      setTimeout(() => {
+        state.isSavingPresensi = false;
+      }, 4000);
+
+      showToast(ok ? `${batchRows.length} data presensi tersimpan.` : `${batchRows.length} presensi tersimpan lokal (Offline).`);
     });
 
     $("btnHapusSemuaPresensi").addEventListener("click", async () => {
@@ -3723,9 +3919,13 @@
       }
       if (!confirm("Yakin ingin MENGHAPUS SEMUA data presensi yang tercatat?")) return;
 
+      state.isSavingPresensi = true;
       state.presensi = [];
+      state.presensiDraftMap = {};
+      state.isEditingPresensi = false;
       renderAll();
       const ok = await sendToGas("clearSheet", APP_CONFIG.SHEETS.PRESENSI, {});
+      setTimeout(() => { state.isSavingPresensi = false; }, 3500);
       showToast(ok ? "Semua data presensi berhasil dihapus." : "Semua presensi dihapus lokal (Offline).");
     });
 
@@ -3757,11 +3957,14 @@
       const raw = state.presensi.find((p) => String(p.ID) === String(targetId));
       if (!raw) return;
 
+      state.isSavingPresensi = true;
       const norm = normalizePresensiRow(raw);
+      const tglBaru = cleanDate($("editPresensiTanggal").value) || todayDate();
       const updatedRow = {
         ID: norm.ID,
         Agenda_ID: norm.Agenda_ID,
-        Tanggal_Pertemuan: $("editPresensiTanggal").value || todayDate(),
+        Tanggal_Pertemuan: tglBaru,
+        Tanggal: tglBaru,
         Anggota_ID: norm.Anggota_ID || "",
         Nama_Anggota: norm.Nama_Anggota,
         Status_Hadir: $("editPresensiStatus").value,
@@ -3774,6 +3977,9 @@
       renderAll();
 
       const ok = await sendToGas("update", APP_CONFIG.SHEETS.PRESENSI, { data: updatedRow });
+      setTimeout(() => {
+        state.isSavingPresensi = false;
+      }, 4000);
       showToast(ok ? "Perubahan presensi tersimpan." : "Tersimpan lokal (Offline).");
     });
 
