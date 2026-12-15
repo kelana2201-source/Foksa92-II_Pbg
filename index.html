@@ -7,7 +7,7 @@
   <title>FOKSA 92-II PURBALINGGA</title>
   <link id="appFavicon" rel="icon" type="image/png" href="./logo-foksa.png" />
   <link id="appTouchIcon" rel="apple-touch-icon" href="./logo-foksa.png" />
-  <link id="appManifest" rel="manifest" href="./manifest.json" />
+  <link id="appManifest" href="./manifest.json" rel="manifest" />
   <style>
     :root {
       --bg: #f4f5f8;
@@ -352,7 +352,7 @@
     }
     .install-info img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #fff; }
 
-    /* 4 KARTU STATISTIK BERWARNA (2 KOLOM DI HP AGAR RINGKAS) */
+    /* 4 KARTU STATISTIK BERWARNA */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -458,7 +458,7 @@
       gap: 10px;
     }
     @media (min-width: 640px) {
-      .quick-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .quick-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
     }
 
     .quick-tile {
@@ -649,7 +649,7 @@
       cursor: pointer;
     }
 
-    /* KARTU SUSUNAN ACARA */
+    /* KARTU AGENDA & SUSUNAN ACARA */
     .agenda-card-list {
       display: flex;
       flex-direction: column;
@@ -1185,7 +1185,7 @@
       <button class="nav-item active" data-view="beranda" data-label="Dashboard">📊 <span>Dashboard</span></button>
       <button class="nav-item" data-view="anggota" data-label="Data Anggota">👥 <span>Data Anggota</span></button>
       <button class="nav-item" data-view="arisan" data-label="Arisan Foksa">🎟️ <span>Arisan Foksa</span></button>
-      <button class="nav-item" data-view="agenda" data-label="Susunan Acara">📅 <span>Susunan Acara</span></button>
+      <button class="nav-item" data-view="agenda" data-label="Agenda">📅 <span>Agenda</span></button>
       <button class="nav-item" data-view="presensi" data-label="Presensi & Daftar Hadir">✅ <span>Presensi & Daftar Hadir</span></button>
       <button class="nav-item" data-view="notulen" data-label="Notulen Rapat">📝 <span>Notulen Rapat</span></button>
       <button class="nav-item" data-view="galeri" data-label="Galeri Dokumentasi">🖼️ <span>Galeri Dokumentasi</span></button>
@@ -1256,10 +1256,6 @@
           <button class="quick-tile" type="button" onclick="navigateTo('galeri')">
             <span class="quick-icon">🖼️</span>
             <span class="quick-text">Galeri</span>
-          </button>
-          <button class="quick-tile" type="button" id="quickAdminBtn">
-            <span class="quick-icon">🛡️</span>
-            <span class="quick-text" id="quickAdminLabel">Mode Admin</span>
           </button>
         </div>
       </div>
@@ -1454,15 +1450,15 @@
       </div>
     </section>
 
-    <!-- SUSUNAN ACARA -->
+    <!-- AGENDA (TERMASUK SUSUNAN ACARA) -->
     <section id="view-agenda" class="view">
       <div class="section-header">
-        <h2>Susunan Acara & Agenda Pertemuan</h2>
+        <h2>Agenda & Susunan Acara Pertemuan</h2>
       </div>
 
       <form class="panel-box form-grid cols-3 admin-only" id="formAgenda">
         <div class="field">
-          <label for="agJudul">Judul Acara</label>
+          <label for="agJudul">Judul Agenda</label>
           <input id="agJudul" required placeholder="Contoh: Pertemuan Rutin 3 Bulanan" />
         </div>
         <div class="field">
@@ -1477,7 +1473,16 @@
         <div class="field" style="grid-column: 1 / -1;">
           <div class="rundown-box">
             <div class="rundown-head">
-              <span class="rundown-title">Daftar Susunan Acara (Waktu, Acara & Pejabat)</span>
+              <div>
+                <span class="rundown-title">Susunan Acara (Bagian Agenda — Terisi Otomatis, Bisa Diedit / Dikurangi)</span>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 2px;">
+                  Fokus utama tetap pada <strong>Judul Agenda & Tanggal</strong>. Susunan acara boleh dikosongkan atau disesuaikan.
+                </div>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-sm" type="button" id="btnApplyDefaultRundown">Isi Template Standar</button>
+                <button class="btn btn-sm btn-danger" type="button" id="btnClearRundownDraft">Kosongkan</button>
+              </div>
             </div>
 
             <div class="rundown-add-grid">
@@ -1502,11 +1507,11 @@
 
         <div class="field" style="grid-column: 1 / -1;">
           <label for="agDeskripsi">Catatan / Keterangan Tambahan</label>
-          <textarea id="agDeskripsi" rows="2" placeholder="Catatan tambahan pertemuan..."></textarea>
+          <textarea id="agDeskripsi" rows="2" placeholder="Catatan tambahan agenda pertemuan..."></textarea>
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-primary" type="submit" id="btnSubmitAgenda">Simpan Susunan Acara</button>
+          <button class="btn btn-primary" type="submit" id="btnSubmitAgenda">Simpan Agenda</button>
           <button class="btn" type="button" id="btnCancelEditAgenda" style="display: none;">Batal Edit</button>
         </div>
       </form>
@@ -1525,19 +1530,19 @@
         </div>
       </div>
 
-      <!-- LANGSUNG TAMPIL: KONFIRMASI KEHADIRAN ANGGOTA -->
+      <!-- LANGSUNG TAMPIL: KONFIRMASI KEHADIRAN ANGGOTA (PERTEMUAN MENDATANG) -->
       <div class="self-confirm-box">
         <div class="panel-heading" style="margin-bottom: 10px;">
           <div class="panel-title">🙋 Konfirmasi Kehadiran Anggota</div>
           <span class="badge badge-warn" id="badgeKonfirmasiCount">0 menunggu verifikasi</span>
         </div>
         <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
-          Pilih pertemuan dan nama Anda, lalu klik <strong>Hadir</strong> atau <strong>Tidak Hadir</strong>.
+          Pilih pertemuan yang akan datang dan nama Anda, lalu klik <strong>Hadir</strong> atau <strong>Tidak Hadir</strong>.
         </p>
 
         <div class="form-grid" style="margin-bottom: 12px;">
           <div class="field">
-            <label for="selfAgendaSelect">Pertemuan / Agenda</label>
+            <label for="selfAgendaSelect">Pertemuan / Agenda Mendatang</label>
             <select id="selfAgendaSelect"></select>
           </div>
           <div class="field">
@@ -1938,7 +1943,14 @@
       }
     };
 
-    const LOCAL_KEY = "foksa92_ii_dash_final_v1";
+    const DEFAULT_RUNDOWN_TEMPLATE = [
+      { waktu: "08:00 - 08:15", nama: "Pembukaan & Sambutan", pj: "MC / Ketua" },
+      { waktu: "08:15 - 08:45", nama: "Pembahasan Agenda & Informasi", pj: "Pengurus" },
+      { waktu: "08:45 - 09:30", nama: "Kocok Arisan & Ramah Tamah", pj: "Sie Acara" },
+      { waktu: "09:30 - 09:45", nama: "Penutup & Doa", pj: "Pengurus" }
+    ];
+
+    const LOCAL_KEY = "foksa92_ii_dash_final_v3";
 
     const state = {
       isAppUnlocked: false,
@@ -1964,7 +1976,7 @@
       editingAgendaId: null,
       editingNotulenId: null,
       editingInfoId: null,
-      rundownDraft: [],
+      rundownDraft: DEFAULT_RUNDOWN_TEMPLATE.map((item) => ({ ...item })),
       pendingGalleryDataUrl: "",
       appTitle: APP_CONFIG.DEFAULT_TITLE,
       appSubtitle: APP_CONFIG.DEFAULT_SUBTITLE,
@@ -1981,6 +1993,10 @@
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function createDefaultRundown() {
+      return DEFAULT_RUNDOWN_TEMPLATE.map((item) => ({ ...item }));
+    }
 
     function safeDomKey(val) {
       return String(val ?? "").replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -2058,6 +2074,29 @@
       const tgl = formatTanggalIndo(parts[0]).replace(/ \d{4}$/, "");
       const jam = parts[1].slice(0, 5);
       return `${tgl}, ${jam}`;
+    }
+
+    function getSortedAgenda() {
+      return [...state.agenda].sort((a, b) => {
+        const da = cleanDate(a.Tanggal);
+        const db = cleanDate(b.Tanggal);
+        if (da !== db) return db.localeCompare(da);
+        return String(b.ID || "").localeCompare(String(a.ID || ""));
+      });
+    }
+
+    function getUpcomingAgenda() {
+      const todayStr = todayDate();
+      return getSortedAgenda()
+        .filter((g) => {
+          const tgl = cleanDate(g.Tanggal);
+          return !tgl || tgl >= todayStr;
+        })
+        .sort((a, b) => {
+          const da = cleanDate(a.Tanggal) || "9999-12-31";
+          const db = cleanDate(b.Tanggal) || "9999-12-31";
+          return da.localeCompare(db);
+        });
     }
 
     function normalizePresensiRow(raw) {
@@ -2406,7 +2445,6 @@
     function applyAdminUI() {
       document.body.classList.toggle("is-admin", state.isAdmin);
       $("adminDrawerText").textContent = state.isAdmin ? "Keluar Admin" : "Masuk Admin";
-      $("quickAdminLabel").textContent = state.isAdmin ? "Admin Aktif" : "Mode Admin";
 
       if (!state.isAdmin) {
         state.isEditingPresensi = false;
@@ -2461,7 +2499,7 @@
       if (!listEl) return;
 
       if (!state.rundownDraft.length) {
-        listEl.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 2px;">Belum ada item susunan acara. Isi waktu, acara, dan pejabat lalu klik <strong>+ Tambah Acara</strong>.</div>`;
+        listEl.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);padding:6px 2px;">Susunan acara dikosongkan (opsional). Agenda tetap dapat disimpan dan dipakai untuk presensi.</div>`;
         return;
       }
 
@@ -2473,15 +2511,40 @@
             <span><strong>${esc(item.nama)}</strong></span>
             ${item.pj ? `<span class="rundown-pj">• Pejabat: ${esc(item.pj)}</span>` : ""}
           </div>
-          <button class="btn btn-sm btn-danger" type="button" onclick="removeRundownItem(${idx})">Hapus</button>
+          <div class="action-group">
+            <button class="btn btn-sm btn-edit" type="button" onclick="editRundownItem(${idx})">Edit</button>
+            <button class="btn btn-sm btn-danger" type="button" onclick="removeRundownItem(${idx})">Hapus</button>
+          </div>
         </div>
       `).join("");
     }
+
+    window.editRundownItem = function (idx) {
+      const item = state.rundownDraft[idx];
+      if (!item) return;
+      $("rdWaktu").value = item.waktu || "";
+      $("rdNama").value = item.nama || "";
+      $("rdPj").value = item.pj || "";
+      state.rundownDraft.splice(idx, 1);
+      renderRundownDraft();
+      $("rdNama").focus();
+    };
 
     window.removeRundownItem = function (idx) {
       state.rundownDraft.splice(idx, 1);
       renderRundownDraft();
     };
+
+    $("btnApplyDefaultRundown")?.addEventListener("click", () => {
+      state.rundownDraft = createDefaultRundown();
+      renderRundownDraft();
+      showToast("Template susunan acara diterapkan.");
+    });
+
+    $("btnClearRundownDraft")?.addEventListener("click", () => {
+      state.rundownDraft = [];
+      renderRundownDraft();
+    });
 
     $("btnTambahRundownItem").addEventListener("click", () => {
       const waktu = $("rdWaktu").value.trim();
@@ -2506,30 +2569,47 @@
       const container = $("agendaCardsContainer");
       if (!container) return;
 
-      if (!state.agenda.length) {
-        container.innerHTML = `<div class="panel-box empty">Belum ada susunan acara.</div>`;
+      const sortedAgenda = getSortedAgenda();
+      if (!sortedAgenda.length) {
+        container.innerHTML = `<div class="panel-box empty">Belum ada agenda pertemuan.</div>`;
         return;
       }
 
-      container.innerHTML = state.agenda.map((g) => {
+      container.innerHTML = sortedAgenda.map((g) => {
         const items = parseRundownText(g.Susunan_Acara || "");
-        const rowsHtml = items.length
-          ? items.map((it, idx) => `
-              <tr>
-                <td style="width:54px;"><strong>${idx + 1}</strong></td>
-                <td style="width:130px;">${esc(it.waktu || "-")}</td>
-                <td><strong>${esc(it.nama || "-")}</strong></td>
-                <td style="width:180px;">${esc(it.pj || "-")}</td>
-              </tr>
-            `).join("")
-          : `<tr><td colspan="4" class="empty">Belum ada rincian susunan acara.</td></tr>`;
+        const rundownBlockHtml = items.length
+          ? `
+            <div class="agenda-subtable-wrap">
+              <table class="agenda-subtable">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Waktu</th>
+                    <th>Acara</th>
+                    <th>Pejabat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map((it, idx) => `
+                    <tr>
+                      <td style="width:54px;"><strong>${idx + 1}</strong></td>
+                      <td style="width:130px;">${esc(it.waktu || "-")}</td>
+                      <td><strong>${esc(it.nama || "-")}</strong></td>
+                      <td style="width:180px;">${esc(it.pj || "-")}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `
+          : `<div style="font-size:0.82rem;color:var(--muted);"><em>Susunan acara tidak dicantumkan (fokus agenda pertemuan).</em></div>`;
 
         return `
           <div class="agenda-card">
             <div class="agenda-card-head">
               <div class="agenda-meta-grid">
                 <div>
-                  <div class="agenda-meta-label">Judul Acara</div>
+                  <div class="agenda-meta-label">Judul Agenda</div>
                   <div class="agenda-meta-val">${esc(g.Judul || "-")}</div>
                 </div>
                 <div>
@@ -2544,19 +2624,7 @@
             </div>
 
             <div class="agenda-card-body">
-              <div class="agenda-subtable-wrap">
-                <table class="agenda-subtable">
-                  <thead>
-                    <tr>
-                      <th>No</th>
-                      <th>Waktu</th>
-                      <th>Acara</th>
-                      <th>Pejabat</th>
-                    </tr>
-                  </thead>
-                  <tbody>${rowsHtml}</tbody>
-                </table>
-              </div>
+              ${rundownBlockHtml}
 
               ${g.Deskripsi ? `<div class="agenda-note-row"><strong>Keterangan:</strong> ${esc(g.Deskripsi)}</div>` : ""}
 
@@ -2657,25 +2725,35 @@
 
     function populateSelects(skipChecklist = false) {
       const activeEl = document.activeElement;
-      const agendaOptionsHtml = state.agenda.length
-        ? state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`).join("")
+      const orderedAgenda = getSortedAgenda();
+      const agendaOptionsHtml = orderedAgenda.length
+        ? orderedAgenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`).join("")
         : `<option value="">Belum ada agenda</option>`;
 
       const prAgendaEl = $("prAgenda");
       if (prAgendaEl && activeEl !== prAgendaEl) {
         const prevAgenda = prAgendaEl.value;
         prAgendaEl.innerHTML = agendaOptionsHtml;
-        if (prevAgenda && state.agenda.some((g) => String(g.ID) === String(prevAgenda))) {
+        if (prevAgenda && orderedAgenda.some((g) => String(g.ID) === String(prevAgenda))) {
           prAgendaEl.value = prevAgenda;
         }
       }
 
+      const upcomingAgenda = getUpcomingAgenda();
       const selfAgendaEl = $("selfAgendaSelect");
       if (selfAgendaEl && activeEl !== selfAgendaEl) {
         const prevSelfAgenda = selfAgendaEl.value;
-        selfAgendaEl.innerHTML = agendaOptionsHtml;
-        if (prevSelfAgenda && state.agenda.some((g) => String(g.ID) === String(prevSelfAgenda))) {
-          selfAgendaEl.value = prevSelfAgenda;
+        if (upcomingAgenda.length) {
+          selfAgendaEl.innerHTML = upcomingAgenda
+            .map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)} (${esc(formatTanggalIndo(g.Tanggal))})</option>`)
+            .join("");
+          if (prevSelfAgenda && upcomingAgenda.some((g) => String(g.ID) === String(prevSelfAgenda))) {
+            selfAgendaEl.value = prevSelfAgenda;
+          } else {
+            selfAgendaEl.value = upcomingAgenda[0].ID;
+          }
+        } else {
+          selfAgendaEl.innerHTML = `<option value="">Belum ada pertemuan mendatang</option>`;
         }
       }
 
@@ -2696,8 +2774,8 @@
       if (agendaFilterSelect && activeEl !== agendaFilterSelect) {
         const prevAgdFilter = agendaFilterSelect.value;
         agendaFilterSelect.innerHTML = `<option value="">Semua Agenda</option>` +
-          state.agenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)}</option>`).join("");
-        if (prevAgdFilter && state.agenda.some((g) => String(g.ID) === String(prevAgdFilter))) {
+          orderedAgenda.map((g) => `<option value="${esc(g.ID)}">${esc(g.Judul)}</option>`).join("");
+        if (prevAgdFilter && orderedAgenda.some((g) => String(g.ID) === String(prevAgdFilter))) {
           agendaFilterSelect.value = prevAgdFilter;
         }
       }
@@ -2709,11 +2787,16 @@
     }
 
     function getPendingKonfirmasiList() {
+      const todayStr = todayDate();
       const rawList = Array.isArray(state.konfirmasiHadir) ? state.konfirmasiHadir : [];
       return rawList.filter((item) => {
         if (!item || (!item.Nama_Anggota && !item.Anggota_ID)) return false;
         const v = String(item.Verified ?? "Belum").trim().toLowerCase();
-        return v !== "ya" && v !== "verified" && v !== "true" && v !== "sudah";
+        const isPending = v !== "ya" && v !== "verified" && v !== "true" && v !== "sudah";
+        if (!isPending) return false;
+        const agd = state.agenda.find((g) => String(g.ID) === String(item.Agenda_ID));
+        const tglAgenda = cleanDate(item.Tanggal_Pertemuan || (agd ? agd.Tanggal : ""));
+        return !tglAgenda || tglAgenda >= todayStr;
       });
     }
 
@@ -2805,7 +2888,7 @@
       const anggotaId = $("selfAnggotaSelect").value;
 
       if (!agendaId) {
-        showToast("Pilih pertemuan / agenda terlebih dahulu.");
+        showToast("Belum ada pertemuan mendatang untuk dikonfirmasi.");
         return;
       }
       if (!anggotaId) {
@@ -3236,7 +3319,6 @@
       closeDrawer();
       toggleAdminAction();
     });
-    $("quickAdminBtn").addEventListener("click", toggleAdminAction);
     $("btnCloseModal").addEventListener("click", closeAdminModal);
     $("adminModal").addEventListener("click", (e) => {
       if (e.target === $("adminModal")) closeAdminModal();
@@ -3761,7 +3843,7 @@
       showToast(ok ? "Data arisan tersimpan." : "Tersimpan lokal (Offline).");
     });
 
-    // --- SUSUNAN ACARA ---
+    // --- AGENDA & SUSUNAN ACARA ---
     window.startEditAgenda = function (id) {
       if (!state.isAdmin) return;
       const item = state.agenda.find((g) => String(g.ID) === String(id));
@@ -3773,18 +3855,18 @@
       $("agDeskripsi").value = item.Deskripsi || "";
       state.rundownDraft = parseRundownText(item.Susunan_Acara || "");
       renderRundownDraft();
-      $("btnSubmitAgenda").textContent = "Simpan Perubahan Acara";
+      $("btnSubmitAgenda").textContent = "Simpan Perubahan Agenda";
       $("btnCancelEditAgenda").style.display = "inline-flex";
       $("formAgenda").scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
     $("btnCancelEditAgenda").addEventListener("click", () => {
       state.editingAgendaId = null;
-      state.rundownDraft = [];
+      state.rundownDraft = createDefaultRundown();
       $("formAgenda").reset();
       setDefaultDates();
       renderRundownDraft();
-      $("btnSubmitAgenda").textContent = "Simpan Susunan Acara";
+      $("btnSubmitAgenda").textContent = "Simpan Agenda";
       $("btnCancelEditAgenda").style.display = "none";
     });
 
@@ -3819,7 +3901,7 @@
         $("btnCancelEditAgenda").click();
         renderAll();
         const ok = await sendToGas("update", APP_CONFIG.SHEETS.AGENDA, { data: updatedRow });
-        showToast(ok ? "Perubahan susunan acara tersimpan." : "Tersimpan lokal (Offline).");
+        showToast(ok ? "Perubahan agenda tersimpan." : "Tersimpan lokal (Offline).");
         return;
       }
 
@@ -3833,12 +3915,12 @@
         Diperbarui: nowISO()
       };
       state.agenda.unshift(row);
-      state.rundownDraft = [];
+      state.rundownDraft = createDefaultRundown();
       renderAll();
       e.target.reset();
       setDefaultDates();
       const ok = await sendToGas("append", APP_CONFIG.SHEETS.AGENDA, { data: row });
-      showToast(ok ? "Susunan acara tersimpan." : "Tersimpan lokal (Offline).");
+      showToast(ok ? "Agenda tersimpan." : "Tersimpan lokal (Offline).");
     });
 
     // --- PRESENSI KEHADIRAN ---
